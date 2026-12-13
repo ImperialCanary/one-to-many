@@ -1,0 +1,64 @@
+{
+ "name": "joint-slim-stainless",
+ "reference": "IMG_1823",
+ "reference_turns": 2.97,
+ "clips": [
+  "IMG_1823",
+  "IMG_1826"
+ ],
+ "alignments": [
+  {
+   "reference": "IMG_1823",
+   "clip": "IMG_1826",
+   "frame_pairs_with_matches": 291,
+   "links": 342,
+   "aligned": true,
+   "inliers": 189,
+   "inlier_fraction": 0.553,
+   "threshold_x_camdist": 0.01,
+   "residual_median_x_camdist": 0.0034,
+   "scale": 0.38839,
+   "rotation": [
+    [
+     0.2801672822430495,
+     0.7509524492890958,
+     0.5979771842363645
+    ],
+    [
+     -0.7693000081547636,
+     0.5482349160246758,
+     -0.3280487376968502
+    ],
+    [
+     -0.574180974444141,
+     -0.36811532942560843,
+     0.7313052118153215
+    ]
+   ],
+   "translation": [
+    0.045261680688525985,
+    1.256031411248064,
+    0.7505732289337503
+   ],
+   "inliers_on_object": 57,
+   "inliers_on_table": 67,
+   "inliers_elsewhere": 65,
+   "cameras_file": "cameras_IMG_1826_in_IMG_1823.json",
+   "viewpoint": {
+    "azimuth_span_deg": 278.4,
+    "azimuth_from_to_deg": [
+     234.6,
+     153.0
+    ],
+    "elevation_median_deg": 26.8,
+    "elevation_range_deg": [
+     -13.1,
+     74.7
+    ],
+    "distance_median_x_scan_camdist": 0.4,
+    "pitch_median_deg": 58.7
+   }
+  }
+ ],
+ "matching": null
+}

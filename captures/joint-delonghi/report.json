@@ -1,0 +1,73 @@
+{
+ "name": "joint-delonghi",
+ "reference": "IMG_5258",
+ "reference_turns": 0.11,
+ "clips": [
+  "IMG_5258",
+  "IMG_5256"
+ ],
+ "alignments": [
+  {
+   "reference": "IMG_5258",
+   "clip": "IMG_5256",
+   "frame_pairs_with_matches": 4944,
+   "links": 8072,
+   "aligned": true,
+   "inliers": 956,
+   "inlier_fraction": 0.118,
+   "threshold_x_camdist": 0.01,
+   "residual_median_x_camdist": 0.0032,
+   "scale": 1.10543,
+   "rotation": [
+    [
+     -0.2869670752157386,
+     -0.5344102558732078,
+     0.7950192300565172
+    ],
+    [
+     0.6822027189626662,
+     0.46861554490567814,
+     0.5612476470442441
+    ],
+    [
+     -0.6724948683685782,
+     0.7034238761161625,
+     0.23009889727602406
+    ]
+   ],
+   "translation": [
+    -1.4388792951547336,
+    -1.3491131336775228,
+    -0.06865139071966908
+   ],
+   "placement_from": "the group with more points on the machine",
+   "second_group": {
+    "links": 2706,
+    "on_object": 0,
+    "on_table": 36,
+    "elsewhere": 2670,
+    "rotation_deg": 1.3,
+    "shift_x_camdist": 0.087
+   },
+   "inliers_on_object": 489,
+   "inliers_on_table": 375,
+   "inliers_elsewhere": 92,
+   "cameras_file": "cameras_IMG_5256_in_IMG_5258.json",
+   "viewpoint": {
+    "azimuth_span_deg": 120.3,
+    "azimuth_from_to_deg": [
+     308.5,
+     68.8
+    ],
+    "elevation_median_deg": 41.6,
+    "elevation_range_deg": [
+     37.0,
+     51.7
+    ],
+    "distance_median_x_scan_camdist": 1.24,
+    "pitch_median_deg": 43.4
+   }
+  }
+ ],
+ "matching": null
+}

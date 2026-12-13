@@ -18,6 +18,7 @@ tested end to end. The same code takes real captures (see `docs/pipeline.md`).
 
 | proposal | implementation | entry points |
 |---|---|---|
+| 5.1 capture checks | phone video to sharpest frames, COLMAP model, coverage and blur report; step videos placed in their scan's frame | `cwar capture`, `python/cwar/capture/`, `captures/` |
 | 5.1 semantic splat construction | pure-PyTorch 3DGS rasterizer exposing blending weights; training-free lifting of SAM masks and DINOv2 features; part frames, multi-view descriptors, adjacency graph | `cwar lift`, `python/cwar/lifting/` |
 | 5.1 view-consistency check (ComplicitSplat) | held-out rendered-part IoU, per-Gaussian identity consistency, spherical-harmonic and descriptor view dependence, flagged parts | `cwar consistency` |
 | 5.2 part-anchored authoring | WebXR authoring on the splat, a captured video frame, or the registered physical object; part naming, concepts, merges; landmarks; formative-session logging | `/?mode=author` |
@@ -158,7 +159,7 @@ cd web && npx playwright install chromium && npx playwright test   # end to end 
 
 | suite | count | covers |
 |---|---|---|
-| Python (about 1 min, CPU) | 63 | rasterizer against a brute-force compositor; PLY, camera and web formats; categories; lifting quality; repeated-part disambiguation; calibration; taxonomy and profiles; consistency flags; Williams squares; verified injection; candidate-list probabilities; plans; simulate, process and analyse; server, WebSocket relay and live transfer |
+| Python (about 1 min, CPU) | 71 | rasterizer against a brute-force compositor; PLY, camera and web formats; categories; lifting quality; repeated-part disambiguation; calibration; taxonomy and profiles; consistency flags; Williams squares; verified injection; candidate-list probabilities; plans; simulate, process and analyse; server, WebSocket relay and live transfer; capture coverage geometry, blur runs, camera export and robust model alignment |
 | TypeScript unit | 12 | Horn registration, the anchor convention and splat format against Python fixtures, confidence styling, telemetry, depth sort |
 | Playwright end to end (about 3 min) | 6 | home; questionnaire scoring; a console-driven block in desktop simulation with event-log checks; authoring; render parity; the live condition |
 
@@ -172,6 +173,8 @@ python/cwar/      gs (model, rasterizer) - io - synth - perception (DINOv2, SAM)
                   errors - evaluation - study (design, injection, plan, instruments, process, analysis,
                   simulate) - server (FastAPI) - cli
 python/tests/     pytest suite
+captures/         checks of the espresso-machine phone videos: reports, contact sheets, poses (videos, frames
+                  and COLMAP models stay local)
 web/              three.js + WebXR app: authoring, runtime, console, questionnaires; vitest + Playwright
 docs/             pipeline, transfer, runtime, studies
 study/            configs (Study 1, Study 2, live pilot), task guide, protocol materials
@@ -180,8 +183,10 @@ scripts/          fixture generation for cross-language tests
 
 ## Not done here, and why
 
-- **No physical captures and no participants.** Real captures, the formative sessions, both studies
-  and the IRB submission need the lab, objects and people. Procedural objects stand in for captures.
+- **No splats of real objects yet, and no participants.** Phone videos of three espresso machines are
+  checked and reconstructed with COLMAP in `captures/` (see `captures/README.md`); training splats from
+  them needs CUDA PyTorch and a 3DGS trainer. The formative sessions, both studies and the IRB
+  submission need the lab, objects and people. Procedural objects stand in for captures.
   Simulated participants with *assumed* effects stand in for data, to exercise processing and analysis.
   Nothing in the results above is evidence for H1 or H2.
 - **No Quest 3 on hand.** The following use standard WebXR and three.js APIs but have run only in

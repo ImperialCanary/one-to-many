@@ -1,0 +1,1075 @@
+{
+ "name": "IMG_5259",
+ "clips": {
+  "-": {
+   "meta": {
+    "file": "IMG_5259.mov",
+    "bytes": 39118837,
+    "tracks": [
+     {
+      "rotation_deg": 90,
+      "tkhd_wh": [
+       1920,
+       1080
+      ],
+      "timescale": 600,
+      "duration_s": 35.537,
+      "handler": "vide",
+      "codec": "hvc1",
+      "coded_wh": [
+       1920,
+       1080
+      ],
+      "boxes": [
+       "hvcC",
+       "dvvC"
+      ],
+      "colour": {
+       "primaries": 9,
+       "transfer": 18,
+       "matrix": 9,
+       "transfer_name": "HLG (HDR)"
+      },
+      "samples": 1066,
+      "sample_delta": 20,
+      "variable_frame_rate": false
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 48000,
+      "duration_s": 35.584,
+      "handler": "soun",
+      "codec": "mp4a",
+      "samples": 1668,
+      "sample_delta": 1024,
+      "variable_frame_rate": false
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 600,
+      "duration_s": 35.537,
+      "handler": "meta",
+      "codec": "mebx",
+      "samples": 1,
+      "sample_delta": 21322,
+      "variable_frame_rate": false
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 600,
+      "duration_s": 35.537,
+      "handler": "meta",
+      "codec": "mebx",
+      "samples": 116,
+      "sample_delta": 20,
+      "variable_frame_rate": true
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 600,
+      "duration_s": 35.537,
+      "handler": "meta",
+      "codec": "mebx",
+      "samples": 1066,
+      "sample_delta": 20,
+      "variable_frame_rate": false
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 10000,
+      "duration_s": 35.537,
+      "handler": "meta",
+      "codec": "mebx",
+      "samples": 1066,
+      "sample_delta": 333,
+      "variable_frame_rate": true
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 600,
+      "duration_s": 35.537,
+      "handler": "meta",
+      "codec": "mebx",
+      "samples": 1,
+      "sample_delta": 21322,
+      "variable_frame_rate": false
+     }
+    ],
+    "apple": {
+     "com.apple.quicktime.camera.lens_model": "iPhone 14 Pro Max back triple camera 6.86mm f/1.78",
+     "com.apple.quicktime.camera.focal_length.35mm_equivalent": "24",
+     "com.apple.quicktime.camera.lens_irisfnumber": "F1.78",
+     "com.apple.quicktime.apple-maker-note.74": 2,
+     "com.apple.quicktime.apple-maker-note.97": 24,
+     "com.apple.quicktime.location.accuracy.horizontal": "(present, not recorded)",
+     "com.apple.quicktime.full-frame-rate-playback-intent": 1,
+     "com.apple.quicktime.location.ISO6709": "(present, not recorded)",
+     "com.apple.quicktime.make": "Apple",
+     "com.apple.quicktime.model": "iPhone 14 Pro Max",
+     "com.apple.quicktime.software": "27.2.1",
+     "com.apple.quicktime.creationdate": "2026-12-12T15:20:10-0800"
+    },
+    "duration_s": 35.537,
+    "has_audio": true,
+    "video": {
+     "codec": "hvc1",
+     "coded_wh": [
+      1920,
+      1080
+     ],
+     "rotation_deg": 90,
+     "display_wh": [
+      1080,
+      1920
+     ],
+     "fps": 30.0,
+     "frames": 1066,
+     "variable_frame_rate": false,
+     "transfer": "HLG (HDR)",
+     "dolby_vision": true
+    },
+    "device": {
+     "make": "Apple",
+     "model": "iPhone 14 Pro Max",
+     "software": "27.2.1",
+     "created": "2026-12-12T15:20:10-0800",
+     "lens": "iPhone 14 Pro Max back triple camera 6.86mm f/1.78",
+     "focal_35mm_equiv": "24"
+    }
+   },
+   "frames": {
+    "fps": 29.997,
+    "decoded_frames": 1066,
+    "frame_wh": [
+     1080,
+     1920
+    ],
+    "window_frames": 15,
+    "selected_frames": 72,
+    "sharpness": {
+     "median": 754.2,
+     "p10": 533.1,
+     "p90": 1108.5,
+     "selected_median": 806.2,
+     "selected_below_threshold": 0
+    },
+    "blurry_runs": [],
+    "brightness": {
+     "median": 173.0,
+     "min": 162.7,
+     "max": 185.0,
+     "range_over_median": 0.13
+    },
+    "clipped_highlights_pct": {
+     "median": 41.64,
+     "max": 49.87
+    }
+   }
+  }
+ },
+ "sfm": {
+  "images": 72,
+  "timings_s": {
+   "extract_s": 32,
+   "match_s": 285,
+   "map_s": 231
+  },
+  "models": [
+   {
+    "id": 0,
+    "registered": 72,
+    "points": 37456,
+    "mean_reproj_px": 0.543,
+    "mean_track_len": 9.87,
+    "obs_per_image": 5132.6,
+    "collapsed_centres": {
+     "largest_group": 1,
+     "fraction": 0.014,
+     "by_clip": {
+      "-": 1
+     }
+    },
+    "degenerate": false,
+    "cameras": [
+     {
+      "id": 1,
+      "model": "SIMPLE_RADIAL",
+      "width": 1080,
+      "height": 1920,
+      "params": [
+       1691.4968,
+       540.0,
+       960.0,
+       -0.0171
+      ]
+     }
+    ]
+   }
+  ],
+  "settings": {},
+  "main_model": 0,
+  "main_model_dir": "work/sfm/sparse/0",
+  "missing_spans": [],
+  "per_clip": {
+   "-": {
+    "selected": 72,
+    "registered": 72
+   }
+  },
+  "object_frame": {
+   "up": [
+    0.08181522305277383,
+    -0.715194057049663,
+    -0.6941208324475417
+   ],
+   "centre": [
+    -2.4081958383861872,
+    1.7411485285520478,
+    6.065654373465312
+   ],
+   "e1": [
+    0.6142813646094605,
+    0.5846269962289761,
+    -0.5299713958071927
+   ],
+   "e2": [
+    0.7848341699813816,
+    -0.38302576420017526,
+    0.48716176942419015
+   ],
+   "cam_dist_median": 7.740366769424936,
+   "camera_up_vs_plane_deg": 36.62,
+   "up_source": "support plane",
+   "reference_clip": null,
+   "orbits_object": false
+  },
+  "coverage": {
+   "per_image": [
+    {
+     "name": "00008.jpg",
+     "clip": "",
+     "t": 0.27,
+     "az": 0.0,
+     "elev": 47.0,
+     "pitch": 50.3,
+     "dist": 0.919,
+     "ring": 0
+    },
+    {
+     "name": "00016.jpg",
+     "clip": "",
+     "t": 0.53,
+     "az": 0.5,
+     "elev": 47.2,
+     "pitch": 50.2,
+     "dist": 0.919,
+     "ring": 0
+    },
+    {
+     "name": "00030.jpg",
+     "clip": "",
+     "t": 1.0,
+     "az": 5.0,
+     "elev": 47.5,
+     "pitch": 49.6,
+     "dist": 0.924,
+     "ring": 0
+    },
+    {
+     "name": "00047.jpg",
+     "clip": "",
+     "t": 1.57,
+     "az": 19.0,
+     "elev": 46.4,
+     "pitch": 48.3,
+     "dist": 0.972,
+     "ring": 0
+    },
+    {
+     "name": "00070.jpg",
+     "clip": "",
+     "t": 2.33,
+     "az": 35.3,
+     "elev": 48.2,
+     "pitch": 46.3,
+     "dist": 0.951,
+     "ring": 0
+    },
+    {
+     "name": "00080.jpg",
+     "clip": "",
+     "t": 2.67,
+     "az": 43.4,
+     "elev": 48.4,
+     "pitch": 45.9,
+     "dist": 0.964,
+     "ring": 0
+    },
+    {
+     "name": "00103.jpg",
+     "clip": "",
+     "t": 3.43,
+     "az": 58.8,
+     "elev": 45.5,
+     "pitch": 45.0,
+     "dist": 1.064,
+     "ring": 0
+    },
+    {
+     "name": "00116.jpg",
+     "clip": "",
+     "t": 3.87,
+     "az": 60.9,
+     "elev": 46.4,
+     "pitch": 44.7,
+     "dist": 1.058,
+     "ring": 0
+    },
+    {
+     "name": "00132.jpg",
+     "clip": "",
+     "t": 4.4,
+     "az": 61.7,
+     "elev": 47.1,
+     "pitch": 44.6,
+     "dist": 1.035,
+     "ring": 0
+    },
+    {
+     "name": "00146.jpg",
+     "clip": "",
+     "t": 4.87,
+     "az": 61.4,
+     "elev": 47.0,
+     "pitch": 44.7,
+     "dist": 1.03,
+     "ring": 0
+    },
+    {
+     "name": "00164.jpg",
+     "clip": "",
+     "t": 5.47,
+     "az": 62.8,
+     "elev": 46.1,
+     "pitch": 45.0,
+     "dist": 1.043,
+     "ring": 0
+    },
+    {
+     "name": "00168.jpg",
+     "clip": "",
+     "t": 5.6,
+     "az": 62.9,
+     "elev": 46.0,
+     "pitch": 45.1,
+     "dist": 1.045,
+     "ring": 0
+    },
+    {
+     "name": "00180.jpg",
+     "clip": "",
+     "t": 6.0,
+     "az": 64.2,
+     "elev": 46.9,
+     "pitch": 45.3,
+     "dist": 1.027,
+     "ring": 0
+    },
+    {
+     "name": "00208.jpg",
+     "clip": "",
+     "t": 6.93,
+     "az": 66.2,
+     "elev": 51.5,
+     "pitch": 46.2,
+     "dist": 0.956,
+     "ring": 0
+    },
+    {
+     "name": "00216.jpg",
+     "clip": "",
+     "t": 7.2,
+     "az": 65.8,
+     "elev": 52.0,
+     "pitch": 46.5,
+     "dist": 0.945,
+     "ring": 0
+    },
+    {
+     "name": "00238.jpg",
+     "clip": "",
+     "t": 7.93,
+     "az": 65.6,
+     "elev": 52.2,
+     "pitch": 47.3,
+     "dist": 0.929,
+     "ring": 0
+    },
+    {
+     "name": "00244.jpg",
+     "clip": "",
+     "t": 8.13,
+     "az": 65.5,
+     "elev": 52.3,
+     "pitch": 47.4,
+     "dist": 0.928,
+     "ring": 0
+    },
+    {
+     "name": "00256.jpg",
+     "clip": "",
+     "t": 8.53,
+     "az": 65.6,
+     "elev": 52.3,
+     "pitch": 47.7,
+     "dist": 0.926,
+     "ring": 0
+    },
+    {
+     "name": "00280.jpg",
+     "clip": "",
+     "t": 9.33,
+     "az": 65.0,
+     "elev": 52.2,
+     "pitch": 47.8,
+     "dist": 0.929,
+     "ring": 0
+    },
+    {
+     "name": "00286.jpg",
+     "clip": "",
+     "t": 9.53,
+     "az": 64.7,
+     "elev": 52.1,
+     "pitch": 47.8,
+     "dist": 0.93,
+     "ring": 0
+    },
+    {
+     "name": "00304.jpg",
+     "clip": "",
+     "t": 10.13,
+     "az": 63.9,
+     "elev": 52.2,
+     "pitch": 47.7,
+     "dist": 0.931,
+     "ring": 0
+    },
+    {
+     "name": "00318.jpg",
+     "clip": "",
+     "t": 10.6,
+     "az": 62.7,
+     "elev": 52.2,
+     "pitch": 47.7,
+     "dist": 0.932,
+     "ring": 0
+    },
+    {
+     "name": "00344.jpg",
+     "clip": "",
+     "t": 11.47,
+     "az": 60.8,
+     "elev": 51.9,
+     "pitch": 47.7,
+     "dist": 0.936,
+     "ring": 0
+    },
+    {
+     "name": "00348.jpg",
+     "clip": "",
+     "t": 11.6,
+     "az": 60.5,
+     "elev": 51.9,
+     "pitch": 47.8,
+     "dist": 0.935,
+     "ring": 0
+    },
+    {
+     "name": "00366.jpg",
+     "clip": "",
+     "t": 12.2,
+     "az": 59.3,
+     "elev": 52.1,
+     "pitch": 48.0,
+     "dist": 0.933,
+     "ring": 0
+    },
+    {
+     "name": "00376.jpg",
+     "clip": "",
+     "t": 12.53,
+     "az": 58.3,
+     "elev": 52.4,
+     "pitch": 48.3,
+     "dist": 0.924,
+     "ring": 0
+    },
+    {
+     "name": "00396.jpg",
+     "clip": "",
+     "t": 13.2,
+     "az": 55.8,
+     "elev": 54.7,
+     "pitch": 48.6,
+     "dist": 0.889,
+     "ring": 0
+    },
+    {
+     "name": "00414.jpg",
+     "clip": "",
+     "t": 13.8,
+     "az": 53.6,
+     "elev": 55.4,
+     "pitch": 48.9,
+     "dist": 0.874,
+     "ring": 0
+    },
+    {
+     "name": "00420.jpg",
+     "clip": "",
+     "t": 14.0,
+     "az": 54.0,
+     "elev": 55.4,
+     "pitch": 48.9,
+     "dist": 0.876,
+     "ring": 0
+    },
+    {
+     "name": "00436.jpg",
+     "clip": "",
+     "t": 14.53,
+     "az": 55.5,
+     "elev": 54.9,
+     "pitch": 49.0,
+     "dist": 0.884,
+     "ring": 0
+    },
+    {
+     "name": "00460.jpg",
+     "clip": "",
+     "t": 15.33,
+     "az": 53.4,
+     "elev": 55.2,
+     "pitch": 49.2,
+     "dist": 0.868,
+     "ring": 0
+    },
+    {
+     "name": "00478.jpg",
+     "clip": "",
+     "t": 15.93,
+     "az": 41.9,
+     "elev": 52.3,
+     "pitch": 49.2,
+     "dist": 0.896,
+     "ring": 0
+    },
+    {
+     "name": "00484.jpg",
+     "clip": "",
+     "t": 16.13,
+     "az": 37.5,
+     "elev": 51.5,
+     "pitch": 49.3,
+     "dist": 0.917,
+     "ring": 0
+    },
+    {
+     "name": "00509.jpg",
+     "clip": "",
+     "t": 16.97,
+     "az": 10.7,
+     "elev": 52.7,
+     "pitch": 49.7,
+     "dist": 0.896,
+     "ring": 0
+    },
+    {
+     "name": "00510.jpg",
+     "clip": "",
+     "t": 17.0,
+     "az": 9.8,
+     "elev": 52.6,
+     "pitch": 49.7,
+     "dist": 0.898,
+     "ring": 0
+    },
+    {
+     "name": "00537.jpg",
+     "clip": "",
+     "t": 17.9,
+     "az": 344.4,
+     "elev": 47.7,
+     "pitch": 49.3,
+     "dist": 1.006,
+     "ring": 0
+    },
+    {
+     "name": "00542.jpg",
+     "clip": "",
+     "t": 18.07,
+     "az": 339.0,
+     "elev": 47.1,
+     "pitch": 49.1,
+     "dist": 1.024,
+     "ring": 0
+    },
+    {
+     "name": "00561.jpg",
+     "clip": "",
+     "t": 18.7,
+     "az": 322.0,
+     "elev": 43.5,
+     "pitch": 48.6,
+     "dist": 1.087,
+     "ring": 0
+    },
+    {
+     "name": "00583.jpg",
+     "clip": "",
+     "t": 19.44,
+     "az": 312.3,
+     "elev": 40.9,
+     "pitch": 47.7,
+     "dist": 1.172,
+     "ring": 0
+    },
+    {
+     "name": "00597.jpg",
+     "clip": "",
+     "t": 19.9,
+     "az": 305.1,
+     "elev": 41.9,
+     "pitch": 47.1,
+     "dist": 1.139,
+     "ring": 0
+    },
+    {
+     "name": "00600.jpg",
+     "clip": "",
+     "t": 20.0,
+     "az": 304.3,
+     "elev": 41.9,
+     "pitch": 47.0,
+     "dist": 1.137,
+     "ring": 0
+    },
+    {
+     "name": "00620.jpg",
+     "clip": "",
+     "t": 20.67,
+     "az": 303.0,
+     "elev": 42.5,
+     "pitch": 46.2,
+     "dist": 1.136,
+     "ring": 0
+    },
+    {
+     "name": "00632.jpg",
+     "clip": "",
+     "t": 21.07,
+     "az": 303.0,
+     "elev": 43.0,
+     "pitch": 45.9,
+     "dist": 1.128,
+     "ring": 0
+    },
+    {
+     "name": "00648.jpg",
+     "clip": "",
+     "t": 21.6,
+     "az": 302.6,
+     "elev": 42.9,
+     "pitch": 45.6,
+     "dist": 1.125,
+     "ring": 0
+    },
+    {
+     "name": "00664.jpg",
+     "clip": "",
+     "t": 22.14,
+     "az": 303.0,
+     "elev": 42.5,
+     "pitch": 45.6,
+     "dist": 1.131,
+     "ring": 0
+    },
+    {
+     "name": "00688.jpg",
+     "clip": "",
+     "t": 22.94,
+     "az": 303.8,
+     "elev": 42.4,
+     "pitch": 45.6,
+     "dist": 1.126,
+     "ring": 0
+    },
+    {
+     "name": "00692.jpg",
+     "clip": "",
+     "t": 23.07,
+     "az": 303.7,
+     "elev": 42.5,
+     "pitch": 45.7,
+     "dist": 1.123,
+     "ring": 0
+    },
+    {
+     "name": "00718.jpg",
+     "clip": "",
+     "t": 23.94,
+     "az": 303.2,
+     "elev": 43.0,
+     "pitch": 46.0,
+     "dist": 1.106,
+     "ring": 0
+    },
+    {
+     "name": "00724.jpg",
+     "clip": "",
+     "t": 24.14,
+     "az": 303.3,
+     "elev": 43.0,
+     "pitch": 46.0,
+     "dist": 1.108,
+     "ring": 0
+    },
+    {
+     "name": "00748.jpg",
+     "clip": "",
+     "t": 24.94,
+     "az": 305.7,
+     "elev": 43.1,
+     "pitch": 46.3,
+     "dist": 1.103,
+     "ring": 0
+    },
+    {
+     "name": "00752.jpg",
+     "clip": "",
+     "t": 25.07,
+     "az": 306.5,
+     "elev": 43.1,
+     "pitch": 46.4,
+     "dist": 1.1,
+     "ring": 0
+    },
+    {
+     "name": "00776.jpg",
+     "clip": "",
+     "t": 25.87,
+     "az": 313.6,
+     "elev": 42.9,
+     "pitch": 46.5,
+     "dist": 1.088,
+     "ring": 0
+    },
+    {
+     "name": "00794.jpg",
+     "clip": "",
+     "t": 26.47,
+     "az": 315.6,
+     "elev": 42.8,
+     "pitch": 46.5,
+     "dist": 1.086,
+     "ring": 0
+    },
+    {
+     "name": "00804.jpg",
+     "clip": "",
+     "t": 26.8,
+     "az": 316.4,
+     "elev": 42.8,
+     "pitch": 46.5,
+     "dist": 1.081,
+     "ring": 0
+    },
+    {
+     "name": "00824.jpg",
+     "clip": "",
+     "t": 27.47,
+     "az": 317.3,
+     "elev": 42.7,
+     "pitch": 46.5,
+     "dist": 1.074,
+     "ring": 0
+    },
+    {
+     "name": "00832.jpg",
+     "clip": "",
+     "t": 27.74,
+     "az": 317.5,
+     "elev": 42.8,
+     "pitch": 46.5,
+     "dist": 1.071,
+     "ring": 0
+    },
+    {
+     "name": "00848.jpg",
+     "clip": "",
+     "t": 28.27,
+     "az": 318.5,
+     "elev": 42.6,
+     "pitch": 46.5,
+     "dist": 1.079,
+     "ring": 0
+    },
+    {
+     "name": "00856.jpg",
+     "clip": "",
+     "t": 28.54,
+     "az": 319.0,
+     "elev": 42.6,
+     "pitch": 46.5,
+     "dist": 1.079,
+     "ring": 0
+    },
+    {
+     "name": "00870.jpg",
+     "clip": "",
+     "t": 29.0,
+     "az": 321.7,
+     "elev": 43.1,
+     "pitch": 46.6,
+     "dist": 1.053,
+     "ring": 0
+    },
+    {
+     "name": "00896.jpg",
+     "clip": "",
+     "t": 29.87,
+     "az": 328.1,
+     "elev": 46.4,
+     "pitch": 46.7,
+     "dist": 0.97,
+     "ring": 0
+    },
+    {
+     "name": "00904.jpg",
+     "clip": "",
+     "t": 30.14,
+     "az": 329.3,
+     "elev": 46.5,
+     "pitch": 46.8,
+     "dist": 0.959,
+     "ring": 0
+    },
+    {
+     "name": "00916.jpg",
+     "clip": "",
+     "t": 30.54,
+     "az": 329.5,
+     "elev": 46.7,
+     "pitch": 47.0,
+     "dist": 0.966,
+     "ring": 0
+    },
+    {
+     "name": "00940.jpg",
+     "clip": "",
+     "t": 31.34,
+     "az": 330.9,
+     "elev": 45.8,
+     "pitch": 47.3,
+     "dist": 0.987,
+     "ring": 0
+    },
+    {
+     "name": "00956.jpg",
+     "clip": "",
+     "t": 31.87,
+     "az": 331.9,
+     "elev": 45.9,
+     "pitch": 47.3,
+     "dist": 0.984,
+     "ring": 0
+    },
+    {
+     "name": "00964.jpg",
+     "clip": "",
+     "t": 32.14,
+     "az": 332.0,
+     "elev": 45.9,
+     "pitch": 47.3,
+     "dist": 0.983,
+     "ring": 0
+    },
+    {
+     "name": "00976.jpg",
+     "clip": "",
+     "t": 32.54,
+     "az": 332.1,
+     "elev": 45.8,
+     "pitch": 47.3,
+     "dist": 0.985,
+     "ring": 0
+    },
+    {
+     "name": "01004.jpg",
+     "clip": "",
+     "t": 33.47,
+     "az": 331.4,
+     "elev": 45.6,
+     "pitch": 47.0,
+     "dist": 0.994,
+     "ring": 0
+    },
+    {
+     "name": "01012.jpg",
+     "clip": "",
+     "t": 33.74,
+     "az": 331.1,
+     "elev": 45.4,
+     "pitch": 46.8,
+     "dist": 1.009,
+     "ring": 0
+    },
+    {
+     "name": "01034.jpg",
+     "clip": "",
+     "t": 34.47,
+     "az": 329.5,
+     "elev": 45.1,
+     "pitch": 45.9,
+     "dist": 1.055,
+     "ring": 0
+    },
+    {
+     "name": "01048.jpg",
+     "clip": "",
+     "t": 34.94,
+     "az": 329.1,
+     "elev": 44.8,
+     "pitch": 45.4,
+     "dist": 1.066,
+     "ring": 0
+    },
+    {
+     "name": "01060.jpg",
+     "clip": "",
+     "t": 35.34,
+     "az": 328.9,
+     "elev": 44.7,
+     "pitch": 45.1,
+     "dist": 1.07,
+     "ring": 0
+    },
+    {
+     "name": "01065.jpg",
+     "clip": "",
+     "t": 35.5,
+     "az": 328.6,
+     "elev": 44.6,
+     "pitch": 45.0,
+     "dist": 1.071,
+     "ring": 0
+    }
+   ],
+   "rings": [
+    {
+     "clip": "",
+     "ring": 0,
+     "n": 72,
+     "t": [
+      0.27,
+      35.5
+     ],
+     "elev_median": 46.4,
+     "elev_range": [
+      40.9,
+      55.4
+     ],
+     "pitch_median": 46.9,
+     "dist_median": 1.0,
+     "largest_azimuth_gap_deg": 236.4,
+     "gap_between_deg": [
+      66.2,
+      302.6
+     ]
+    }
+   ],
+   "turns": {
+    "-": 0.09
+   },
+   "elevation_bands": {
+    "below centre (<0 deg)": {
+     "n": 0,
+     "largest_azimuth_gap_deg": 360.0
+    },
+    "low (0-20 deg)": {
+     "n": 0,
+     "largest_azimuth_gap_deg": 360.0
+    },
+    "mid (20-40 deg)": {
+     "n": 0,
+     "largest_azimuth_gap_deg": 360.0
+    },
+    "high (>40 deg)": {
+     "n": 72,
+     "largest_azimuth_gap_deg": 236.4
+    }
+   },
+   "elev_min": 40.9,
+   "elev_max": 55.4,
+   "pitch_median": 46.9,
+   "pitch_range": [
+    44.6,
+    50.3
+   ],
+   "largest_azimuth_gap_deg": 236.4,
+   "largest_gap_between_deg": [
+    66.2,
+    302.6
+   ]
+  },
+  "scene": {
+   "plane": {
+    "inliers": 17573,
+    "normal_vs_up_deg": 0.0,
+    "centre_height": 4.5585,
+    "centre_height_over_cam_dist": 0.589,
+    "dominant_plane_below": 0.0,
+    "dominant_plane_inliers": 17573,
+    "normal": [
+     0.08181522305277383,
+     -0.715194057049663,
+     -0.6941208324475417
+    ],
+    "point": [
+     -0.8605106244119268,
+     6.10500210299273,
+     8.319046255179062
+    ]
+   },
+   "object_extents": null,
+   "blue_ruler_candidates": []
+  },
+  "below_table": [],
+  "sparse_points_exported": 37456
+ }
+}

@@ -1,0 +1,642 @@
+{
+ "note": "AI-assisted review of the frames: one agent reviewed the clip, a second checked every claim against the frames. A draft to check, not ground truth.",
+ "review": {
+  "clip": "IMG_5258",
+  "machine": {
+   "brand": "De'Longhi",
+   "model_text": "No model number is visible in any frame. Front: a 'DēLonghi' badge and four round chrome buttons labelled 'Espresso' (one-cup icon), '2 X Espresso' (two-cup icon), a steam symbol and a power symbol. Right side panel: a rotary knob with '0' at the top and a steam/hot-water icon at lower left. Water tank: a 'MAX' line and an embossed De'Longhi oval logo. A pictogram instruction sticker is under the tank lid.",
+   "evidence": "00012.jpg 0.4 s (badge and button labels), 00913.jpg 30.43 s ('Espresso' label above the thumb), 00130.jpg 4.33 s (side knob with '0' and icon), 00268.jpg 8.93 s (tank logo, MAX line, lid sticker). IMG_5256/contact.jpg and IMG_5256/work/frames/00014.jpg show the same black De'Longhi: the same four labelled buttons, the same clear tape strips across the drip grate, the same portafilter on the same white marble coffee table, the same leather sofa behind it and a Stanley PowerLock 25' tape measure.",
+   "same_as_expected": "yes",
+   "notes": "Same machine and room as IMG_5256, filmed on the same iPhone 14 Pro Max (IMG_5256 at 15:13:05, this clip at 15:15:54, from meta.json). The demonstrator is different: white sleeves in IMG_5256, grey sleeves here. The setup was touched between the two takes: the tape measure lies the other way round (reel at the left in IMG_5256 00014.jpg, at the right here in 00113.jpg). The exact model cannot be read."
+  },
+  "setting": {
+   "support": "Handheld, apparently by a second person; no tripod. At 6.47 s (00194.jpg) both of the demonstrator's hands are on the water tank while the camera is still moving (azimuth goes from 57.5 to 82.2 deg between 5.23 and 7.47 s in report.json).",
+   "camera_motion": "The camera moves through the whole clip. Route: front (0.4 s, 00012) -> right side for the tank (az +57 to +89 deg, 4.8-14.1 s) -> back through the front (18.4 s) -> front-left for the portafilter (az about -43 deg, 21.7-28.5 s) -> front-left for the button (az -41 to -23 deg) -> sweep to front-right for the knob (az -18 to +38 deg, 32.5-35.4 s). In total it covers about 140 deg of azimuth (largest gap 220.5 deg, report). Movement within steps: tank removal up to 16% of the camera distance and 7 deg rotation between sampled frames (5.2-7.5 s); tank insertion 11% / 4 deg, with elevation rising 42.5 -> 48.1 deg (11.0-11.9 s); button press up to 14% / 8 deg (28.5-30.4 s); knob 16-22% / 10-17 deg per ~0.6 s (32.5-35.4 s). Nearly still during the lid swings (8.0-11.0 s, <=2.4 deg) and the portafilter turns (23.5-28.0 s, <=1 deg, <=1.1% of distance). Rotation and translation come from cameras.json (translation as % of the median camera distance); azimuths come from report.json, where the centre is only roughly fixed.",
+   "framing": "Portrait 1080x1920 at close range. Front views show the whole machine plus the tape measure (00012.jpg 0.4 s, 01009.jpg 33.6 s). Tank steps show only the right side and the rear bay, with the front half of the machine cut off at the left edge (00224-00406). Portafilter steps show the left side from front-left and above; the group head is hidden under the body overhang (00724.jpg). Button from the front-left (00913.jpg). Knob from the front-right (01092.jpg). The camera looks down steeply: pitch 36-48 deg (median 40.1), elevation 33-48 deg (report).",
+   "lighting_exposure": "Indoor daylight (bright warm reflections on the hardwood floor, 00240.jpg). Sharp throughout: no blurry stretches, sharpness median 664 (report). Highlights are clipped on a median 27.3% of pixels, max 37.7% (report): the white marble tabletop and chrome parts blow out, while the black machine is dark but still readable. Brightness median 160.8, range 142.4-172.3. HLG HDR / Dolby Vision. Whether exposure and focus were locked cannot be told.",
+   "scale_reference": "A yellow Stanley tape measure in inches ('STANLEY' printed on the blade, 00688.jpg) lies extended along the front of the machine. It is readable at 0.4 s (00012.jpg, about 2-14 in) and at the end (01108.jpg, 4-16 in). It lies the other way round from IMG_5256. There is no printed marker, and no machine measurements are shown.",
+   "people": "One demonstrator; only hands and forearms are visible (grey long sleeves, a ring on the ring finger: 00194.jpg, 00650.jpg, 00896.jpg). The camera operator is never seen, and no faces appear. This is a different person from IMG_5256 (white sleeves in its contact sheet). No other people are seen; the background doorway shows only chair legs (00446.jpg).",
+   "packaging_tags": "The machine looks new. Clear packaging tape strips run across both ends of the drip grate (00012.jpg 0.4 s, still there in 01108.jpg 36.9 s). Clear tape strips and a pictogram instruction sticker are on the underside of the water-tank lid (00268.jpg 8.93 s). An orange plastic tie sits at the water inlet in the tank bay base (00224.jpg 7.47 s, 00284.jpg 9.47 s). Fingerprint smudges are on the glossy cup-warmer insert (00704.jpg).",
+   "power_water": "The power cord is attached at the back and runs off the table (00130.jpg 4.33 s, 00224.jpg 7.47 s); whether it is plugged into the wall cannot be seen. No button lights up at any time, including after the Espresso press (00948.jpg 31.6 s, 01108.jpg 36.9 s), so the machine appears to be off. Everything is dry: the water tank is empty (00268.jpg 8.93 s), the portafilter basket is empty, and no coffee, cup or water is used (00012.jpg).",
+   "notes": "Recorded 2026-12-12 15:15:54 on an iPhone 14 Pro Max; 37.5 s at 30 fps (report). It started about 3 min after IMG_5256 (15:13:05). All 75 selected frames registered in COLMAP (0.772 px), so per-frame camera poses exist to compensate for the handheld motion. There is no speech at all. Background: leather sofas, hardwood floor, a rug and a doorway. The marble table is smooth and has little texture."
+  },
+  "steps": [
+   {
+    "n": 1,
+    "start_s": 5.4,
+    "end_s": 7.5,
+    "instruction": "Lift the water tank up out of its bay at the back of the machine",
+    "part": "water_tank",
+    "motion": "slide",
+    "direction_axis": "The tank slides straight up along the machine's vertical axis out of the rear bay. At 5.70 s its lid is still flush with the top; at 6.47 s it is clear of the body. It is then carried to the right of the machine and set upright beside it. Travel is about the full tank height and cannot be measured here.",
+    "start_end_visible": "both",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "yes",
+    "hand_hides_axis": "partly",
+    "quality": "usable",
+    "evidence": "00145.jpg 4.83 s hand approaching; 00157.jpg 5.23 s hand over the tank; 00171.jpg 5.70 s hand on the seated tank; 00194.jpg 6.47 s tank lifted above the body in both hands; 00206.jpg 6.87 s tank out to the right; 00224.jpg 7.47 s and 00240.jpg 8.00 s tank beside the machine, empty bay with water inlet visible.",
+    "notes": "No pause before the lift: the hand arrives about 5.4 s and the tank is out by 6.47 s. The slide itself takes less than 0.8 s, with no sampled frame mid-slide. Filmed from the right side (azimuth 57-82 deg); the camera swept about 25 deg of azimuth during the step and moved up to 16% of its distance between 5.70 and 6.47 s. The front half of the machine is out of frame."
+   },
+   {
+    "n": 2,
+    "start_s": 8,
+    "end_s": 8.9,
+    "instruction": "Open the water tank lid",
+    "part": "water_tank_lid",
+    "motion": "swing",
+    "direction_axis": "The lid swings up about 90-110 deg, from flat on the tank to about vertical, about a horizontal hinge along one top edge of the tank (the far/right edge in the right-side view, 00268.jpg). The tank is standing off the machine, beside it.",
+    "start_end_visible": "both",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "yes",
+    "hand_hides_axis": "no",
+    "quality": "usable",
+    "evidence": "00240.jpg 8.00 s lid closed, hand on the tank; 00268.jpg 8.93 s lid open, with the hinge and the empty tank (MAX line, embossed logo) visible; 00284.jpg 9.47 s, 00294.jpg 9.80 s and 00300.jpg 10.00 s lid held open.",
+    "notes": "Not one of the nine shared steps. The parent part (the tank) is detached from the machine, so the hinge is not on the body. The opening happens between the 8.00 s and 8.93 s frames, with no sampled frame mid-swing. The open position is held about 1 s (8.93-10.0 s) with the hand on the lid. The camera is nearly still (2.4 deg rotation over 8.0-8.93 s)."
+   },
+   {
+    "n": 3,
+    "start_s": 10,
+    "end_s": 10.7,
+    "instruction": "Close the water tank lid",
+    "part": "water_tank_lid",
+    "motion": "swing",
+    "direction_axis": "The lid swings back down about 90-110 deg about the same hinge until it lies flat on the tank (the reverse of step 2). The tank is still off the machine.",
+    "start_end_visible": "both",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "yes",
+    "hand_hides_axis": "partly",
+    "quality": "usable",
+    "evidence": "00300.jpg 10.00 s lid still open; 00322.jpg 10.73 s lid closed with both hands on the tank; 00330.jpg 11.00 s tank already moving toward the machine.",
+    "notes": "Not a shared step. The closing falls between the 10.00 s and 10.73 s frames. The closed state is held only about 0.3 s before the tank is moved. Camera still (<=1.6 deg)."
+   },
+   {
+    "n": 4,
+    "start_s": 10.8,
+    "end_s": 13.9,
+    "instruction": "Put the water tank back into its bay",
+    "part": "water_tank",
+    "motion": "slide",
+    "direction_axis": "The tank is carried back over the rear bay and slid straight down along the machine's vertical axis until its lid is flush with the top. It is nearly seated at 11.93-12.27 s, lifted again by a few cm at 12.60 s, and pushed down flush by 13.20 s.",
+    "start_end_visible": "both",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "yes",
+    "hand_hides_axis": "partly",
+    "quality": "usable",
+    "evidence": "00322.jpg 10.73 s tank beside the machine; 00330.jpg 11.00 s moving (blurred); 00358.jpg 11.93 s and 00368.jpg 12.27 s nearly seated; 00378.jpg 12.60 s raised again, clear wall visible above the body; 00396.jpg 13.20 s and 00406.jpg 13.53 s flush, hands pressing; 00424.jpg 14.13 s hands leaving; 00446.jpg 14.87 s seated, no hands.",
+    "notes": "Includes a lift-and-reseat (12.27-13.20 s), a repeated part of the insertion. Between 11.00 and 11.93 s the camera moved 11% of its distance and its elevation rose from 42.5 to 48.1 deg; it was then still (<=1 deg) until 13.53 s. The end is held about 0.6 s with hands on the tank; the hands release about 13.9 s."
+   },
+   {
+    "n": 5,
+    "start_s": 21.5,
+    "end_s": 23,
+    "instruction": "Pick up the portafilter and insert it into the group head",
+    "part": "portafilter",
+    "motion": "slide",
+    "direction_axis": "The portafilter is picked up from the table and pushed straight up into the group head from below, along the group head's vertical axis. The handle ends up pointing roughly forward, slightly left of straight ahead.",
+    "start_end_visible": "end only",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "partly",
+    "hand_hides_axis": "yes",
+    "quality": "poor",
+    "evidence": "00611.jpg 20.37 s portafilter on the table; 00634.jpg 21.13 s hand reaching; 00650.jpg 21.67 s hand grasps it; 00661.jpg 22.03 s carried toward the machine (blurred); 00688.jpg 22.93 s in the group head, with the other hand coming onto the cup warmer; 00704.jpg 23.47 s, 00724.jpg 24.13 s and 00736.jpg 24.53 s held in place.",
+    "notes": "The insertion itself (from just below the group head to seated) is never captured as a still state. The view is from the front-left and above (azimuth about -44 deg, pitch 44-46 deg), so the group head and basket are hidden under the body overhang and by the hand. The camera moved 19% of its distance between 22.03 and 22.93 s. The second hand braces the cup warmer from 22.9 s. The hand does not let go before steps 6-7."
+   },
+   {
+    "n": 6,
+    "start_s": 24.5,
+    "end_s": 25.2,
+    "instruction": "Turn the portafilter back to the left (corrective)",
+    "part": "portafilter",
+    "motion": "turn",
+    "direction_axis": "The handle turns right to left as seen from the front (clockwise seen from above), about the group head's vertical axis. It goes from about 15-20 deg to about 45-60 deg left of straight ahead, toward the camera: roughly 30-40 deg, judged from image angles.",
+    "start_end_visible": "both",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "partly",
+    "hand_hides_axis": "yes",
+    "quality": "usable",
+    "evidence": "00736.jpg 24.53 s handle pointing to the lower right of the frame; 00756.jpg 25.20 s and 00768.jpg 25.60 s handle pointing toward the camera. The camera is static across these frames (<=0.4 deg, cameras.json).",
+    "notes": "A repeated, corrective manipulation, not a protocol step. It looks like re-seating the portafilter at the insertion angle before locking; whether it was engaged before cannot be seen. It should be trimmed or labelled."
+   },
+   {
+    "n": 7,
+    "start_s": 25.6,
+    "end_s": 28.3,
+    "instruction": "Turn the portafilter to the right to lock it",
+    "part": "portafilter",
+    "motion": "turn",
+    "direction_axis": "The handle turns left to right as seen from the front (counterclockwise seen from above), about the vertical axis of the group head. It goes from about 45-60 deg left of straight ahead to about straight ahead or slightly right: roughly 50-70 deg, judged from foreshortened image angles.",
+    "start_end_visible": "both",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "partly",
+    "hand_hides_axis": "yes",
+    "quality": "usable",
+    "evidence": "00768.jpg 25.60 s start (handle toward the camera); 00794.jpg 26.47 s mid-turn; 00804.jpg 26.80 s, 00820.jpg 27.33 s, 00828.jpg 27.60 s and 00840.jpg 28.00 s locked with the hand still on the handle; 00856.jpg 28.53 s released, handle stays; 01009.jpg 33.63 s front view, handle points straight at the camera.",
+    "notes": "The turn spans 25.6-26.8 s. The locked position is held about 1.2 s with the hand on (26.8-28.0 s) and released about 28.3 s. This is the best-filmed step: the camera is almost static from 23.5 to 28.0 s (<=1 deg and <=1.1% of distance between frames). The group head is hidden under the body overhang and by the hand, and the other hand presses on the cup warmer (00704-00840)."
+   },
+   {
+    "n": 8,
+    "start_s": 29.1,
+    "end_s": 31.3,
+    "instruction": "Press the Espresso button",
+    "part": "button_espresso",
+    "motion": "press",
+    "direction_axis": "The thumb pushes the leftmost front-panel button (labelled 'Espresso', one-cup icon) straight into the front panel, toward the back of the machine. The button's travel is not visible under the thumb.",
+    "start_end_visible": "both",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "yes",
+    "hand_hides_axis": "yes",
+    "quality": "usable",
+    "evidence": "00856.jpg 28.53 s button free; 00874.jpg 29.13 s hand on the front-left corner; 00896.jpg 29.87 s thumb on the Espresso button; 00913.jpg 30.43 s and 00928.jpg 30.93 s thumb pressing, with the 'Espresso' label readable above it; 00944.jpg 31.47 s hand leaving (blurred); 00948.jpg 31.60 s no hand, no lights.",
+    "notes": "The fingers wrap the machine's left side while the thumb presses, bracing it. The camera moved during the approach and the press: azimuth went from -41.5 to -23.2 deg over 28.5-30.9 s, with up to 8 deg rotation per 0.7 s. No light comes on after the press."
+   },
+   {
+    "n": 9,
+    "start_s": 33,
+    "end_s": 36.7,
+    "instruction": "Turn the steam knob from 0 toward the steam setting",
+    "part": "steam_knob",
+    "motion": "turn",
+    "direction_axis": "The knob on the right side panel turns about its own horizontal axis, which is perpendicular to the side panel (the machine's left-right axis). Seen facing the right side, its dark pointer stripe moves from about 10-11 o'clock at the '0' mark to about 9 o'clock, toward the steam icon at lower left. That is counterclockwise seen from the right, with the top of the knob moving toward the front: roughly 45-60 deg (judged from oblique views, not measurable precisely).",
+    "start_end_visible": "end only",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "partly",
+    "hand_hides_axis": "partly",
+    "quality": "poor",
+    "evidence": "Start state: 00130.jpg 4.33 s and 00474.jpg 15.80 s, pointer at 0 (enlarged crops). Then: 00968.jpg 32.27 s hand at the right edge; 00994.jpg 33.13 s fingers reach the knob; 01009.jpg 33.63 s gripping; 01028.jpg 34.27 s and 01035.jpg 34.50 s knob edge-on from the front with the thumb on it; 01062.jpg 35.40 s gripped, pointer already at about 9 o'clock; 01079.jpg 35.97 s and 01092.jpg 36.40 s gripped; 01108.jpg 36.93 s and 01112.jpg 37.07 s released, pointer at about 9 o'clock.",
+    "notes": "The rotation itself is never visible. It happens between 33.6 and 35.4 s, while the camera swings from azimuth -7 to +37 deg (10-17 deg rotation per ~0.6 s) and the knob is edge-on or covered by the hand. The start position was last seen at 15.8 s, about 17 s earlier. The end position is visible without the hand for only about 0.5 s before the clip ends at 37.47 s. The knob is left open; there is no close step."
+   }
+  ],
+  "protocol": [
+   {
+    "item": "Machine off and every motion done dry (no water, no coffee)",
+    "status": "met",
+    "evidence": "No button lights up at any time, even after the Espresso press (00012.jpg 0.4 s, 00948.jpg 31.6 s, 01108.jpg 36.9 s). The tank is empty (00268.jpg 8.93 s) and the basket is empty (00012.jpg). Whether it was unplugged cannot be seen (the cord leaves the table, 00130.jpg)."
+   },
+   {
+    "item": "About nine steps shared by all four machines, each one part plus a swing, slide or turn",
+    "status": "partly",
+    "evidence": "There are 9 manipulations, but only 4 of the 9 shared steps: water tank out (5.4-7.5 s), portafilter lock (25.6-26.8 s), brew-button press (29.1-31.3 s) and steam knob open (33.0-36.7 s). The rest are extras: lid open/close, tank re-insert, portafilter insert and a corrective turn. Missing: power on, portafilter removal, drip tray, steam wand swing, steam knob close."
+   },
+   {
+    "item": "Camera on a tripod",
+    "status": "not met",
+    "evidence": "Handheld. The camera orbits about 140 deg of azimuth (front at 0.4 s, right side at 4.8-14.1 s, front-left at 20.4-31.6 s, front-right at 35.4-37 s; report.json). Between sampled frames it rotates up to 17 deg (17.7-18.4 s, cameras.json). Both of the demonstrator's hands are on the tank at 6.47 s while the camera moves."
+   },
+   {
+    "item": "Camera at about chest height, 30-45 deg off the front",
+    "status": "partly",
+    "evidence": "Some angles are in range: azimuth about -43 deg for the portafilter (21.7-28.5 s), -41 to -23 deg for the button and +37 deg at the end of the knob step (report.json). The tank steps are filmed from the side (+57 to +89 deg), and the camera looks down 36-48 deg (pitch median 40.1, report.md)."
+   },
+   {
+    "item": "60 fps",
+    "status": "not met",
+    "evidence": "30.0 fps, 1124 frames (report.md, meta.json)."
+   },
+   {
+    "item": "Focus and exposure locked",
+    "status": "cannot tell",
+    "evidence": "No focus hunting or blur (0 blurry stretches, report.md). Brightness varies 142-172 as the view changes. The lock state is not visible."
+   },
+   {
+    "item": "Camera still within each step; moved only between steps when a part is out of view",
+    "status": "partly",
+    "evidence": "Still during the lid swings (8.0-11.0 s, <=2.4 deg) and the portafilter turns (23.5-28.0 s, <=1 deg). Moving during the tank removal (5.2-7.5 s, up to 16% of distance / 7 deg), the tank insertion (11.0-11.9 s), the button press (28.5-30.4 s, up to 8 deg) and the knob turn (32.5-35.4 s, 10-17 deg per ~0.6 s), from cameras.json."
+   },
+   {
+    "item": "Narrate each step",
+    "status": "not met",
+    "evidence": "transcript.json has speech_s 0 and no segments; the audio was checked and contains no speech."
+   },
+   {
+    "item": "Each motion slow and complete",
+    "status": "partly",
+    "evidence": "Every motion reaches its end state: tank out 7.47 s and back 13.2 s, lid open 8.93 s and closed 10.73 s, portafilter locked 26.8 s, knob moved by 35.4 s. But the tank lift takes under 0.8 s (5.70-6.47 s), and the lid opens and closes in under 0.9 s each, with no in-between sampled frame."
+   },
+   {
+    "item": "Pause about 1 s at the start and end positions",
+    "status": "partly",
+    "evidence": "End holds exist: lid open 8.93-10.0 s, portafilter locked 26.8-28.0 s, thumb on the button 29.87-30.93 s. There is no start pause before the tank lift (the hand arrives about 5.4 s and the tank is out by 6.47 s). The knob's start is not shown and its end is visible only about 0.5 s (36.93-37.47 s)."
+   },
+   {
+    "item": "Hand kept off the hinge or axis",
+    "status": "partly",
+    "evidence": "The lid hinge stays visible (00268.jpg). The hand wraps the portafilter at the group head (00724-00840), the thumb covers the button (00913.jpg) and the fingers cover the knob face (01062-01092)."
+   },
+   {
+    "item": "Part and what it attaches to both in frame",
+    "status": "partly",
+    "evidence": "The tank and its rear bay are in frame (00194-00406), and so are the knob and side panel at the end (01108.jpg). The group head is hidden under the body overhang from the high front-left view (00688-00840). The knob is edge-on from the front at 33.6-34.5 s."
+   },
+   {
+    "item": "Machine not moved between the static scan and the step videos",
+    "status": "cannot tell",
+    "evidence": "This clip contains no scan. The tape measure lies the other way round compared with IMG_5256 (IMG_5256 00014.jpg against 00113.jpg here), so the scene was touched between takes."
+   }
+  ],
+  "problems": [
+   {
+    "severity": "major",
+    "what": "The handheld camera moves during steps, so part motion is mixed with camera motion.",
+    "times": "5.2-7.5 s (tank out: up to 16% of distance and 7 deg per frame pair); 11.0-11.9 s (tank in); 28.5-30.4 s (button, up to 8 deg); 32.5-35.4 s (knob, 10-17 deg per ~0.6 s, azimuth -18 to +38 deg)",
+    "fix": "Re-shoot on a tripod at chest height, about 30-45 deg off the front. Move the tripod only between steps, when a part is out of view, and keep it still for the whole step."
+   },
+   {
+    "severity": "major",
+    "what": "The steam knob turn cannot be observed. Its start position was last seen 17 s earlier, the knob is edge-on or covered by the hand while it turns, and the end position is shown for only about 0.5 s before the clip ends.",
+    "times": "15.8 s (last view of the start); 33.0-37.47 s",
+    "fix": "Film the right side panel square-on with the 0 mark and the steam icon in view. Pause 1 s at 0, turn slowly with fingertips on the rim, pause 1 s at the end, then close the knob as its own step. Keep recording 2 s after release."
+   },
+   {
+    "severity": "major",
+    "what": "The portafilter's axis and the group head are hidden by the body overhang and the hand, and an extra corrective back-turn comes before the lock.",
+    "times": "21.5-28.3 s; back-turn 24.5-25.2 s",
+    "fix": "Put the camera front-left at group-head height or slightly below, so the group head is visible. Insert once with the handle about 45 deg left, pause 1 s, then make a single slow turn to the right and pause. Hold the handle near its end and brace the machine from the back."
+   },
+   {
+    "severity": "major",
+    "what": "There is no narration (no speech at all), so the steps have no spoken labels or boundaries.",
+    "times": "0-37.5 s",
+    "fix": "Say 'Step N: <part> <action>' before each step."
+   },
+   {
+    "severity": "major",
+    "what": "Only 4 of the 9 shared steps are covered. Missing: turn on the power, remove the portafilter, pull out the drip tray, swing the steam wand out, close the steam knob.",
+    "times": "whole clip",
+    "fix": "Record the missing steps on this machine in the same setup, with the machine not moved since the static scan."
+   },
+   {
+    "severity": "minor",
+    "what": "Recorded at 30 fps instead of 60, and several motions are faster than the sampled frames: the tank lift takes under 0.8 s, the lid opens in under 0.9 s and closes in under 0.7 s.",
+    "times": "5.70-6.47 s; 8.0-8.93 s; 10.0-10.73 s",
+    "fix": "Set 60 fps and make each motion last about 2 s."
+   },
+   {
+    "severity": "minor",
+    "what": "The water-tank lid is opened and closed while the tank is off the machine. These are extra steps on a detached part, and their hinge is not on the body.",
+    "times": "8.0-10.7 s",
+    "fix": "Drop them, or film the lid as its own step with the tank seated in the machine."
+   },
+   {
+    "severity": "minor",
+    "what": "The tank insertion includes a lift-and-reseat.",
+    "times": "12.27-13.2 s",
+    "fix": "Insert the tank in one clean downward motion, or mark the reseat to be trimmed."
+   },
+   {
+    "severity": "minor",
+    "what": "Packaging is still on the machine: tape strips on the drip grate, tape and a sticker under the tank lid, and an orange tie at the tank inlet.",
+    "times": "0.4 s (00012.jpg); 7.47-9.47 s (00224, 00268, 00284); 36.9 s (01108.jpg)",
+    "fix": "Remove the packaging before both the static scan and the step videos, or keep it identical in both."
+   },
+   {
+    "severity": "minor",
+    "what": "Highlights are clipped (median 27%, max 38% of pixels) on the white marble table and the chrome parts.",
+    "times": "whole clip",
+    "fix": "Lock exposure on the machine at about -0.7 EV and soften the window light."
+   },
+   {
+    "severity": "minor",
+    "what": "During the portafilter and button steps the bracing hand rests on the cup warmer or the left side. It blocks the view of the body and may nudge the machine.",
+    "times": "22.9-28.0 s; 29.1-30.9 s",
+    "fix": "Brace the machine at the back, or not at all, and keep the free hand away from the part's anchor."
+   },
+   {
+    "severity": "minor",
+    "what": "The setup changed between takes (the tape measure is reversed compared with IMG_5256), so it is not certain the machine stayed where it was scanned.",
+    "times": "0.4-3.8 s (00084.jpg, 00113.jpg) vs IMG_5256 00014.jpg",
+    "fix": "Tape the machine's footprint and the ruler to the table and do not touch them between the scan and the step videos. Re-scan if anything moved."
+   }
+  ],
+  "verdict": "usable_with_caveats",
+  "verdict_reason": "This is sharp footage of the expected De'Longhi, and all 75 frames registered (0.77 px). Each manipulated part and its motion type can be identified:\n- water_tank slides out and back in (5.4-7.5 s, 10.8-13.9 s)\n- water_tank_lid swings (8.0-10.7 s)\n- portafilter is inserted and turned to lock (21.5-28.3 s; the camera is still during the turn)\n- button_espresso is pressed (29.1-31.3 s)\n- steam_knob is turned (33.0-36.7 s)\n\nCaveats:\n- The camera is handheld and moves during the tank, button and knob steps.\n- There is no narration, and it is 30 fps.\n- The group head and portafilter axis are hidden.\n- A corrective back-turn and a tank reseat need trimming.\n- The steam-knob rotation itself is never visible: its start state is only seen at 15.8 s, and its end state for about 0.5 s.\n- Only 4 of the 9 shared steps are covered (no power on, portafilter removal, drip tray, steam wand or steam knob close).\n\nThe clip is good for part identity and motion type and direction. Measuring axis and angle is reasonable only for the portafilter lock and the tank slide; the steam knob and the missing steps should be re-shot."
+ },
+ "check": {
+  "checks": [
+   {
+    "clip": "IMG_5258",
+    "claim": "Same black De'Longhi as IMG_5256. Orange plastic tie at the tank inlet. Tape measure reversed compared with IMG_5256. Different demonstrator.",
+    "verdict": "confirmed",
+    "evidence": "00012 vs 5256 00014: same labels, badge, grate tape, float. 00224/00268: orange tie in the tank bay. Reel at the left in 5256 00014, at the right in 00113. Grey sleeve with a gold band (00874).",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_5258",
+    "claim": "Camera moves during the tank removal (az 58 to 82), the start of insertion (11.0-11.9 s), the button press (az -42 to -23) and the knob approach (32.5-35.4 s). Nearly still during the lid swings and the portafilter turns.",
+    "verdict": "confirmed",
+    "evidence": "cameras.json: 5.7-7.1 deg per step over 5.2-6.5 s; 3.9 deg over 11.0-11.9 s; 5.5-8 deg over 28.5-30.4 s; 10-16 deg over 32.5-35.4 s. Under 1 deg over 23.5-28.0 s. report.json azimuths.",
+    "correction": "After 35.4 s the camera is nearly still again: 4.3, 1.5 and 0.6 deg per step."
+   },
+   {
+    "clip": "IMG_5258",
+    "claim": "Step 1: no pause before the lift; the hand arrives about 5.4 s and the tank is out by 6.47 s.",
+    "verdict": "refuted",
+    "evidence": "Decoded 170-182: hands rest on the seated tank about 5.7-6.1 s. The tank rises about 6.1-6.45 s (186-194) and is set down about 6.9-7.1 s.",
+    "correction": "About a 0.4 s hold before the lift. The times otherwise stand."
+   },
+   {
+    "clip": "IMG_5258",
+    "claim": "Steps 2-3: the lid opens 8.0-8.9 s, is held about 1 s, and closes 10.0-10.7 s, hinge at the far edge of the detached tank.",
+    "verdict": "confirmed",
+    "evidence": "Decoded 252-268: swing about 8.5-8.93 s. 268-300: held open. 300-312: closing about 10.0-10.4 s. 00322: closed.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_5258",
+    "claim": "Step 4: the tank is slid straight down along the vertical axis, with a lift-and-reseat at 12.27-13.2 s.",
+    "verdict": "refuted",
+    "evidence": "Decoded 336-341 (11.2-11.4 s): the tank is tilted as it enters the bay, as in IMG_5256. The reseat is confirmed (00368/00378/00396).",
+    "correction": "Enters tilted, then slides down. The reseat stands."
+   },
+   {
+    "clip": "IMG_5258",
+    "claim": "Step 5: start_end_visible = end only; the insertion is never captured.",
+    "verdict": "refuted",
+    "evidence": "Full-rate frames: decoded 675 (22.5 s) shows the basket just below the group head; 680-685 (22.67-22.83 s) shows it seated.",
+    "correction": "Both ends are visible, but the slide takes about 0.2-0.3 s while the camera moves about 0.3 x its distance."
+   },
+   {
+    "clip": "IMG_5258",
+    "claim": "Step 6 back-turn (24.5-25.2 s, right to left); Step 7 lock (turn 25.6-26.8 s, held to 28.0 s, released 28.3 s); Step 8: the thumb presses the Espresso button.",
+    "verdict": "confirmed",
+    "evidence": "Decoded 742-760: handle swings from lower-right to pointing at the camera. 778-802: back to forward. Held to about 28.2 s. 00896/00913/00928: thumb on the leftmost 'Espresso' button with the fingers flat on the left side.",
+    "correction": "Lock turn at about 25.8-26.6 s."
+   },
+   {
+    "clip": "IMG_5258",
+    "claim": "Knob start state: pointer at '0' (00130 at 4.33 s, 00474 at 15.8 s).",
+    "verdict": "refuted",
+    "evidence": "Near face-on views from the right (00240, 00268, decoded 358, 424, 446; az +85-89): the wedge and stripe point to about 10:30, with '0' printed at 12. In matched-azimuth views (00113 vs decoded 1080) the start stripe sits clearly lower than at the '0' position. Crop: C:\\Users\\leoji\\AppData\\Local\\Temp\\claude\\1d815871db94aba8\\7b4d2d6a-fe69-42df-8598-7d62ce8dc9bc\\scratchpad\\knob_5258_side.jpg",
+    "correction": "Near '0' but about 30 deg short of it, toward steam."
+   },
+   {
+    "clip": "IMG_5258",
+    "claim": "Knob evidence: 01009 (33.63 s) gripping; 01028 (34.27 s) and 01035 (34.50 s) thumb on the knob.",
+    "verdict": "refuted",
+    "evidence": "01009: fingertips only reach the knob. 01028/01035: the hand is open with the palm toward the camera and fingers spread; only the thumb rests on the rim. The fingers wrap the knob from about 34.8 s (decoded 1044-1050).",
+    "correction": "The grip starts at about 34.8 s. Before that is an open-palm hover with the thumb on the rim."
+   },
+   {
+    "clip": "IMG_5258",
+    "claim": "The knob rotation is never visible; it happens between 33.6 and 35.4 s while the camera swings.",
+    "verdict": "refuted",
+    "evidence": "Decoded 1059-1107, with the camera nearly still after 35.4 s: the stripe and face wedge show between the fingers. About 9 o'clock at 35.3 s; up under the '0' mark at 35.7 s; held there to 36.1 s; down to about 9:30 by 36.7 s; released about 36.8 s. Crop: C:\\Users\\leoji\\AppData\\Local\\Temp\\claude\\1d815871db94aba8\\7b4d2d6a-fe69-42df-8598-7d62ce8dc9bc\\scratchpad\\knob_turn_5258c.jpg",
+    "correction": "A back-and-forth. A hidden first turn toward steam (33.6-35.3 s). A visible turn back to '0' (35.3-35.7 s). A visible opening turn from '0' (36.1-36.7 s)."
+   },
+   {
+    "clip": "IMG_5258",
+    "claim": "Knob: end position visible without the hand only about 0.5 s; roughly 45-60 deg.",
+    "verdict": "uncertain",
+    "evidence": "Released about 36.8 s and the clip ends at 37.47 s, so about 0.65 s. The visible '0'-to-end turn looks like about 45-60 deg, but the net change from the start is only about 20-30 deg. Oblique views.",
+    "correction": "End hold about 0.65 s. Angles are estimates."
+   },
+   {
+    "clip": "IMG_5258",
+    "claim": "Protocol/problems: the steam knob close is missing and the knob turn cannot be observed.",
+    "verdict": "refuted",
+    "evidence": "A brief turn back to '0' is visible at 35.3-35.7 s, and a visible opening turn at 36.1-36.7 s, both with a nearly still camera.",
+    "correction": "There is no deliberate close step, but both directions appear in a fumbled sequence that has to be split."
+   },
+   {
+    "clip": "IMG_5258",
+    "claim": "Protocol: machine off = met. (The IMG_5256 review rates the same evidence 'cannot tell'.)",
+    "verdict": "uncertain",
+    "evidence": "No light in either clip, even after the Espresso press (00948, 01108). The plug is never seen.",
+    "correction": "Rate both clips the same way: probably off or unplugged, not confirmed."
+   },
+   {
+    "clip": "IMG_5258",
+    "claim": "Verdict usable_with_caveats.",
+    "verdict": "confirmed",
+    "evidence": "Every part and motion can be identified. The lock and the final knob opening are visible with a still camera.",
+    "correction": ""
+   }
+  ],
+  "missed": [
+   {
+    "clip": "IMG_5258",
+    "what": "The knob step is a back-and-forth. A hidden turn toward steam while the camera swings; a visible turn back to '0'; a 0.4 s hold at '0'; a visible opening turn to about 9:30; released part-open. It needs splitting or trimming; the last segment is the usable 'open'.",
+    "times": "33.6-35.3 s hidden; 35.3-35.7 s to '0'; 35.7-36.1 s hold; 36.1-36.7 s open; release about 36.8 s",
+    "severity": "major"
+   },
+   {
+    "clip": "IMG_5258",
+    "what": "An open-palm hover beside the knob, palm toward the camera, with only the thumb on the rim. This is a non-task gesture that a hand-based motion detector could mistake for the turn.",
+    "times": "33.8-34.7 s",
+    "severity": "minor"
+   },
+   {
+    "clip": "IMG_5258",
+    "what": "The knob does not start at '0': the pointer sits about 30 deg short of the '0' mark, toward steam.",
+    "times": "0-33.6 s (00240-00446 near face-on)",
+    "severity": "minor"
+   },
+   {
+    "clip": "IMG_5258",
+    "what": "The tank re-enters the bay tilted before sliding down. It is not a pure vertical slide, as in IMG_5256.",
+    "times": "11.2-11.4 s",
+    "severity": "minor"
+   },
+   {
+    "clip": "IMG_5258",
+    "what": "The scene was reset between takes, beyond the reversed tape. The portafilter left locked by IMG_5256 was removed and laid on the table again, and the knob position differs from IMG_5256's end. Starting conditions differ between the two demonstrations.",
+    "times": "0.4 s (00012) vs IMG_5256 52.0 s (01560)",
+    "severity": "minor"
+   }
+  ],
+  "corrected_steps": [
+   {
+    "clip": "IMG_5258",
+    "n": 1,
+    "start_s": 5.4,
+    "end_s": 7.1,
+    "instruction": "Remove the water tank: lift it straight up out of the rear bay and set it beside the machine",
+    "part": "water_tank",
+    "motion": "slide",
+    "direction_axis": "Straight up along the machine's vertical axis out of the rear bay (lift about 6.1-6.45 s). Then carried right and set upright on the table beside the machine (about 6.9-7.1 s).",
+    "start_end_visible": "both",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "yes",
+    "hand_hides_axis": "partly",
+    "quality": "usable",
+    "evidence": "Decoded 166-182: hands on the seated tank (5.5-6.1 s). 00194: tank above the body. 00206/00224: on the table. cameras.json: 5.7-7.1 deg per step, az 58 to 82.",
+    "notes": "About a 0.4 s hold before the lift. The camera sweeps about 25 deg during the step, and the front half of the machine is cut off."
+   },
+   {
+    "clip": "IMG_5258",
+    "n": 2,
+    "start_s": 8,
+    "end_s": 10,
+    "instruction": "Open the water tank lid",
+    "part": "water_tank_lid",
+    "motion": "swing",
+    "direction_axis": "Up about 90-110 deg about a horizontal hinge along the tank's far top edge. Motion about 8.5-8.93 s.",
+    "start_end_visible": "both",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "yes",
+    "hand_hides_axis": "no",
+    "quality": "usable",
+    "evidence": "00240: closed. Decoded 256-264: rising. 00268: open. 00284-00300: held. Camera az +85-88, under 2.4 deg.",
+    "notes": "The tank is detached from the machine. Not a shared step."
+   },
+   {
+    "clip": "IMG_5258",
+    "n": 3,
+    "start_s": 10,
+    "end_s": 10.5,
+    "instruction": "Close the water tank lid",
+    "part": "water_tank_lid",
+    "motion": "swing",
+    "direction_axis": "The reverse of step 2, down about the same hinge until flat. Motion 10.0-10.4 s.",
+    "start_end_visible": "both",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "yes",
+    "hand_hides_axis": "partly",
+    "quality": "usable",
+    "evidence": "00300: open. Decoded 304-312: closing. 00322: closed, both hands on the tank.",
+    "notes": "Held closed only about 0.3 s before the tank is lifted. Not a shared step."
+   },
+   {
+    "clip": "IMG_5258",
+    "n": 4,
+    "start_s": 10.5,
+    "end_s": 13.9,
+    "instruction": "Put the water tank back into its bay",
+    "part": "water_tank",
+    "motion": "slide",
+    "direction_axis": "Carried over the bay and lowered along the vertical axis. It enters tilted (11.2-11.4 s), is nearly seated about 12.0 s, is lifted a few cm about 12.5-12.7 s, and is pushed flush by about 13.0 s. Hands off about 13.9 s.",
+    "start_end_visible": "both",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "yes",
+    "hand_hides_axis": "partly",
+    "quality": "usable",
+    "evidence": "Decoded 316-341: carry and tilted entry. 00358/00368: nearly seated. 00378: raised. 00396/00406: flush. 00424: hands leaving. 00446: seated, no hands.",
+    "notes": "Includes a reseat. The camera moves 3.9 deg and rises 6 deg in elevation during 11.0-11.9 s."
+   },
+   {
+    "clip": "IMG_5258",
+    "n": 5,
+    "start_s": 21.1,
+    "end_s": 22.9,
+    "instruction": "Pick up the portafilter and insert it into the group head",
+    "part": "portafilter",
+    "motion": "slide",
+    "direction_axis": "Grasped 21.3-21.8 s and lifted about 22.0 s. Pushed straight up into the group head along its vertical axis: basket just below it about 22.5 s, seated about 22.7-22.8 s. The handle ends pointing roughly forward, slightly left.",
+    "start_end_visible": "both",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "partly",
+    "hand_hides_axis": "yes",
+    "quality": "poor",
+    "evidence": "00634/00650: reach and grasp. 00661: carried. Decoded 675: basket under the group head. Decoded 680-685: seated; the second hand lands on the cup warmer. 00704-00736: held.",
+    "notes": "The insertion lasts about 0.2-0.3 s while the camera moves about 0.3 x its distance (22.0-22.9 s). The group head is hidden under the overhang."
+   },
+   {
+    "clip": "IMG_5258",
+    "n": 6,
+    "start_s": 24.6,
+    "end_s": 25.3,
+    "instruction": "Turn the portafilter back to the left (corrective)",
+    "part": "portafilter",
+    "motion": "turn",
+    "direction_axis": "About the group head's vertical axis, right to left seen from the front (clockwise from above). The handle goes from roughly forward/slightly left to pointing at the camera (front-left). Roughly 30-40 deg.",
+    "start_end_visible": "both",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "partly",
+    "hand_hides_axis": "yes",
+    "quality": "usable",
+    "evidence": "00736: handle lower-right. Decoded 748: turning. 00756/00768: handle toward the camera. Camera under 0.3 deg.",
+    "notes": "A corrective re-seat, not a protocol step. Trim or label it."
+   },
+   {
+    "clip": "IMG_5258",
+    "n": 7,
+    "start_s": 25.6,
+    "end_s": 28.3,
+    "instruction": "Turn the portafilter to the right to lock it",
+    "part": "portafilter",
+    "motion": "turn",
+    "direction_axis": "About the group head's vertical axis, left to right seen from the front (counterclockwise from above). From pointing at the camera (about 45 deg left) to straight forward or slightly right. The turn is about 25.8-26.6 s. Roughly 50-70 deg.",
+    "start_end_visible": "both",
+    "held_still_at_ends": "yes",
+    "part_and_mount_in_frame": "partly",
+    "hand_hides_axis": "yes",
+    "quality": "usable",
+    "evidence": "00768: start. 00794: mid-turn. 00804-00840: locked, hand on. 00856: released. 01009: front view, handle straight at the camera. Camera under 1 deg.",
+    "notes": "The best-filmed portafilter turn. The second hand braces the cup warmer, and the group head is hidden."
+   },
+   {
+    "clip": "IMG_5258",
+    "n": 8,
+    "start_s": 28.9,
+    "end_s": 31.4,
+    "instruction": "Press the Espresso button",
+    "part": "button_espresso",
+    "motion": "press",
+    "direction_axis": "The thumb pushes the leftmost front-panel button straight in, toward the back, while the fingers lie flat on the left side panel. Thumb on the button about 29.9-30.9 s.",
+    "start_end_visible": "both",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "yes",
+    "hand_hides_axis": "yes",
+    "quality": "usable",
+    "evidence": "00874: hand arrives. 00896/00913/00928: thumb on the 'Espresso' button. 00944: leaving. 00948: no light.",
+    "notes": "The camera swings az -42 to -23, up to 8 deg per step."
+   },
+   {
+    "clip": "IMG_5258",
+    "n": 9,
+    "start_s": 33.6,
+    "end_s": 35.3,
+    "instruction": "Steam knob, first turn (mostly hidden)",
+    "part": "steam_knob",
+    "motion": "turn",
+    "direction_axis": "About the knob's horizontal axis. Inferred from the states before and after: the pointer goes from about 10:30 (about 30 deg short of '0') to about 9 o'clock by 35.3 s. That is counterclockwise seen from the right, toward steam, roughly 20-30 deg. The motion itself is not visible.",
+    "start_end_visible": "end only",
+    "held_still_at_ends": "no",
+    "part_and_mount_in_frame": "partly",
+    "hand_hides_axis": "yes",
+    "quality": "poor",
+    "evidence": "00994/01009: fingertips reach the knob. 01028/01035: open palm, only the thumb on the rim. Decoded 1044-1050: fingers wrap the knob. Decoded 1059 (35.3 s): pointer about 9 o'clock. Start state compared at matched azimuth (00113).",
+    "notes": "The camera swings az -7 to +37 (10-16 deg per step) during this part. The knob is edge-on or covered."
+   },
+   {
+    "clip": "IMG_5258",
+    "n": 10,
+    "start_s": 35.3,
+    "end_s": 36.1,
+    "instruction": "Turn the steam knob back to '0' (closing)",
+    "part": "steam_knob",
+    "motion": "turn",
+    "direction_axis": "Clockwise seen from the right. The pointer goes from about 9 o'clock up to directly under the '0' mark (35.3-35.7 s) and is held there about 0.4 s (35.7-36.1 s). Roughly 45-60 deg (estimate).",
+    "start_end_visible": "both",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "yes",
+    "hand_hides_axis": "partly",
+    "quality": "usable",
+    "evidence": "Decoded 1059 (35.3 s): stripe about 9 o'clock. 1065 (35.5 s): about 10. 1071-1083 (35.7-36.1 s): stripe at the top, under '0'. Camera turns 4.3 deg over 35.40-35.97 s.",
+    "notes": "Part of a fumble, not a deliberate step. The fingers wrap the rim, but the rim stripe and face wedge show between them."
+   },
+   {
+    "clip": "IMG_5258",
+    "n": 11,
+    "start_s": 36.1,
+    "end_s": 37.47,
+    "instruction": "Turn the steam knob from '0' toward the steam setting (opening)",
+    "part": "steam_knob",
+    "motion": "turn",
+    "direction_axis": "Counterclockwise seen from the right; the top of the knob moves toward the front. The pointer goes from the '0' mark down to about 9:30 o'clock (36.1-36.7 s). Released about 36.8 s and left part-open. Roughly 45-60 deg (estimate).",
+    "start_end_visible": "both",
+    "held_still_at_ends": "briefly",
+    "part_and_mount_in_frame": "yes",
+    "hand_hides_axis": "partly",
+    "quality": "usable",
+    "evidence": "Decoded 1083 (36.1 s): at '0'. 1089: about 11. 1095: about 10. 1101 (36.7 s): about 9:30. 1107-1122: released, unchanged. Camera turns 1.5 then 0.6 deg per step.",
+    "notes": "The cleanest knob rotation in either clip. The start hold is about 0.4 s with the fingers on the knob. The end without the hand lasts only about 0.65 s before the clip ends at 37.47 s."
+   }
+  ],
+  "verdict": {
+   "clip": "IMG_5258",
+   "verdict": "usable_with_caveats",
+   "reason": "Every part and motion can be identified. Two segments are visible with a nearly still camera: the portafilter lock (25.8-26.6 s) and the final knob opening from '0' (36.1-36.7 s). The review's claim that the knob rotation is never visible is wrong. Against that: the camera moves during the tank, insertion and button steps. The knob step is a back-and-forth (hidden turn, back to '0', open again) that needs splitting. The corrective back-turn and the tank reseat need trimming. The knob starts about 30 deg short of '0' and ends part-open. No narration, 30 fps, and 5 shared steps missing."
+  },
+  "comparison": "Same machine: confirmed. Both clips show the same black De'Longhi with identical labels and badge, clear tape strips at both ends of the drip grate in the same places, the red float, and the same lid sticker with two tape strips. They share the same marble table, nail-head sofa and Stanley tape, and were filmed on the same iPhone 14 Pro Max 2 min 49 s apart, by different demonstrators (white knit sleeve with a stone ring vs grey sleeve with a gold band). The scene was reset between takes: the portafilter that IMG_5256 left locked was laid back on the table, the tape was reversed, and the knob position changed.\n\nOrder: both do the same manipulations in the same order: tank out (slide), lid open (swing), lid close (swing), tank in (slide), portafilter pick-up and insert (slide), portafilter lock (turn), Espresso press, steam knob turn. IMG_5258 adds a corrective portafilter back-turn before the lock (24.6-25.3 s), a tank lift-and-reseat, and a back-and-forth on the knob.\n\nThe knob step is not the same motion in the two clips. IMG_5256 turns from near the steam end about halfway back toward '0' (a partial close). IMG_5258 turns toward steam (hidden), back to '0' (35.3-35.7 s), then toward steam again (36.1-36.7 s), a net partial open. Both leave the knob at about the same part-open position, and neither starts at '0'. Neither clip has power on, portafilter removal, drip tray or steam wand.\n\nBetter clip per step:\n- Tank out: IMG_5256. Still camera, 0.7 s start hold, whole machine in frame. In IMG_5258 the camera sweeps about 25 deg and the front of the machine is cut off.\n- Lid open and lid close: IMG_5256. Slower swings (about 0.6-0.8 s vs 0.4 s) and longer holds; both cameras are still.\n- Tank in: IMG_5256. Still camera and no reseat; both enter tilted.\n- Portafilter insert: IMG_5256. Still camera; in IMG_5258 the camera moves during the 0.2-0.3 s insertion.\n- Portafilter lock: IMG_5258. One clean 0.8 s turn with a still camera and about a 1.6 s hold, once the back-turn is trimmed. IMG_5256 is a 15 s struggle.\n- Espresso press: IMG_5256. Fingertip press, panel toward the camera, about 2 deg camera motion. IMG_5258 is a thumb press with the hand flat on the side panel, and the camera swings about 8 deg.\n- Steam knob: IMG_5258 for the rotation itself. The pointer is visible 35.3-36.7 s with a still camera, including a clean '0'-to-open turn. IMG_5256 only gives long before/after states from different viewpoints, with the turn covered and a 16-18 deg camera swing. Neither turn ends at a clean stop."
+ }
+}

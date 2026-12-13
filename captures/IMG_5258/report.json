@@ -1,0 +1,1105 @@
+{
+ "name": "IMG_5258",
+ "clips": {
+  "-": {
+   "meta": {
+    "file": "IMG_5258.mov",
+    "bytes": 41150771,
+    "tracks": [
+     {
+      "rotation_deg": 90,
+      "tkhd_wh": [
+       1920,
+       1080
+      ],
+      "timescale": 600,
+      "duration_s": 37.47,
+      "handler": "vide",
+      "codec": "hvc1",
+      "coded_wh": [
+       1920,
+       1080
+      ],
+      "boxes": [
+       "hvcC",
+       "dvvC"
+      ],
+      "colour": {
+       "primaries": 9,
+       "transfer": 18,
+       "matrix": 9,
+       "transfer_name": "HLG (HDR)"
+      },
+      "samples": 1124,
+      "sample_delta": 20,
+      "variable_frame_rate": false
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 48000,
+      "duration_s": 37.525,
+      "handler": "soun",
+      "codec": "mp4a",
+      "samples": 1759,
+      "sample_delta": 1024,
+      "variable_frame_rate": false
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 600,
+      "duration_s": 37.47,
+      "handler": "meta",
+      "codec": "mebx",
+      "samples": 1,
+      "sample_delta": 22482,
+      "variable_frame_rate": false
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 600,
+      "duration_s": 37.47,
+      "handler": "meta",
+      "codec": "mebx",
+      "samples": 8,
+      "sample_delta": 20,
+      "variable_frame_rate": true
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 600,
+      "duration_s": 37.47,
+      "handler": "meta",
+      "codec": "mebx",
+      "samples": 1124,
+      "sample_delta": 20,
+      "variable_frame_rate": false
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 10000,
+      "duration_s": 37.47,
+      "handler": "meta",
+      "codec": "mebx",
+      "samples": 1124,
+      "sample_delta": 333,
+      "variable_frame_rate": true
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 600,
+      "duration_s": 37.47,
+      "handler": "meta",
+      "codec": "mebx",
+      "samples": 1,
+      "sample_delta": 22482,
+      "variable_frame_rate": false
+     }
+    ],
+    "apple": {
+     "com.apple.quicktime.camera.lens_model": "iPhone 14 Pro Max back triple camera 6.86mm f/1.78",
+     "com.apple.quicktime.camera.focal_length.35mm_equivalent": "24",
+     "com.apple.quicktime.camera.lens_irisfnumber": "F1.78",
+     "com.apple.quicktime.apple-maker-note.74": 2,
+     "com.apple.quicktime.apple-maker-note.97": 24,
+     "com.apple.quicktime.location.accuracy.horizontal": "(present, not recorded)",
+     "com.apple.quicktime.full-frame-rate-playback-intent": 1,
+     "com.apple.quicktime.location.ISO6709": "(present, not recorded)",
+     "com.apple.quicktime.make": "Apple",
+     "com.apple.quicktime.model": "iPhone 14 Pro Max",
+     "com.apple.quicktime.software": "27.2.1",
+     "com.apple.quicktime.creationdate": "2026-12-12T15:15:54-0800"
+    },
+    "duration_s": 37.47,
+    "has_audio": true,
+    "video": {
+     "codec": "hvc1",
+     "coded_wh": [
+      1920,
+      1080
+     ],
+     "rotation_deg": 90,
+     "display_wh": [
+      1080,
+      1920
+     ],
+     "fps": 30.0,
+     "frames": 1124,
+     "variable_frame_rate": false,
+     "transfer": "HLG (HDR)",
+     "dolby_vision": true
+    },
+    "device": {
+     "make": "Apple",
+     "model": "iPhone 14 Pro Max",
+     "software": "27.2.1",
+     "created": "2026-12-12T15:15:54-0800",
+     "lens": "iPhone 14 Pro Max back triple camera 6.86mm f/1.78",
+     "focal_35mm_equiv": "24"
+    }
+   },
+   "frames": {
+    "fps": 29.997,
+    "decoded_frames": 1124,
+    "frame_wh": [
+     1080,
+     1920
+    ],
+    "window_frames": 15,
+    "selected_frames": 75,
+    "sharpness": {
+     "median": 664.0,
+     "p10": 442.4,
+     "p90": 954.9,
+     "selected_median": 791.9,
+     "selected_below_threshold": 0
+    },
+    "blurry_runs": [],
+    "brightness": {
+     "median": 160.8,
+     "min": 142.4,
+     "max": 172.3,
+     "range_over_median": 0.19
+    },
+    "clipped_highlights_pct": {
+     "median": 27.26,
+     "max": 37.68
+    }
+   }
+  }
+ },
+ "sfm": {
+  "images": 75,
+  "timings_s": {
+   "extract_s": 66,
+   "match_s": 240,
+   "map_s": 81
+  },
+  "models": [
+   {
+    "id": 0,
+    "registered": 75,
+    "points": 15559,
+    "mean_reproj_px": 0.772,
+    "mean_track_len": 6.48,
+    "obs_per_image": 1344.6,
+    "collapsed_centres": {
+     "largest_group": 1,
+     "fraction": 0.013,
+     "by_clip": {
+      "-": 1
+     }
+    },
+    "degenerate": false,
+    "cameras": [
+     {
+      "id": 1,
+      "model": "SIMPLE_RADIAL",
+      "width": 1080,
+      "height": 1920,
+      "params": [
+       1675.4572,
+       540.0,
+       960.0,
+       -0.0044
+      ]
+     }
+    ]
+   }
+  ],
+  "settings": {},
+  "main_model": 0,
+  "main_model_dir": "work/sfm/sparse/0",
+  "missing_spans": [],
+  "per_clip": {
+   "-": {
+    "selected": 75,
+    "registered": 75
+   }
+  },
+  "object_frame": {
+   "up": [
+    0.02560833659659641,
+    -0.794215352559069,
+    -0.6070965218614163
+   ],
+   "centre": [
+    1.8076309834987074,
+    1.6955013099633618,
+    5.330908262549247
+   ],
+   "e1": [
+    -0.6841040486623267,
+    0.4289013432433367,
+    -0.589953632388067
+   ],
+   "e2": [
+    0.7289347458453113,
+    0.4304249197287899,
+    -0.5323424882309286
+   ],
+   "cam_dist_median": 6.782164665853682,
+   "camera_up_vs_plane_deg": 28.23,
+   "up_source": "support plane",
+   "reference_clip": null,
+   "orbits_object": false
+  },
+  "coverage": {
+   "per_image": [
+    {
+     "name": "00012.jpg",
+     "clip": "",
+     "t": 0.4,
+     "az": 360.0,
+     "elev": 40.5,
+     "pitch": 47.5,
+     "dist": 0.955,
+     "ring": 0
+    },
+    {
+     "name": "00016.jpg",
+     "clip": "",
+     "t": 0.53,
+     "az": 0.1,
+     "elev": 40.4,
+     "pitch": 47.4,
+     "dist": 0.96,
+     "ring": 0
+    },
+    {
+     "name": "00040.jpg",
+     "clip": "",
+     "t": 1.33,
+     "az": 3.5,
+     "elev": 38.8,
+     "pitch": 46.0,
+     "dist": 1.015,
+     "ring": 0
+    },
+    {
+     "name": "00046.jpg",
+     "clip": "",
+     "t": 1.53,
+     "az": 5.4,
+     "elev": 38.5,
+     "pitch": 45.7,
+     "dist": 1.031,
+     "ring": 0
+    },
+    {
+     "name": "00064.jpg",
+     "clip": "",
+     "t": 2.13,
+     "az": 9.6,
+     "elev": 38.1,
+     "pitch": 44.8,
+     "dist": 1.039,
+     "ring": 0
+    },
+    {
+     "name": "00084.jpg",
+     "clip": "",
+     "t": 2.8,
+     "az": 16.9,
+     "elev": 38.3,
+     "pitch": 44.2,
+     "dist": 0.996,
+     "ring": 0
+    },
+    {
+     "name": "00095.jpg",
+     "clip": "",
+     "t": 3.17,
+     "az": 21.3,
+     "elev": 39.7,
+     "pitch": 43.9,
+     "dist": 0.995,
+     "ring": 0
+    },
+    {
+     "name": "00113.jpg",
+     "clip": "",
+     "t": 3.77,
+     "az": 32.5,
+     "elev": 40.5,
+     "pitch": 42.8,
+     "dist": 1.003,
+     "ring": 0
+    },
+    {
+     "name": "00130.jpg",
+     "clip": "",
+     "t": 4.33,
+     "az": 44.0,
+     "elev": 40.4,
+     "pitch": 42.1,
+     "dist": 1.015,
+     "ring": 0
+    },
+    {
+     "name": "00145.jpg",
+     "clip": "",
+     "t": 4.83,
+     "az": 51.1,
+     "elev": 41.6,
+     "pitch": 41.6,
+     "dist": 0.988,
+     "ring": 0
+    },
+    {
+     "name": "00157.jpg",
+     "clip": "",
+     "t": 5.23,
+     "az": 57.5,
+     "elev": 42.9,
+     "pitch": 41.7,
+     "dist": 0.977,
+     "ring": 0
+    },
+    {
+     "name": "00171.jpg",
+     "clip": "",
+     "t": 5.7,
+     "az": 62.2,
+     "elev": 44.3,
+     "pitch": 41.7,
+     "dist": 0.967,
+     "ring": 0
+    },
+    {
+     "name": "00194.jpg",
+     "clip": "",
+     "t": 6.47,
+     "az": 75.8,
+     "elev": 44.6,
+     "pitch": 41.5,
+     "dist": 0.969,
+     "ring": 0
+    },
+    {
+     "name": "00206.jpg",
+     "clip": "",
+     "t": 6.87,
+     "az": 79.7,
+     "elev": 44.5,
+     "pitch": 41.2,
+     "dist": 0.967,
+     "ring": 0
+    },
+    {
+     "name": "00224.jpg",
+     "clip": "",
+     "t": 7.47,
+     "az": 82.2,
+     "elev": 43.9,
+     "pitch": 40.9,
+     "dist": 0.969,
+     "ring": 0
+    },
+    {
+     "name": "00225.jpg",
+     "clip": "",
+     "t": 7.5,
+     "az": 82.3,
+     "elev": 43.9,
+     "pitch": 40.9,
+     "dist": 0.969,
+     "ring": 0
+    },
+    {
+     "name": "00240.jpg",
+     "clip": "",
+     "t": 8.0,
+     "az": 84.7,
+     "elev": 43.0,
+     "pitch": 40.9,
+     "dist": 0.974,
+     "ring": 0
+    },
+    {
+     "name": "00268.jpg",
+     "clip": "",
+     "t": 8.93,
+     "az": 87.5,
+     "elev": 42.2,
+     "pitch": 40.9,
+     "dist": 0.983,
+     "ring": 0
+    },
+    {
+     "name": "00284.jpg",
+     "clip": "",
+     "t": 9.47,
+     "az": 87.2,
+     "elev": 42.3,
+     "pitch": 40.7,
+     "dist": 0.989,
+     "ring": 0
+    },
+    {
+     "name": "00294.jpg",
+     "clip": "",
+     "t": 9.8,
+     "az": 87.0,
+     "elev": 42.2,
+     "pitch": 40.5,
+     "dist": 0.992,
+     "ring": 0
+    },
+    {
+     "name": "00300.jpg",
+     "clip": "",
+     "t": 10.0,
+     "az": 86.9,
+     "elev": 42.3,
+     "pitch": 40.3,
+     "dist": 0.994,
+     "ring": 0
+    },
+    {
+     "name": "00322.jpg",
+     "clip": "",
+     "t": 10.73,
+     "az": 86.6,
+     "elev": 42.4,
+     "pitch": 39.7,
+     "dist": 0.994,
+     "ring": 0
+    },
+    {
+     "name": "00330.jpg",
+     "clip": "",
+     "t": 11.0,
+     "az": 86.6,
+     "elev": 42.5,
+     "pitch": 39.4,
+     "dist": 0.989,
+     "ring": 0
+    },
+    {
+     "name": "00358.jpg",
+     "clip": "",
+     "t": 11.93,
+     "az": 87.6,
+     "elev": 48.1,
+     "pitch": 38.2,
+     "dist": 0.927,
+     "ring": 0
+    },
+    {
+     "name": "00368.jpg",
+     "clip": "",
+     "t": 12.27,
+     "az": 88.8,
+     "elev": 48.1,
+     "pitch": 38.0,
+     "dist": 0.918,
+     "ring": 0
+    },
+    {
+     "name": "00378.jpg",
+     "clip": "",
+     "t": 12.6,
+     "az": 89.1,
+     "elev": 48.2,
+     "pitch": 37.8,
+     "dist": 0.917,
+     "ring": 0
+    },
+    {
+     "name": "00396.jpg",
+     "clip": "",
+     "t": 13.2,
+     "az": 89.1,
+     "elev": 48.2,
+     "pitch": 37.6,
+     "dist": 0.916,
+     "ring": 0
+    },
+    {
+     "name": "00406.jpg",
+     "clip": "",
+     "t": 13.53,
+     "az": 88.8,
+     "elev": 48.3,
+     "pitch": 37.5,
+     "dist": 0.916,
+     "ring": 0
+    },
+    {
+     "name": "00424.jpg",
+     "clip": "",
+     "t": 14.13,
+     "az": 87.8,
+     "elev": 48.0,
+     "pitch": 37.4,
+     "dist": 0.93,
+     "ring": 0
+    },
+    {
+     "name": "00446.jpg",
+     "clip": "",
+     "t": 14.87,
+     "az": 79.5,
+     "elev": 44.3,
+     "pitch": 37.3,
+     "dist": 1.0,
+     "ring": 0
+    },
+    {
+     "name": "00464.jpg",
+     "clip": "",
+     "t": 15.47,
+     "az": 63.9,
+     "elev": 39.1,
+     "pitch": 37.1,
+     "dist": 1.119,
+     "ring": 0
+    },
+    {
+     "name": "00474.jpg",
+     "clip": "",
+     "t": 15.8,
+     "az": 57.5,
+     "elev": 37.4,
+     "pitch": 37.1,
+     "dist": 1.171,
+     "ring": 0
+    },
+    {
+     "name": "00494.jpg",
+     "clip": "",
+     "t": 16.47,
+     "az": 45.2,
+     "elev": 36.9,
+     "pitch": 37.1,
+     "dist": 1.173,
+     "ring": 0
+    },
+    {
+     "name": "00497.jpg",
+     "clip": "",
+     "t": 16.57,
+     "az": 43.1,
+     "elev": 36.9,
+     "pitch": 37.2,
+     "dist": 1.172,
+     "ring": 0
+    },
+    {
+     "name": "00513.jpg",
+     "clip": "",
+     "t": 17.1,
+     "az": 32.6,
+     "elev": 36.3,
+     "pitch": 37.4,
+     "dist": 1.188,
+     "ring": 0
+    },
+    {
+     "name": "00532.jpg",
+     "clip": "",
+     "t": 17.74,
+     "az": 17.4,
+     "elev": 34.1,
+     "pitch": 37.3,
+     "dist": 1.304,
+     "ring": 0
+    },
+    {
+     "name": "00552.jpg",
+     "clip": "",
+     "t": 18.4,
+     "az": 2.9,
+     "elev": 34.6,
+     "pitch": 37.2,
+     "dist": 1.274,
+     "ring": 0
+    },
+    {
+     "name": "00560.jpg",
+     "clip": "",
+     "t": 18.67,
+     "az": 358.0,
+     "elev": 35.1,
+     "pitch": 37.1,
+     "dist": 1.26,
+     "ring": 0
+    },
+    {
+     "name": "00570.jpg",
+     "clip": "",
+     "t": 19.0,
+     "az": 350.5,
+     "elev": 34.9,
+     "pitch": 37.0,
+     "dist": 1.254,
+     "ring": 0
+    },
+    {
+     "name": "00585.jpg",
+     "clip": "",
+     "t": 19.5,
+     "az": 338.1,
+     "elev": 33.3,
+     "pitch": 36.7,
+     "dist": 1.328,
+     "ring": 0
+    },
+    {
+     "name": "00611.jpg",
+     "clip": "",
+     "t": 20.37,
+     "az": 324.6,
+     "elev": 34.2,
+     "pitch": 36.2,
+     "dist": 1.299,
+     "ring": 0
+    },
+    {
+     "name": "00616.jpg",
+     "clip": "",
+     "t": 20.54,
+     "az": 322.6,
+     "elev": 34.5,
+     "pitch": 36.4,
+     "dist": 1.289,
+     "ring": 0
+    },
+    {
+     "name": "00634.jpg",
+     "clip": "",
+     "t": 21.14,
+     "az": 312.8,
+     "elev": 34.3,
+     "pitch": 37.9,
+     "dist": 1.272,
+     "ring": 0
+    },
+    {
+     "name": "00650.jpg",
+     "clip": "",
+     "t": 21.67,
+     "az": 309.6,
+     "elev": 33.5,
+     "pitch": 40.1,
+     "dist": 1.229,
+     "ring": 0
+    },
+    {
+     "name": "00661.jpg",
+     "clip": "",
+     "t": 22.04,
+     "az": 309.7,
+     "elev": 34.8,
+     "pitch": 41.5,
+     "dist": 1.168,
+     "ring": 0
+    },
+    {
+     "name": "00688.jpg",
+     "clip": "",
+     "t": 22.94,
+     "az": 315.6,
+     "elev": 39.2,
+     "pitch": 44.2,
+     "dist": 1.023,
+     "ring": 0
+    },
+    {
+     "name": "00704.jpg",
+     "clip": "",
+     "t": 23.47,
+     "az": 316.9,
+     "elev": 40.2,
+     "pitch": 45.1,
+     "dist": 0.988,
+     "ring": 0
+    },
+    {
+     "name": "00708.jpg",
+     "clip": "",
+     "t": 23.6,
+     "az": 317.1,
+     "elev": 40.4,
+     "pitch": 45.3,
+     "dist": 0.985,
+     "ring": 0
+    },
+    {
+     "name": "00724.jpg",
+     "clip": "",
+     "t": 24.14,
+     "az": 317.5,
+     "elev": 40.4,
+     "pitch": 45.5,
+     "dist": 0.989,
+     "ring": 0
+    },
+    {
+     "name": "00736.jpg",
+     "clip": "",
+     "t": 24.54,
+     "az": 317.8,
+     "elev": 40.0,
+     "pitch": 45.5,
+     "dist": 0.998,
+     "ring": 0
+    },
+    {
+     "name": "00756.jpg",
+     "clip": "",
+     "t": 25.2,
+     "az": 317.7,
+     "elev": 39.9,
+     "pitch": 45.6,
+     "dist": 0.996,
+     "ring": 0
+    },
+    {
+     "name": "00768.jpg",
+     "clip": "",
+     "t": 25.6,
+     "az": 317.0,
+     "elev": 39.9,
+     "pitch": 45.6,
+     "dist": 0.991,
+     "ring": 0
+    },
+    {
+     "name": "00794.jpg",
+     "clip": "",
+     "t": 26.47,
+     "az": 317.3,
+     "elev": 39.9,
+     "pitch": 45.4,
+     "dist": 0.995,
+     "ring": 0
+    },
+    {
+     "name": "00804.jpg",
+     "clip": "",
+     "t": 26.8,
+     "az": 317.1,
+     "elev": 40.1,
+     "pitch": 45.3,
+     "dist": 0.997,
+     "ring": 0
+    },
+    {
+     "name": "00820.jpg",
+     "clip": "",
+     "t": 27.34,
+     "az": 316.7,
+     "elev": 40.3,
+     "pitch": 45.0,
+     "dist": 0.997,
+     "ring": 0
+    },
+    {
+     "name": "00828.jpg",
+     "clip": "",
+     "t": 27.6,
+     "az": 316.8,
+     "elev": 40.4,
+     "pitch": 44.8,
+     "dist": 0.998,
+     "ring": 0
+    },
+    {
+     "name": "00840.jpg",
+     "clip": "",
+     "t": 28.0,
+     "az": 317.1,
+     "elev": 40.3,
+     "pitch": 44.3,
+     "dist": 1.0,
+     "ring": 0
+    },
+    {
+     "name": "00856.jpg",
+     "clip": "",
+     "t": 28.54,
+     "az": 318.5,
+     "elev": 40.1,
+     "pitch": 43.3,
+     "dist": 1.009,
+     "ring": 0
+    },
+    {
+     "name": "00874.jpg",
+     "clip": "",
+     "t": 29.14,
+     "az": 322.1,
+     "elev": 39.3,
+     "pitch": 41.9,
+     "dist": 1.064,
+     "ring": 0
+    },
+    {
+     "name": "00896.jpg",
+     "clip": "",
+     "t": 29.87,
+     "az": 332.0,
+     "elev": 39.8,
+     "pitch": 40.6,
+     "dist": 1.055,
+     "ring": 0
+    },
+    {
+     "name": "00913.jpg",
+     "clip": "",
+     "t": 30.44,
+     "az": 335.8,
+     "elev": 40.2,
+     "pitch": 39.9,
+     "dist": 1.047,
+     "ring": 0
+    },
+    {
+     "name": "00928.jpg",
+     "clip": "",
+     "t": 30.94,
+     "az": 336.8,
+     "elev": 40.4,
+     "pitch": 39.4,
+     "dist": 1.038,
+     "ring": 0
+    },
+    {
+     "name": "00944.jpg",
+     "clip": "",
+     "t": 31.47,
+     "az": 337.1,
+     "elev": 40.3,
+     "pitch": 38.9,
+     "dist": 1.048,
+     "ring": 0
+    },
+    {
+     "name": "00948.jpg",
+     "clip": "",
+     "t": 31.6,
+     "az": 337.5,
+     "elev": 40.2,
+     "pitch": 38.8,
+     "dist": 1.052,
+     "ring": 0
+    },
+    {
+     "name": "00968.jpg",
+     "clip": "",
+     "t": 32.27,
+     "az": 341.0,
+     "elev": 39.5,
+     "pitch": 38.0,
+     "dist": 1.086,
+     "ring": 0
+    },
+    {
+     "name": "00975.jpg",
+     "clip": "",
+     "t": 32.5,
+     "az": 341.5,
+     "elev": 39.8,
+     "pitch": 37.7,
+     "dist": 1.084,
+     "ring": 0
+    },
+    {
+     "name": "00994.jpg",
+     "clip": "",
+     "t": 33.14,
+     "az": 352.6,
+     "elev": 41.2,
+     "pitch": 36.5,
+     "dist": 1.055,
+     "ring": 0
+    },
+    {
+     "name": "01009.jpg",
+     "clip": "",
+     "t": 33.64,
+     "az": 8.2,
+     "elev": 40.2,
+     "pitch": 36.6,
+     "dist": 1.05,
+     "ring": 0
+    },
+    {
+     "name": "01028.jpg",
+     "clip": "",
+     "t": 34.27,
+     "az": 21.4,
+     "elev": 42.2,
+     "pitch": 37.2,
+     "dist": 0.982,
+     "ring": 0
+    },
+    {
+     "name": "01035.jpg",
+     "clip": "",
+     "t": 34.5,
+     "az": 25.3,
+     "elev": 42.2,
+     "pitch": 37.4,
+     "dist": 0.98,
+     "ring": 0
+    },
+    {
+     "name": "01062.jpg",
+     "clip": "",
+     "t": 35.4,
+     "az": 37.3,
+     "elev": 40.2,
+     "pitch": 37.5,
+     "dist": 1.049,
+     "ring": 0
+    },
+    {
+     "name": "01079.jpg",
+     "clip": "",
+     "t": 35.97,
+     "az": 37.4,
+     "elev": 39.7,
+     "pitch": 37.1,
+     "dist": 1.061,
+     "ring": 0
+    },
+    {
+     "name": "01092.jpg",
+     "clip": "",
+     "t": 36.4,
+     "az": 37.9,
+     "elev": 39.3,
+     "pitch": 36.9,
+     "dist": 1.064,
+     "ring": 0
+    },
+    {
+     "name": "01108.jpg",
+     "clip": "",
+     "t": 36.94,
+     "az": 38.4,
+     "elev": 38.8,
+     "pitch": 36.8,
+     "dist": 1.071,
+     "ring": 0
+    },
+    {
+     "name": "01112.jpg",
+     "clip": "",
+     "t": 37.07,
+     "az": 38.4,
+     "elev": 38.6,
+     "pitch": 36.8,
+     "dist": 1.073,
+     "ring": 0
+    }
+   ],
+   "rings": [
+    {
+     "clip": "",
+     "ring": 0,
+     "n": 75,
+     "t": [
+      0.4,
+      37.07
+     ],
+     "elev_median": 40.2,
+     "elev_range": [
+      33.3,
+      48.3
+     ],
+     "pitch_median": 40.1,
+     "dist_median": 1.0,
+     "largest_azimuth_gap_deg": 220.5,
+     "gap_between_deg": [
+      89.1,
+      309.6
+     ]
+    }
+   ],
+   "turns": {
+    "-": 0.11
+   },
+   "elevation_bands": {
+    "below centre (<0 deg)": {
+     "n": 0,
+     "largest_azimuth_gap_deg": 360.0
+    },
+    "low (0-20 deg)": {
+     "n": 0,
+     "largest_azimuth_gap_deg": 360.0
+    },
+    "mid (20-40 deg)": {
+     "n": 32,
+     "largest_azimuth_gap_deg": 245.7
+    },
+    "high (>40 deg)": {
+     "n": 43,
+     "largest_azimuth_gap_deg": 227.6
+    }
+   },
+   "elev_min": 33.3,
+   "elev_max": 48.3,
+   "pitch_median": 40.1,
+   "pitch_range": [
+    36.2,
+    47.5
+   ],
+   "largest_azimuth_gap_deg": 220.5,
+   "largest_gap_between_deg": [
+    89.1,
+    309.6
+   ]
+  },
+  "scene": {
+   "plane": {
+    "inliers": 1297,
+    "normal_vs_up_deg": 0.0,
+    "centre_height": 0.8403,
+    "centre_height_over_cam_dist": 0.124,
+    "dominant_plane_below": 4.9171,
+    "dominant_plane_inliers": 2447,
+    "normal": [
+     0.02560833659659641,
+     -0.794215352559069,
+     -0.6070965218614163
+    ],
+    "point": [
+     0.8633076717027672,
+     4.361184224640603,
+     3.1879373449959068
+    ]
+   },
+   "object_extents": null,
+   "blue_ruler_candidates": []
+  },
+  "below_table": [],
+  "sparse_points_exported": 15559
+ }
+}

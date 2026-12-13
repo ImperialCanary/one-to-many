@@ -1,6 +1,7 @@
 """Command-line interface: ``python -m cwar <command>`` (or ``cwar <command>`` once installed).
 
     synth         generate procedural capture data (reference + target instances)
+    capture       phone video -> sharp frames, COLMAP model, coverage report  (Section 5.1)
     lift        lift masks/features onto a splat -> part map              (Section 5.1)
     consistency   view-consistency check of a lifted part map              (Section 5.1)
     author        guidance package for a synthetic reference                (Section 5.2)
@@ -40,6 +41,27 @@ def cmd_synth(a) -> None:
     for cat in a.categories.split(","):
         generate_category(cat, a.out, n_targets=a.targets, seed=a.seed, n_train=a.train, n_test=a.test, n_live=a.live,
                           res=_res(a.res), detail=a.detail, device=a.device)
+
+
+def cmd_capture(a) -> None:
+    from .capture.process import process_joint, process_video
+
+    stages = tuple(s.strip() for s in a.stages.split(",") if s.strip())
+    if a.joint:
+        reports = [process_joint(a.joint, a.inputs, a.out, window_s=a.window, run="sfm" in stages)]
+    else:
+        reports = [process_video(v, a.out, window_s=a.window, stages=stages, focal=a.focal) for v in a.inputs]
+    for rep in reports:
+        if "alignments" in rep:
+            for r in rep["alignments"]:
+                print(f"{rep['name']}: {r['clip']} -> {r['reference']}: "
+                      + (f"{r['inliers']}/{r['links']} links agree, {r.get('inliers_on_object', '?')} on the object"
+                         if r.get("aligned") else f"not placed ({r.get('reason')})"))
+            continue
+        s = rep.get("sfm") or {}
+        main = (s.get("models") or [{}])[0]
+        print(f"{rep.get('name', '?')}: {main.get('registered', 0)}/{s.get('images', 0)} frames registered, "
+              f"{main.get('mean_reproj_px', '-')} px, {len(s.get('models') or [])} model(s)")
 
 
 def default_features() -> str:
@@ -246,6 +268,18 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--detail", type=float, default=1.0)
     s.add_argument("--seed", type=int, default=0)
     s.set_defaults(fn=cmd_synth)
+
+    s = sub.add_parser("capture", help="phone video -> sharp frames, COLMAP model and coverage report")
+    s.add_argument("inputs", nargs="+", help="videos; with --joint, folders written by earlier capture runs")
+    s.add_argument("--out", default="captures")
+    s.add_argument("--window", type=float, default=0.5, help="keep the sharpest frame in every window of this many seconds")
+    s.add_argument("--stages", default="meta,frames,sfm,report",
+                   help="subset of meta,frames,sfm,analyse,report; 'analyse' re-reads the saved COLMAP model instead of re-running it")
+    s.add_argument("--joint", metavar="NAME", default=None,
+                   help="place the given capture folders in the frame of the one that goes around the object, under NAME")
+    s.add_argument("--focal", type=float, default=None,
+                   help="fix the focal length in pixels, e.g. from a scan filmed with the same phone and zoom (step videos barely constrain it)")
+    s.set_defaults(fn=cmd_capture)
 
     s = sub.add_parser("lift", help="lift masks/features onto a splat")
     s.add_argument("instance")

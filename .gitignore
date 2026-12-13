@@ -11,3 +11,9 @@ web/test-results/
 web/playwright-report/
 *.log
 models/
+# capture runs: frames, sheets, metrics and COLMAP databases/models stay local
+captures/*/work/
+# raw phone videos
+*.mov
+*.MOV
+*.mp4

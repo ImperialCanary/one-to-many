@@ -25,8 +25,26 @@ export the splat with `ns-export gaussian-splat` and use the `transforms.json` t
 
 1. Walk around the object with a phone, two to three rings at different heights, 60 to 120 s of 4K
    video. Keep the object fully in frame; avoid motion blur.
-2. Extract about 150 frames, run COLMAP (or `ns-process-data video`), then train 3DGS (INRIA, gsplat or
-   splatfacto, 30k iterations).
+2. Check the video and get the frames and poses:
+
+   ```bash
+   pip install -e .[capture]                      # OpenCV + pycolmap
+   python -m cwar capture path/to/IMG_1234.MOV --out captures
+   ```
+
+   This keeps the sharpest frame in every half second, runs COLMAP on them and writes
+   `captures/IMG_1234/report.md`: device and lens, blur, registered frames, rings and elevations,
+   azimuth gaps and the stretches of video that did not register (`cwar.capture`). A step video or an
+   extra pass is placed in its scan's frame with
+   `python -m cwar capture captures/IMG_1234 captures/IMG_1240 --joint machine1 --out captures`: the
+   clips are matched against each other and each clip's own model is mapped onto the scan's through
+   the 3D points they share, and the report says whether those points lie on the machine (it did not
+   move) or only on the room. A single joint COLMAP model is not used; on real captures it rebuilt the
+   scan wrongly with a low reprojection error. Give a step video filmed with the same phone and zoom
+   as its scan the scan's focal length (`--focal 1661`): close, one-sided footage barely constrains it.
+   Then train 3DGS on `captures/<name>/work/frames` and the model in `work/sfm/sparse/<id>` (INRIA,
+   gsplat or splatfacto, 30k iterations), leaving out frames the report lists as registered below the
+   table top.
 3. Crop the splat to the object: `GaussianCloud.crop(lo, hi)` or any splat editor. Gravity should be
    +Y: the runtime and the default label placement assume Y up.
 4. Copy the PLY, `cameras.json` and the images into the layout above.

@@ -1,0 +1,788 @@
+{
+ "note": "AI-assisted review of the frames: one agent reviewed the clip, a second checked every claim against the frames. A draft to check, not ground truth.",
+ "review": {
+  "clip": "IMG_1823",
+  "machine": {
+   "brand": "unknown (no brand text visible)",
+   "model_text": "none visible",
+   "evidence": "No badge, logo or model text appears anywhere that was filmed. Readable text: 'PRESSURE' on the front gauge (27.9 s, 00836.jpg); 'MAX' and 'MIN' on the water tank (16.1 s 00483.jpg, 34.0 s 01019.jpg); unlock and lock icons on the group-head collar (00836.jpg); button icons on the top front edge (25.6 s 00768.jpg). The 'Warm Reminder / First-time Use Instructions' sticker on the left side panel carries no brand (50.2 s 01506.jpg). The text on the white sticker on top is clipped to white (9.2 s 00276.jpg). The underside, where a rating plate usually sits, was never filmed. 'STANLEY 25' is printed on the tape measure, not the machine (00483.jpg).",
+   "same_as_expected": "yes",
+   "notes": "Slim brushed-stainless machine on a white folding table, as expected (0.0 s 00000.jpg). Its features: a round pressure gauge on the front; three round white buttons on the top front edge; one steam knob on the machine's left side, with a pivoting steam wand at the front-left; a smoked water tank with a lid forming the back; a rounded drip tray with a slotted grate and a red indicator. Step video IMG_1826 was recorded at 17:33:41, about 45 s after this scan ended (17:32:01 plus 55.3 s), so the machine was probably not moved in between."
+  },
+  "setting": {
+   "support": "Bare white plastic folding table, with no cloth or newspaper. The machine stands near the middle of the table with the tape measure on the table in front of it (0.0 s 00000.jpg). A few orange crumbs and brown stains are the only marks on the table top (0.0 s).",
+   "camera_motion": "Handheld, one continuous walk-around: 2.97 turns in 55.3 s (report.md). Ring 1 is high (0.0-25.6 s) and ring 2 is at mid height (26.4-41.7 s), with close-ups at 31.0-38.0 s. Ring 3 is low (42.2-55.2 s): the camera drops below the table top and looks up (elevation down to -20.3 deg, e.g. 44.3 s 01330.jpg). Fast moves blur 41.1-41.6 s and 54.4-54.8 s, and the take ends with a whip pan (54.8 s 01644.jpg, sharpness 61). The camera tilt averaged 15.6 deg off vertical.",
+   "framing": "Portrait, 1080x1920. The whole machine is in frame with some table around it at 0.0-5.5 s, 12.3-19.1 s, 24.5-28.6 s, 40.3 s and 54.0-55.2 s. The frame edge cuts it off at 6.5-11.0 s (00207.jpg, 00276.jpg) and 20.1-23.7 s (00660.jpg). Rings 2 and 3 are mostly close and crop it (31.0-38.0 s, 42.2-51.1 s). The machine is out of frame at 51.9-52.8 s (01557.jpg shows only the handle tip at the edge), and only its edge shows at 48.2 s (01446.jpg).",
+   "lighting_exposure": "Ceiling fixtures plus dusk light through a window (blue window behind the machine at 0.0 s), not the requested soft light. The stainless shows hard specular highlights (31.0 s 00931.jpg, 44.3 s 01330.jpg). The video is HDR (HLG, Dolby Vision) with auto exposure: brightness ranges 153.5-225.7, clipped highlights median 40.5% and max 71.4% (54.8 s). The table, walls and ceiling are blown out to white. The dark parts (tank, handle, knob) and the gauge face keep their detail (00836.jpg).",
+   "scale_reference": "A yellow STANLEY 25 ft tape measure (case text at 16.1 s 00483.jpg and 34.0 s 01019.jpg). The blade is pulled out about 12 in and lies straight and flat on the table in front of the machine, roughly parallel to its front face. The inch numerals 2-11 are readable in registered frames at 0.0 s (00000.jpg), 6.9 s (00207.jpg), 9.2 s (00276.jpg), 25.6 s (00768.jpg), 27.9 s (00836.jpg) and 55.2 s (01656.jpg). The 1/16 in ticks resolve only in near frames. The tape is in the same place at the start and the end. Units are inches; measure between numbered marks (2 to 11 in = 228.6 mm) rather than from the loose hook.",
+   "people": "No person in frame. The operator is reflected in the TV screen at 37.1-38.0 s (01114.jpg, 01140.jpg) and 51.9 s (01557.jpg).",
+   "packaging_tags": "Two stickers are on the machine. (1) A white rectangular sticker with a small red mark on the ribbed top plate, its text clipped (0.0 s 00000.jpg, 9.2 s 00276.jpg, 16.1 s 00483.jpg). (2) A 'Warm Reminder / First-time Use Instructions' sticker on the left side panel behind the drip tray (19.1 s 00573.jpg, 36.0 s 01079.jpg, 50.2 s 01506.jpg). No tape, bags or hang tags seen.",
+   "power_water": "The cord leaves the back-left of the machine (16.1 s 00483.jpg), crosses the table and drops over its edge. A loose two-prong plug lies on the floor beside the table (0.0 s 00000.jpg), so the machine is unplugged. The gauge needle is at rest (27.9 s 00836.jpg). The white button caps show no light (9.2 s 00276.jpg), though HDR clips them. The tank is seated with no water line visible above MIN (34.0 s 01019.jpg), but a few specks or droplets sit on its inner wall (32.1 s 00962.jpg). The drip-tray contents and the portafilter basket are never visible. Whether the machine was cool cannot be told.",
+   "notes": "The background is a cluttered but static living room: couch, office chair, boxes and bottles, bicycle, TV, patio chairs. What looks like a spinning ceiling fan blurs across the top of the frame at 48.2-51.1 s (01506.jpg, 01526.jpg). The side sticker says to turn the steam knob counter-clockwise to open it (01506.jpg), which is useful for the hand labels. COLMAP's focal length is 1661 px against 1222 px implied by the metadata (ratio 1.36). The audio has no speech (work/transcript.json: speech_s 0)."
+  },
+  "checklist": [
+   {
+    "item": "Rings at three heights",
+    "status": "partly",
+    "evidence": "Three passes at different heights were shot (report.md). Ring 1 (0.0-25.6 s) is complete: median elevation 44.7 deg, 47 frames registered, largest azimuth gap 33.8 deg. Ring 2 (26.4-41.7 s, median 17.4 deg) registered only 20 frames, with a 113.8 deg gap. Ring 3 (42.2-55.2 s, median 7.6 deg, down to -20.3 deg below the table top) registered only 9 frames, with a 151.5 deg gap. The below-centre band has 4 frames and a 331.9 deg gap. Only the top ring is complete in the model."
+   },
+   {
+    "item": "Close pass over controls, group head and steam wand",
+    "status": "partly",
+    "evidence": "There are short close views but no deliberate slow pass. The controls are seen only from about half a metre, and their icons are only partly legible even on 3-6x crops (9.2 s 00276.jpg, 25.6 s 00768.jpg); there is no straight-down view of the panel. The one group-head close-up (31.0 s 00931.jpg) is partly smeared by motion and unregistered. Of the steam knob and wand close-ups, 36.0 s (01079.jpg) registered, while 37.1 s (01114.jpg) and 49.3-51.1 s (01506.jpg, 01526.jpg) did not."
+   },
+   {
+    "item": "Low view up under the group head (portafilter axis, spouts)",
+    "status": "partly",
+    "evidence": "Views from below exist. At 44.0-44.7 s the camera is on the right side, below the table top, and 01330.jpg shows the portafilter bottom and a dual spout. At 38.0 s (01140.jpg) and 50.9 s (01526.jpg) the camera is front-left at drip-tray height. All of these are unregistered in COLMAP. The only registered low view, 43.1 s (01292.jpg), shows the collar and gauge from below the front, with the spouts out of frame."
+   },
+   {
+    "item": "Steam wand pivot visible",
+    "status": "met",
+    "evidence": "A black pivot joint sits at the front-left corner under the top housing, with the wand tube hanging down and forward. It is visible in registered frames at 22.0 s (00660.jpg) and 36.0 s (01079.jpg), and closer in unregistered frames at 37.1 s (01114.jpg) and 50.9 s (01526.jpg)."
+   },
+   {
+    "item": "Rest state (portafilter locked in, tank and drip tray in, wand parked)",
+    "status": "met",
+    "evidence": "Portafilter locked in, with the handle straight forward under the collar's lock icon (27.9 s 00836.jpg, 0.0 s 00000.jpg). Tank seated with its lid on (16.1 s 00483.jpg). Drip tray and grate in (9.2 s 00276.jpg). Wand hanging down over the tray (0.0 s, 22.0 s 00660.jpg, 36.0 s 01079.jpg). Whether the steam knob is fully closed cannot be read from its blurred face (37.1 s 01114.jpg)."
+   },
+   {
+    "item": "Off and unplugged",
+    "status": "met",
+    "evidence": "A loose two-prong plug lies on the floor beside the table, where the machine's cord drops off the table edge (0.0 s 00000.jpg). The gauge needle is at rest (27.9 s 00836.jpg) and no button is visibly lit (9.2 s 00276.jpg). Whether the machine was cool cannot be told."
+   },
+   {
+    "item": "Empty and dry",
+    "status": "cannot tell",
+    "evidence": "The tank shows no water line above MIN (34.0 s 01019.jpg), but a few specks or droplets sit on its inner wall (32.1 s 00962.jpg). The inside of the drip tray and the portafilter basket are never visible. No liquid is seen on the table."
+   },
+   {
+    "item": "Scale reference visible and usable (what, flat, markings readable)",
+    "status": "met",
+    "evidence": "A STANLEY 25 ft tape measure (00483.jpg), pulled out about 12 in and lying straight and flat on the table in front of the machine. The inch numerals 2-11 are readable in registered frames at 0.0 s (00000.jpg), 6.9 s (00207.jpg), 25.6 s (00768.jpg), 27.9 s (00836.jpg) and 55.2 s (01656.jpg). It does not move between the start and the end. Units are inches; measure between numbered marks, not from the hook."
+   },
+   {
+    "item": "Textured surface under the machine",
+    "status": "not met",
+    "evidence": "The machine stands on a bare white plastic folding table, which HDR clips to white (0.0 s 00000.jpg; clipped highlights median 40.5%). The table plane got only 592 sparse points (report.md)."
+   },
+   {
+    "item": "Machine fully in frame",
+    "status": "partly",
+    "evidence": "The whole machine is in frame for most of ring 1 (0.0-5.5 s, 12.3-19.1 s, 24.5-25.6 s) and at 40.3 s and 54.0 s. The frame edge cuts it off at 6.5-11.0 s (00276.jpg) and 20.1-23.7 s. Rings 2 and 3 often crop it (31.0-38.0 s, 42.2-51.1 s), and it is out of frame at 51.9-52.8 s (01557.jpg)."
+   },
+   {
+    "item": "Exposure (HDR, clipped white table)",
+    "status": "partly",
+    "evidence": "HDR (HLG), with clipped highlights median 40.5% and max 71.4% (54.8 s). Lost: all texture on the table, the walls and the ceiling (which fill most of 42.2-48.0 s, 01292.jpg and 01330.jpg), the text on the top sticker (00276.jpg), and the specular stainless at 31.0 s (00931.jpg) and 44.3 s (01330.jpg). Kept: the gauge face (00836.jpg), the tank, handle and knob, the tape numerals and the side-sticker text (01506.jpg). Auto exposure drifted (brightness 153.5-225.7)."
+   },
+   {
+    "item": "People, clutter or moving things",
+    "status": "partly",
+    "evidence": "No person in frame, but the operator is reflected in the TV at 38.0 s (01140.jpg) and 51.9 s (01557.jpg). Only the machine, the tape and the cord are on the table (0.0 s 00000.jpg). The background is cluttered but static: boxes, bottles, couch, chairs, bike, TV. What looks like a spinning ceiling fan blurs across the top of the frame at 48.2-51.1 s (01506.jpg, 01526.jpg)."
+   },
+   {
+    "item": "Packaging, tags or tape",
+    "status": "not met",
+    "evidence": "A white sticker sits on the top plate (0.0 s 00000.jpg, 9.2 s 00276.jpg). A 'Warm Reminder / First-time Use Instructions' sticker sits on the left side panel (36.0 s 01079.jpg, 50.2 s 01506.jpg)."
+   },
+   {
+    "item": "Anything moved during the scan",
+    "status": "met",
+    "evidence": "Nothing seen moving. The machine, the tape measure, the cord, the portafilter handle angle and the wand angle look the same at 0.0 s (00000.jpg), 25.6 s (00768.jpg) and 55.2 s (01656.jpg). The wand pose is also the same at 22.0 s (00660.jpg), 36.0 s (01079.jpg) and 50.9 s (01526.jpg)."
+   },
+   {
+    "item": "Tape measurements shown on camera (width, height, group head to drip grate)",
+    "status": "not met",
+    "evidence": "The tape stays on the table the whole time (0.0 s, 25.6 s, 55.2 s). No frame shows the width, the height or the group head to drip grate being measured."
+   }
+  ],
+  "parts": [
+   {
+    "part": "body",
+    "visibility": "clear",
+    "best_times": "0.0 s (00000.jpg), 10.2 s (00307.jpg), 16.1 s (00483.jpg), 25.6 s (00768.jpg)",
+    "motion_geometry": "n/a",
+    "notes": "Slim brushed-stainless body: top housing over the group head, rear water tank, front drip tray. The right side panel is plain (10.2 s); the left side panel carries the 'Warm Reminder' sticker (36.0 s 01079.jpg). It is the fixed anchor for the contact graph."
+   },
+   {
+    "part": "group_head",
+    "visibility": "clear",
+    "best_times": "27.9 s (00836.jpg), 43.1 s (01292.jpg); from below 44.3 s (01330.jpg, unregistered)",
+    "motion_geometry": "n/a",
+    "notes": "Stainless collar under the top housing, printed with an unlock icon, a dotted arc and a lock icon (00836.jpg); these give the portafilter's turn direction. Its cylinder axis can be fitted from the registered front and side views (0.0-29.8 s)."
+   },
+   {
+    "part": "portafilter",
+    "visibility": "clear",
+    "best_times": "0.0 s (00000.jpg), 9.2 s (00276.jpg), 27.9 s (00836.jpg), 38.0 s (01140.jpg), 44.3 s (01330.jpg)",
+    "motion_geometry": "partly",
+    "notes": "Locked in, with the black handle straight forward under the lock icon (00836.jpg). Seen from the front, unlocking swings the handle toward the viewer's left, toward the unlock icon; the portafilter then slides down along the group-head axis. A dual spout sits under the basket (44.3 s). The axis has to be fitted from the collar in registered views, because the views from below that would pin it (38.0 s, 44.3 s, 50.9 s) are unregistered."
+   },
+   {
+    "part": "drip_tray",
+    "visibility": "clear",
+    "best_times": "9.2 s (00276.jpg), 10.2 s (00307.jpg), 22.0 s (00660.jpg), 38.0 s (01140.jpg)",
+    "motion_geometry": "partly",
+    "notes": "Rounded tray with a grey rim, sticking out at the front of the base. Its seam with the base shows on the right (10.2 s) and the left (22.0 s), which suggests it slides straight out forward; the rails and full depth are hidden. A red indicator, probably a float, shows through the grate."
+   },
+   {
+    "part": "drip_grate",
+    "visibility": "clear",
+    "best_times": "9.2 s (00276.jpg), 38.0 s (01140.jpg), 0.0 s (00000.jpg)",
+    "motion_geometry": "n/a",
+    "notes": "Slotted stainless grate lying flat in the tray, with a black oval opening and a slot over the red indicator. No step moves it; it would simply lift off."
+   },
+   {
+    "part": "water_tank",
+    "visibility": "clear",
+    "best_times": "16.1 s (00483.jpg), 19.1 s (00573.jpg), 34.0 s (01019.jpg), 10.2 s (00307.jpg)",
+    "motion_geometry": "partly",
+    "notes": "Smoked translucent tank forming the whole back, with MAX and MIN marks. It is seated, and its vertical seam with the stainless body is visible (10.2 s; 32.1 s 00962.jpg). Whether it lifts straight up or slides backward cannot be told from the static scan. The back views at 16.1-19.1 s and 34.0-34.8 s registered; those at 13.8-16.0 s and 30.8-33.8 s did not."
+   },
+   {
+    "part": "water_tank_lid",
+    "visibility": "clear",
+    "best_times": "16.1 s (00483.jpg), 19.1 s (00573.jpg)",
+    "motion_geometry": "partly",
+    "notes": "Separate translucent lid with a U-shaped finger recess. No hinge is visible, so it probably lifts off, but that cannot be confirmed."
+   },
+   {
+    "part": "cup_warmer",
+    "visibility": "clear",
+    "best_times": "0.0 s (00000.jpg), 10.2 s (00307.jpg), 16.1 s (00483.jpg)",
+    "motion_geometry": "n/a",
+    "notes": "Ribbed stainless top plate, probably the cup warmer, partly covered by the white sticker. It does not move."
+   },
+   {
+    "part": "pressure_gauge",
+    "visibility": "clear",
+    "best_times": "27.9 s (00836.jpg), 0.0 s (00000.jpg), 43.1 s (01292.jpg)",
+    "motion_geometry": "n/a",
+    "notes": "Round gauge on the front face labelled 'PRESSURE', needle at rest. It does not move."
+   },
+   {
+    "part": "steam_knob",
+    "visibility": "clear",
+    "best_times": "36.0 s (01079.jpg), 22.0 s (00660.jpg), 37.1 s (01114.jpg), 50.2 s (01506.jpg), 50.9 s (01526.jpg)",
+    "motion_geometry": "readable",
+    "notes": "Black knob with a knurled silver ring on the machine's left side of the top housing (image right from the front, 0.0 s), with an 'o' index mark printed beside it (01114.jpg). It turns about an axis normal to the left side panel. The side sticker says to turn it counter-clockwise to open and turn it back to close (01506.jpg). The views at 22.0 s and 36.0 s registered; 37.1 s and 50.2-50.9 s did not."
+   },
+   {
+    "part": "hot_water_knob",
+    "visibility": "absent on this machine",
+    "best_times": "n/a",
+    "motion_geometry": "n/a",
+    "notes": "The only knob is on the left side; the right side is plain (10.2 s 00307.jpg). The sticker sends hot water through the steam pipe using the steam knob (01506.jpg)."
+   },
+   {
+    "part": "selector_dial",
+    "visibility": "absent on this machine",
+    "best_times": "n/a",
+    "motion_geometry": "n/a",
+    "notes": "No dial on the front, top or sides (0.0 s, 10.2 s, 36.0 s)."
+   },
+   {
+    "part": "steam_wand",
+    "visibility": "clear",
+    "best_times": "22.0 s (00660.jpg), 36.0 s (01079.jpg), 50.9 s (01526.jpg), 0.0 s (00000.jpg)",
+    "motion_geometry": "partly",
+    "notes": "A black rounded pivot joint at the front-left corner under the top housing; the stainless tube hangs down and slightly forward over the drip tray (parked, the same throughout). The pivot location is readable in registered frames (22.0 s, 36.0 s). The swing axis and range cannot be read from a static pose; take them from the step video IMG_1826."
+   },
+   {
+    "part": "power_switch",
+    "visibility": "not seen",
+    "best_times": "n/a",
+    "motion_geometry": "n/a",
+    "notes": "No rocker switch on the right side (10.2 s), the back (16.1 s) or the left side (36.0 s). The sticker says 'Press the [power] button to preheat' (01506.jpg), so power is probably the top button. The underside was not filmed."
+   },
+   {
+    "part": "button_power",
+    "visibility": "clear",
+    "best_times": "9.2 s (00276.jpg), 0.0 s (00000.jpg), 25.6 s (00768.jpg)",
+    "motion_geometry": "readable",
+    "notes": "The left of three round white buttons on the top front edge as seen from the front (the machine's right). Its icon starts with the power symbol; the second glyph is unresolved. It presses along the normal to the curved top surface and is not visibly lit."
+   },
+   {
+    "part": "button_espresso",
+    "visibility": "clear",
+    "best_times": "9.2 s (00276.jpg), 25.6 s (00768.jpg)",
+    "motion_geometry": "readable",
+    "notes": "The middle button. Its icon looks like one cup / two cups (tentative), so single and double shot are probably on one button."
+   },
+   {
+    "part": "button_steam",
+    "visibility": "clear",
+    "best_times": "9.2 s (00276.jpg), 25.6 s (00768.jpg)",
+    "motion_geometry": "readable",
+    "notes": "The right button as seen from the front (the machine's left), with a steam-like icon (tentative). Confirm all three icon names when labelling."
+   },
+   {
+    "part": "button_2x_espresso",
+    "visibility": "absent on this machine",
+    "best_times": "n/a",
+    "motion_geometry": "n/a",
+    "notes": "There is no separate double-shot button; the panel has only three buttons (00276.jpg)."
+   }
+  ],
+  "problems": [
+   {
+    "severity": "major",
+    "what": "Ring 2's back and right-back views did not register (unregistered stretch 30.8-33.8 s). These frames are near close-ups of the plain brushed-steel right side and the dark, glossy water tank against a white wall blown out to white (00931.jpg, 00962.jpg), partly smeared by motion. Keypoints drop to 365-1734 per frame, and no frame has more than 31 verified inliers to any other. Ring 2 ends with a 113.8 deg azimuth gap.",
+    "times": "30.8-33.8 s",
+    "fix": "Shoot ring 2 at a steady 0.8-1 m and 15-25 deg elevation, keeping the whole machine, a strip of textured table and the tape in frame. Take at least 25 s per turn and slow down behind the tank."
+   },
+   {
+    "severity": "major",
+    "what": "The low left side (steam knob, wand pivot, front-left) formed a separate cluster that never joined the model (unregistered 36.4-39.5 s and 49.3-51.1 s). The frames are sharp (sharpness up to 358) and match each other strongly (up to 620 inliers; 36.4 s to 50.2 s has 203). Apart from 36.4-36.5 s, which reach the 36.0 s frame with 115-157 inliers, none links to the registered model with more than 33 inliers. The camera jumped from the mid ring into a close, low view against a new background (TV, chair, bicycle). The 39.0 s frame is motion-blurred (sharpness 49).",
+    "times": "36.4-39.5 s; 49.3-51.1 s",
+    "fix": "Move into the steam side gradually from a registered ring position, with overlapping views. Keep the table edge, the tape and part of the body in every frame, and pause about 1 s at each viewpoint."
+   },
+   {
+    "severity": "major",
+    "what": "In ring 3 the camera dropped below the table top and looked up (elevation down to -20.3 deg, ring 3 pitch median -20.5 deg). Frames at 44.0-48.0 s are mostly a ceiling and white wall blown out to white (01292.jpg, 01330.jpg); each has 0-3 verified pairs and at most 20 inliers to registered frames. As a result, the only views up under the group head (portafilter bottom and dual spout at 44.3 s, 01330.jpg) are missing from the model. Ring 3 registered only 9 frames (151.5 deg gap).",
+    "times": "42.2-48.0 s",
+    "fix": "Shoot the low ring and the under-group-head view with the lens just above the table surface, never below its edge. Stay 20-40 cm away, tilt up 20-30 deg, and sweep slowly from front-left through the front to front-right. Keep the drip tray, the body and the table or cloth in the lower half of the frame."
+   },
+   {
+    "severity": "major",
+    "what": "No textured surface: the table is bare white plastic, and HDR clips it (clipped highlights median 40.5%, max 71.4%). The table plane got only 592 sparse points, and the low and close views have no nearby texture to match on (0.0 s 00000.jpg, 31.0 s 00931.jpg).",
+    "times": "whole clip",
+    "fix": "Lay newspaper or a patterned cloth on the table around the machine's footprint without lifting the machine. In a full redo, put it under the machine. Turn HDR Video off, or use AE/AF lock with about -1 EV, so the table and walls keep detail."
+   },
+   {
+    "severity": "minor",
+    "what": "The three tape measurements on the machine (width, height, group head to drip grate) were never filmed; the tape lies on the table throughout (0.0 s 00000.jpg, 25.6 s 00768.jpg, 55.2 s 01656.jpg). The tape on the table still gives the scale.",
+    "times": "whole clip",
+    "fix": "Hold the tape across the front (width), up one side (height) and from the spout tip down to the drip grate. Keep each still for 2-3 s with the numerals in focus."
+   },
+   {
+    "severity": "minor",
+    "what": "Two stickers are on the machine. One is a white sticker with a red mark on the ribbed top plate, its text clipped (0.0 s 00000.jpg, 9.2 s 00276.jpg, 16.1 s 00483.jpg). The other is a 'Warm Reminder / First-time Use Instructions' sticker on the left side panel (19.1 s 00573.jpg, 36.0 s 01079.jpg, 50.2 s 01506.jpg). Its step 1, 'Remove the red silicone from the joint of the water tank', hints that the machine may be new; whether that plug is still fitted cannot be seen.",
+    "times": "0.0-25.6 s (top sticker), 19.1-23.7 s, 36.0-38.0 s, 49.3-51.1 s (side sticker)",
+    "fix": "For a supplementary pass, leave both stickers on so the machine looks the same as in IMG_1826. If the scan and the step video are both redone, peel both stickers off first and check the tank joint for the red silicone plug."
+   },
+   {
+    "severity": "minor",
+    "what": "There is no deliberate close pass. The buttons are seen only from about half a metre, and their icons are only partly legible even on 3-6x crops (00276.jpg, 00768.jpg); there is no straight-down view of the control panel. The one group-head close-up (31.0 s 00931.jpg) is unregistered, and the steam-side close-ups are mostly unregistered (see above).",
+    "times": "6.5-9.2 s, 31.0 s, 36.0-38.0 s, 49.3-51.1 s",
+    "fix": "After the rings, add a slow close pass at 25-40 cm that overlaps the ring views: the top panel straight down and at 45 deg, the group head from the front and both sides, and the steam knob face-on."
+   },
+   {
+    "severity": "minor",
+    "what": "Framing and blur at the end of the take. In the unregistered stretch 51.9-53.3 s the camera points at the TV, chair and ceiling, with the machine out of frame (01557.jpg shows only the handle tip). At 48.2 s only the machine's edge shows (01446.jpg). The unregistered 54.8-55.3 s is a whip pan (sharpness 61, 71.4% clipped). There is also blur at 41.1-41.6 s (minimum sharpness 13.1).",
+    "times": "41.1-41.6 s, 48.2 s, 51.9-53.3 s, 54.8-55.3 s",
+    "fix": "Keep the machine centred during transitions, move slowly between rings, and end the take holding still on the machine."
+   },
+   {
+    "severity": "minor",
+    "what": "Moving things and reflections. What appears to be a spinning ceiling fan blurs across the top of the frame at 48.2-51.1 s (01506.jpg, 01526.jpg). The operator is reflected in the TV at 37.1-38.0 s (01140.jpg) and 51.9 s (01557.jpg).",
+    "times": "37.1-38.0 s, 48.2-51.9 s",
+    "fix": "Switch the fan off. Keeping the camera above the table keeps the ceiling out of frame. Avoid framing the TV, or cover it."
+   },
+   {
+    "severity": "minor",
+    "what": "The light is hard ceiling light plus dusk window light rather than soft light. It causes specular highlights on the brushed stainless (31.0 s 00931.jpg, 44.3 s 01330.jpg), and auto exposure drifts (brightness 153.5-225.7).",
+    "times": "whole clip",
+    "fix": "Use diffuse light, such as a lamp bounced off a wall or ceiling, and lock exposure."
+   },
+   {
+    "severity": "minor",
+    "what": "Five sharp frames behind the machine (sharpness 150-283), in the unregistered stretch 13.8-16.0 s, did not register. They match each other (up to 427 inliers) but reach registered frames with at most 59 inliers. The view is the dark, glossy tank over a table blown out to white, while the background switches from couch to office chair to hallway (00435.jpg, 00465.jpg). Ring 1 still closes (largest gap 33.8 deg), so the impact is small.",
+    "times": "13.8-16.0 s",
+    "fix": "Slow down behind the machine; the textured cloth around it will give the matcher stable features."
+   },
+   {
+    "severity": "minor",
+    "what": "COLMAP's focal length of 1661 px is 1.36x the 1222 px implied by the 24 mm-equivalent metadata. This suggests a stabilisation crop or zoom, so metadata intrinsics should not be used for this clip.",
+    "times": "whole clip",
+    "fix": "Keep the intrinsics refined, with one shared camera, when merging clips. Record at 1x with Enhanced Stabilization and Action mode off where possible."
+   }
+  ],
+  "verdict": "usable_with_caveats",
+  "verdict_reason": "Ring 1 is complete and registered: 47 frames, largest gap 33.8 deg, 0.858 px mean reprojection error. Every vocabulary part this machine has is visible, most of them in registered frames, and the tape-measure scale reference lies flat with readable numerals. So the model, the parts, the contact graph and the mm scale can be built. However, 35 of 111 frames dropped out, including the low coverage that pins the portafilter axis and spouts and the low steam-wand side (ring 2 gap 113.8 deg, ring 3 gap 151.5 deg). The table is untextured and clipped, two stickers are on the machine, and no tape measurements of the machine were filmed. Axes fitted near the base and under the group head will be the least accurate.",
+  "reshoot": "Shoot a supplementary clip and process it together with IMG_1823, but only if the machine and table have not been moved since IMG_1826 (recorded 17:33:41, right after this scan).\n\nBefore shooting: return every part to its IMG_1823 rest pose (portafilter handle straight forward under the lock icon, wand hanging down over the tray, tank and tray fully seated). Leave both stickers on. Without lifting the machine, lay newspaper or a patterned cloth on the table around its footprint. Switch off the ceiling fan, and turn HDR Video off or lock AE/AF at about -1 EV.\n\nShoot, in order:\n1. A mid ring at about 20 deg elevation and 0.8-1 m, with the whole machine and the tape in frame, at least 25 s per turn, slower behind the tank and on the left (steam) side.\n2. A low ring with the lens just above the table top (5-10 deg, never below the edge), at least 25 s.\n3. A close pass at 25-40 cm: top buttons straight down and at 45 deg, group head from the front and both sides, steam knob face-on and the wand pivot from the left.\n4. An under-group-head arc at drip-tray height from front-left through the front to front-right, tilted up 20-30 deg, with the tray and table in the lower frame and the spouts visible.\n5. The tape held across the front (width), up a side (height) and from the spout tip down to the drip grate, 2-3 s each with the numerals sharp.\n\nKeep the machine centred, avoid whip pans, and end on a still frame.\n\nIf the machine has been moved since IMG_1826, redo the full scan instead with the same settings, a cloth under the machine and both stickers removed. Then re-record IMG_1826 without moving the machine."
+ },
+ "check": {
+  "checks": [
+   {
+    "clip": "IMG_1823",
+    "claim": "Machine identity: brand unknown. No badge, logo or model text anywhere filmed. The readable text is PRESSURE on the gauge, MAX and MIN on the tank (16.1 s 00483, 34.0 s 01019), the lock icons, the button icons and the brandless Warm Reminder sticker. STANLEY 25 is on the tape, not the machine.",
+    "verdict": "confirmed",
+    "evidence": "No logo appears on the front face, collar, column or drip tray (00000 and 00836 crops), the right side (00307), the back (00483, 01019) or the left side with its sticker (01079, 01506). The gauge reads PRESSURE (00836 crop). The collar has an open padlock, a dotted arc and a closed padlock. The sticker text, fully legible at 01506, names no brand. STANLEY 25' is on the tape case (00483, 01019, 01446).",
+    "correction": "MIN is not visible at 16.1 s: 00483 shows only MAX, even after a contrast stretch. MIN is legible only at 34.0 s (01019)."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Same machine as expected: a slim brushed-stainless machine on a white folding table. It has a front pressure gauge, three white buttons on the top front edge, one steam knob on the machine's left side with the wand pivot at the front-left, a smoked rear tank with a lid, and a rounded drip tray with a slotted grate and a red indicator.",
+    "verdict": "confirmed",
+    "evidence": "00000 shows the front with the knob at image right (the machine's left). 00483, seen from behind, shows the knob at image left, the tank and the U-recess lid. The right side is plain (00307). 01079, 01114 and 00660 show the knob and the black wand pivot on the left. The 00276 crop shows three buttons with icons. 00836 shows the gauge, the grate and the red indicator.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "IMG_1826 was recorded at 17:33:41, about 45 s after this scan ended (17:32:01 + 55.3 s), so the machine was probably not moved in between.",
+    "verdict": "confirmed",
+    "evidence": "IMG_1826/work/meta.json gives created 2026-12-12T17:33:41-0500. This clip started at 17:32:01 and ran 55.27 s, so it ended at 17:32:56. IMG_1826's first frame shows the same table, the machine in the same spot and the tape in front.",
+    "correction": "The timing is right. However, IMG_1826 opens with the portafilter already out on the table, and its contact sheet shows hands pressing on the machine (6-17 s). A small shift during the step video cannot be ruled out, which matters for the plan to merge a supplementary scan."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Support: a bare white plastic folding table with no cloth or newspaper, the tape on the table in front of the machine, and only a few orange crumbs and stains as marks.",
+    "verdict": "confirmed",
+    "evidence": "00000, 00483 and 01656 show the bare table. 99.8% of the table pixels in 00000 (100-1000, 1250-1750) are 250 or brighter. Crumbs show at 00000 (770,690) and 00483 (85,1310).",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Camera motion: ring 3 (42.2-55.2 s) takes the camera below the table top, looking up, with elevation down to -20.3 deg, e.g. 44.3 s 01330.jpg.",
+    "verdict": "refuted",
+    "evidence": "01330 is in the unregistered stretch 44.0-48.0 s, so it has no elevation. The -20.3 and -20.2 deg values come from 01446 (48.2 s) and 01460 (48.7 s). Their registered centres sit 1.02-1.06 units below the support plane. That is about 17 cm, at 163 mm per unit from the tape's 2-11 in marks. Yet both frames show the table's top surface from just above: an orange crumb, the machine's shadow, the cord resting on the table, and the STANLEY case standing on it with the blade flat beside it. A camera below the plane could not see any of that. The frames at 46.2-47.5 s and 49.3-53.3 s also show the table top from above at a grazing angle. The registered low front views 01252-01292 (41.7-43.1 s) are 17-19 cm above the table.",
+    "correction": "The lowest views are at about table-top level, with the lens a few cm above the surface and tilted up 20-30 deg. The -20.3 deg minimum, and 2 of the 4 'below centre' frames, come from two mis-registered poses."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Fast moves blur 41.1-41.6 s and 54.4-54.8 s, and the take ends with a whip pan (54.8 s 01644.jpg, sharpness 61).",
+    "verdict": "confirmed",
+    "evidence": "frames.json lists blurry runs at 41.1-41.6 s (min 13.1) and 54.4-54.8 s (min 16.0). In metrics.json, 01644 has sharpness 61.3 and 71.39% clipped, which is the clip's maximum.",
+    "correction": "The take does not end on the whip pan. Its last selected frame, 55.2 s (01656), is a sharp, registered high front view with 20 verified pairs."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Framing: the whole machine is in frame at 0.0-5.5 s, 12.3-19.1 s, 24.5-28.6 s, 40.3 s and 54.0-55.2 s, and is cut off at 6.5-11.0 s and 20.1-23.7 s.",
+    "verdict": "refuted",
+    "evidence": "00148 (4.9 s) cuts the back of the machine at the left edge. At 00161 and 00165 (5.4-5.5 s) the camera swings toward the couch and only the handle and drip tray remain in frame. 00858 (28.6 s) clips the back edge. 01656 (55.2 s) cuts the steam-knob side and the top-right corner at the right edge. The machine is whole at 0.0-4.0 s, 12.3-19.1 s, 24.5-27.9 s, 40.3 s and 53.3-54.0 s (01600, 01619, 01620).",
+    "correction": "The whole machine is in frame at 0.0-4.0, 12.3-19.1, 24.5-27.9, 40.3 and 53.3-54.0 s. It is cut at 4.9-11.0 s (nearly out of frame at 5.4-5.5 s), 20.1-23.7 s and 55.2 s."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "The machine is out of frame at 51.9-52.8 s (01557 shows only the handle tip), and only its edge shows at 48.2 s (01446).",
+    "verdict": "confirmed",
+    "evidence": "01557 shows the TV, a chair and the tape case, with only the handle tip at (990-1080, 1030-1170). 01560 and 01584 show the TV, the chair, the window and the tape. 01446 shows the steam knob and a dark sliver of the machine at the right edge.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Lighting: ceiling fixtures plus dusk window light, hard specular highlights, HDR (HLG, Dolby Vision), brightness 153.5-225.7, clipped highlights median 40.5% and max 71.4% (54.8 s). The table, walls and ceiling are blown out to white.",
+    "verdict": "refuted",
+    "evidence": "Blue twilight shows through the window and blinds (00000, 00768, 01600). The HDR and brightness numbers match meta.json and metrics.json (max clipping is 01644 at 54.8 s). The table regions of 00000, 00276 and 01656 are 99-100% at 250 or brighter, and so is the wall behind the tank in 00962. The ceiling in 01319 and 01330 (44.0-44.3 s), however, has a mean of 238-240 with 0% at 250 or brighter, and the frame clipping at 44.0-45.6 s is 25-28%, below the clip median.",
+    "correction": "The table and walls are clipped. The ceiling that fills the ring-3 views is not clipped: it is smooth and featureless. The rest of the lighting description stands."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Scale reference: a STANLEY 25 ft tape pulled out about 12 in, lying straight and flat in front of the machine roughly parallel to its front. Inch numerals 2-11 are readable in registered frames 00000, 00207, 00276, 00768, 00836 and 01656, and the tape is in the same place at the start and the end.",
+    "verdict": "confirmed",
+    "evidence": "Numerals 2-11 read clearly in the 00000, 00836 and 00276 crops and in 01656, and all six cited frames are registered. I triangulated the 2 and 11 marks from 00000, 00836 and 00276 (reprojection error 1-3 px). They lie on the support plane (heights -0.001 and -0.003 units) and are 1.40 units apart, which gives 163 mm per unit. Reprojected into 01656 (55.2 s), both marks land within 4 px of the observed numerals, so the tape did not move.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "People: no person in frame. The operator is reflected in the TV at 37.1-38.0 s (01114, 01140) and 51.9 s (01557).",
+    "verdict": "confirmed",
+    "evidence": "A head-and-shoulders silhouette shows in the TV in 01114, 01140 and 01557, and again in 01560. No body parts appear directly in frame.",
+    "correction": "The reflection is also visible at 50.9 s (01526)."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Two stickers: a white sticker with a red mark on the ribbed top plate, its text clipped, and a Warm Reminder / First-time Use Instructions sticker on the left side panel. No tape, bags or hang tags.",
+    "verdict": "confirmed",
+    "evidence": "The 00276 crop shows the white rectangle with a red mark at its lower left and no legible text, also seen in 00307 and 00660. The side sticker appears in 00573, 00660, 01079 and 01506. Step 1 reads 'Remove the red silicone from the joint of the water tank'.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Power and water: the cord leaves the back of the machine and drops off the table. A loose two-prong plug lies on the floor, so the machine is unplugged. The gauge is at rest and the buttons are unlit. No water line above MIN, but specks on the tank's inner wall.",
+    "verdict": "confirmed",
+    "evidence": "The 00000 crop shows a black two-prong plug on the floor at (940-1000, 865-890), beside the right table edge where the cord drops off. The cord exits through a notch in the back base, just left of centre (00483, 01019 crop). In the 00836 crop the long red pointer sits at about 7:30, the zero end. The 00962 crop shows white specks inside the tank. 01019 shows MIN and no water line above it.",
+    "correction": "A horizontal line just above the tank floor appears at both 16.1 s (00483, contrast-stretched) and 34.0 s (01019). It may be the inner floor or a shallow residual water level, so 'empty' stays open."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Notes: a spinning ceiling fan at 48.2-51.1 s; the side sticker says to turn the steam knob counter-clockwise to open; COLMAP focal length 1661 vs 1222 px (ratio 1.36); no speech.",
+    "verdict": "confirmed",
+    "evidence": "Motion-blurred fan blades cross the top of 01446 (top-right), 01460, 01478, 01490, 01506, 01526 and 01532, while the rest of each frame is sharp. In 01506, sticker step 4 reads 'turn the steam knob counter-clockwise to the maximum' and step 5 'turn off the steam knob to stop'. report.md gives f = 1661 px against 1222 px from the metadata. transcript.json has speech_s 0.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Checklist, rings at three heights: partly. Ring 1 is complete (47 frames, 33.8 deg gap), ring 2 has 20 frames with a 113.8 deg gap, ring 3 has 9 frames with a 151.5 deg gap and goes down to -20.3 deg below the table top, and the below-centre band has 4 frames.",
+    "verdict": "confirmed",
+    "evidence": "The ring numbers match report.md and report.json.",
+    "correction": "The 'partly' status stands, but ring 3 never went below the table top: the -20.3 deg frames 01446 and 01460 are mis-posed. Of ring 3's 9 registered frames, 2 are those bad poses and 3 (01619, 01620, 01656) are mid or high. That leaves the front views 01267, 01282, 01292 and 01600 as the only real low coverage in the model."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Checklist, close pass over the controls, group head and wand: partly. Only short close views. The controls are seen from about half a metre, with icons partly legible. The one group-head close-up (31.0 s 00931) is partly smeared and unregistered. Of the knob and wand close-ups, 36.0 s registered and 37.1 s and 49.3-51.1 s did not.",
+    "verdict": "confirmed",
+    "evidence": "At 9.2 s the camera is about 0.70 m from the object centre (0.997 x 705 mm). The icons are partly legible in the 00276 crop: a steam glyph, cup/double-cup, and power/?. 01079 is registered; 01114, 01506 and 01526 are not.",
+    "correction": "00931 is smeared across the whole frame by horizontal motion, not partly, even though its Laplacian score is 348. It is also not the only close group-head view: 01138 and 01140 (37.9-38.0 s), 01319-01342 (44.0-44.7 s) and 01506 and 01526 (50.2-50.9 s) are close too, all unregistered."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Checklist, low view up under the group head: partly. At 44.0-44.7 s the camera is on the right side below the table top. At 38.0 s (01140) and 50.9 s (01526) it is front-left at drip-tray height. The only registered low view is 43.1 s (01292), with the spouts out of frame.",
+    "verdict": "refuted",
+    "evidence": "01330 does show the dual spout from below on the right side (crop: two outlets), but nothing shows the camera below the table top. 01140 is shot from about portafilter-handle height, looking slightly down onto the grate, so it is not a view up under the group head. Four registered low front views exist, not one: 01252, 01267, 01282 and 01292 (41.7-43.1 s), 17-19 cm above the table and tilted up 19-23 deg, all with the spouts out of frame. 01506 (50.2 s) also shows the dual spout from below-left and is unregistered.",
+    "correction": "The 'partly' status stands. The low views are at about table height, not below it, and none of the views that show the spouts (44.3 s, 50.2 s) registered."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Checklist, steam wand pivot visible: met. A black pivot sits at the front-left corner under the top housing, visible in registered 00660 and 01079 and closer in unregistered 01114 and 01526.",
+    "verdict": "confirmed",
+    "evidence": "The 00660 crop shows the black pivot under the housing beside the knob, with the tube going down and forward over the tray. 01079, 01114 and 01526 show the same pivot. The 01506 crop shows it as a rounded ball-type joint.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Checklist, rest state: met. The portafilter is locked with its handle straight forward under the lock icon, the tank is seated with its lid on, the tray and grate are in, and the wand is parked. Whether the steam knob is closed cannot be read from its blurred face (01114).",
+    "verdict": "confirmed",
+    "evidence": "The 00836 and 00000 crops show the handle under the closed-padlock icon. 00483 shows the tank and lid. 00276 shows the tray and grate. The wand hangs over the tray in 00000, 00660, 01079, 01526 and 01656.",
+    "correction": "The knob can be read in sharper frames. In 01079 (36.0 s), 01506 (50.2 s) and 01526 (50.9 s), the knob's white index dot sits at about 9 o'clock, beside the printed 'o-' (off) mark. The knob is therefore probably closed."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Checklist, off and unplugged: met. The plug lies on the floor where the cord drops off the table, the gauge is at rest and no button is lit. Whether the machine was cool cannot be told.",
+    "verdict": "confirmed",
+    "evidence": "The 00000 crop shows the two-prong plug on the floor beside the table edge on the cord side. The 00836 crop shows the pointer at the zero end.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Checklist, empty and dry: cannot tell.",
+    "verdict": "confirmed",
+    "evidence": "00962 shows specks inside the tank. A line near the tank floor at 16.1 s and 34.0 s is ambiguous. The tray interior and the basket are never visible.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Checklist, scale reference visible and usable: met.",
+    "verdict": "confirmed",
+    "evidence": "The 2-11 in marks triangulate onto the table plane (163 mm per unit) and reproject into 01656 within 4 px.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Checklist, textured surface under the machine: not met. Bare white table clipped by HDR; the table plane has only 592 sparse points.",
+    "verdict": "confirmed",
+    "evidence": "99-100% of the table pixels in 00000, 00276 and 01656 are 250 or brighter. report.md gives 592 plane inliers.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Checklist, machine fully in frame: partly. It is whole for 0.0-5.5 s, 12.3-19.1 s and 24.5-25.6 s and at 40.3 s and 54.0 s.",
+    "verdict": "confirmed",
+    "evidence": "The 'partly' status is right. Cropped stretches: see the framing check.",
+    "correction": "The machine is cut from 4.9 s, not 6.5 s, and is nearly out of frame at 5.4-5.5 s (00161, 00165)."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Checklist, exposure: partly. Lost: all texture on the table, the walls and the ceiling (which fill most of 42.2-48.0 s, 01292 and 01330). Kept: the gauge, tank, handle, knob, tape numerals and sticker text.",
+    "verdict": "confirmed",
+    "evidence": "The 'partly' status and the 'kept' list check out (00836, 01506, the tape crops).",
+    "correction": "The ceiling in 01319 and 01330 is not clipped (0% at 250 or brighter). It lacks texture, but the cause is not exposure. 01292 (43.1 s) is a registered frame."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Checklist, people, clutter or moving things: partly. The operator is reflected in the TV, only the machine, tape and cord are on the table, the background is static clutter, and a ceiling fan spins at 48.2-51.1 s.",
+    "verdict": "confirmed",
+    "evidence": "01140 and 01557 show the reflections. 00000 and 00483 show nothing else on the table. The fan blur is visible at 01446-01532.",
+    "correction": "The reflection also appears at 50.9 s (01526)."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Checklist, packaging, tags or tape: not met (two stickers).",
+    "verdict": "confirmed",
+    "evidence": "00276 shows the top sticker; 01079 and 01506 show the side sticker.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Checklist, anything moved during the scan: met. The machine, tape, cord, handle angle and wand angle are the same at 0.0, 25.6 and 55.2 s.",
+    "verdict": "confirmed",
+    "evidence": "The tape marks triangulated from 0.0-27.9 s reproject into 01656 (55.2 s) within 4 px. The handle under the lock icon and the parked wand match across 00000, 00660, 01079, 01526 and 01656. The cord follows the same route at 16.1 s, 34.0 s and 48.2 s.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Checklist, tape measurements shown on camera: not met.",
+    "verdict": "confirmed",
+    "evidence": "Every sheet from 0 to 55 s shows the tape lying on the table. No frame shows it held against the machine.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part body: clear. The right side panel is plain; the left side panel carries the Warm Reminder sticker.",
+    "verdict": "confirmed",
+    "evidence": "00307 shows the plain right side; 01079 shows the left side and sticker.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part group_head: clear. The collar carries unlock, dotted-arc and lock icons, and its axis can be fitted from registered views at 0.0-29.8 s.",
+    "verdict": "confirmed",
+    "evidence": "00836 crop: open padlock, dots and closed padlock. 00000 and 00836 are registered.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part portafilter: clear, locked, handle forward. Seen from the front it unlocks toward the viewer's left, then slides down. Dual spout at 44.3 s. Views from below (38.0, 44.3, 50.9 s) are unregistered.",
+    "verdict": "confirmed",
+    "evidence": "In the 00000 crop the unlock icon is at image left and the lock icon is above the handle. The 01330 crop shows a two-outlet spout.",
+    "correction": "38.0 s is not a view from below. 50.2 s (01506) also shows the dual spout from below-left, and is also unregistered."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part drip_tray: clear. Grey rim, side seams suggesting it slides forward, red indicator through the grate.",
+    "verdict": "confirmed",
+    "evidence": "The seam shows at x of about 470 in 00307 and in the 00660 crop. The red indicator is visible in 00276 and 00836.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part drip_grate: clear. Slotted grate with a black oval opening and a slot over the red indicator.",
+    "verdict": "confirmed",
+    "evidence": "00276 and the 00836 crop.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part water_tank: clear. A smoked tank forms the back, with MAX and MIN marks and a seam with the body. Back views at 16.1-19.1 s and 34.0-34.8 s registered; 13.8-16.0 s and 30.8-33.8 s did not.",
+    "verdict": "confirmed",
+    "evidence": "00483 shows MAX; 01019 shows MAX and MIN. The seam shows in 00307 and 00962. The registered list and the missing spans in sfm.json agree.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part water_tank_lid: clear. Translucent lid with a U-shaped recess and no visible hinge.",
+    "verdict": "confirmed",
+    "evidence": "00483 and 00307.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part cup_warmer: clear. Ribbed top plate partly covered by the white sticker.",
+    "verdict": "confirmed",
+    "evidence": "00276 and 00483.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part pressure_gauge: clear. Labelled PRESSURE, needle at rest.",
+    "verdict": "confirmed",
+    "evidence": "00836 crop.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part steam_knob: clear, motion geometry readable. Black knob with a knurled ring on the machine's left side, an 'o' index mark beside it, turning about the left-panel normal and counter-clockwise to open. Registered views at 22.0 s and 36.0 s.",
+    "verdict": "confirmed",
+    "evidence": "The 01114 and 01526 crops show the knob and the 'o-' mark. 00483 (from behind) and 00000 (from the front) place it on the machine's left. The 01506 sticker gives the direction. 00660 and 01079 are registered.",
+    "correction": "The model's coverage of this face is thin. Between azimuth 48 and 129 deg (the left side) there are only six registered frames (21.5-23.7 s), all from 46-56 deg above. 01079 at azimuth 144 is the only registered low view nearby."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part hot_water_knob: absent. The only knob is on the left side; the right side is plain.",
+    "verdict": "confirmed",
+    "evidence": "00307 shows the right side and 00483 and 01019 the back, all without a knob.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part selector_dial: absent.",
+    "verdict": "confirmed",
+    "evidence": "No dial on the front (00000), top (00276), right (00307) or left (01079).",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part steam_wand: clear. Black rounded pivot at the front-left, tube hanging down and slightly forward over the tray, parked throughout. Pivot readable in registered frames at 22.0 s and 36.0 s.",
+    "verdict": "confirmed",
+    "evidence": "00660 crop, 01079, 01114 and 01506 crop (ball joint). The pose is the same in 00000 and 01656.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part power_switch: not seen. No rocker switch on the sides or back; the sticker says to press the power button.",
+    "verdict": "confirmed",
+    "evidence": "00307, 00483, 01019 and 01079 show no switch. 01506 reads 'Press the [power] button to preheat'.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part button_power: clear. The machine's right button, with an icon that starts with the power symbol.",
+    "verdict": "confirmed",
+    "evidence": "The button nearest the camera in the 00276 crop and the left button in the 00000 crop show a power glyph, a slash and an unresolved glyph.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part button_espresso: clear. The middle button, with an icon that looks like one cup / two cups (tentative).",
+    "verdict": "confirmed",
+    "evidence": "00276 crop.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part button_steam: clear. The machine's left button, with a steam-like icon (tentative).",
+    "verdict": "confirmed",
+    "evidence": "The top button in the 00276 crop and the right button in the 00000 crop.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Part button_2x_espresso: absent; only three buttons.",
+    "verdict": "confirmed",
+    "evidence": "00276 and 00483 crops.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Problem 1 (major): ring 2's back and right-back views at 30.8-33.8 s did not register. The frames are near close-ups of plain steel and the glossy tank against a clipped wall, partly smeared. Keypoints are 365-1734 per frame and no pair exceeds 31 inliers.",
+    "verdict": "confirmed",
+    "evidence": "From database.db: the frames have 365-1734 keypoints and a best pair of 31 inliers, with 0-1 verified pairs for 00931-01000. 00931 is motion-smeared; 00962 is a tank close-up against a clipped wall (99.5%).",
+    "correction": "The stretch runs from the right side to the right-back (azimuth about 280 to 191 deg). The direct back views at 34.0-34.8 s did register."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Problem 1 attributes ring 2's 113.8 deg azimuth gap to the 30.8-33.8 s right-back stretch.",
+    "verdict": "refuted",
+    "evidence": "The ring-2 gap in report.json runs from 30.2 deg (01180, 39.3 s) to 144.0 deg (01079, 36.0 s), which is the left (steam) side, the 36.4-39.5 s cluster. The right-back stretch leaves a gap of about 89 deg (279.7 to 191.0).",
+    "correction": "The 113.8 deg gap belongs to Problem 2. Ring 3's 151.5 deg gap (162.9 to 11.4 deg, 48.7 to 55.2 s) is also on the steam side."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Problem 2 (major): the low left side (36.4-39.5 s, 49.3-51.1 s) formed a separate cluster. The frames are sharp (up to 358), with up to 620 inliers among themselves and 203 from 36.4 to 50.2 s. Only 36.4-36.5 s reach 36.0 s (115-157 inliers); the rest have at most 33. The frame at 39.0 s is blurred (49).",
+    "verdict": "confirmed",
+    "evidence": "From database.db: 01138-01140 have 620 inliers, 01091-01506 have 203, 01091 and 01096 reach 01079 with 157 and 115, and the others reach registered frames with at most 33 (01506 to 01079). In metrics.json, 01506 is 357.9 and 01169 is 49.0.",
+    "correction": "This cluster is where both large ring gaps lie. It deserves the most emphasis in the reshoot."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Problem 3 (major): in ring 3 the camera dropped below the table top and looked up (down to -20.3 deg). The frames at 44.0-48.0 s are mostly a ceiling and wall blown out to white (01292, 01330), so the under-group-head views are missing from the model.",
+    "verdict": "refuted",
+    "evidence": "The failure itself is real: 01319-01426 have 0-3 verified pairs and at most 20 inliers to registered frames, and the spouts appear only in unregistered frames. The diagnosis is wrong on three points. The -20.3 deg comes from mis-posed 01446 and 01460, which show the table top from just above. The ceiling in 01319 and 01330 is unclipped (0% at 250 or brighter, frame clipping 25-28%). And 01292 is a registered frame.",
+    "correction": "The cause is a steep up-tilt at close range: the top half of the frame is a smooth, featureless ceiling, and the base and table drop out of view. The fix is framing, keeping the tray, body and table in the lower half, not 'never below the edge' or exposure. The 44-48 s stretch leaves a gap of about 148 deg on the right side. The 151.5 deg gap is on the left."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Problem 4 (major): no textured surface. The bare white table is clipped by HDR, the plane has only 592 points, and the low and close views have no nearby texture.",
+    "verdict": "confirmed",
+    "evidence": "The table pixels are 99-100% clipped. report.md gives 592 plane inliers.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Problem 5 (minor): the three tape measurements on the machine were never filmed.",
+    "verdict": "confirmed",
+    "evidence": "No frame on any sheet shows the tape off the table.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Problem 6 (minor): two stickers. The side sticker's step 1 (remove the red silicone) hints that the machine is new.",
+    "verdict": "confirmed",
+    "evidence": "Top sticker: 00276 crop. Side sticker text: 01506.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Problem 7 (minor): no deliberate close pass. The buttons are seen from about half a metre, there is no straight-down view of the panel, and the close-ups of the group head and steam side are unregistered.",
+    "verdict": "confirmed",
+    "evidence": "The steepest top views are 00660 and 00681 (54-56 deg elevation), not straight down. The icons are only partly legible in the 00276 crop.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Problem 8 (minor): in the unregistered stretch 51.9-53.3 s the machine is out of frame. Only its edge shows at 48.2 s. 54.8-55.3 s is a whip pan. There is blur at 41.1-41.6 s.",
+    "verdict": "confirmed",
+    "evidence": "01557, 01560 and 01584 do not show the machine. 01446 shows only an edge. 01644 has sharpness 61.",
+    "correction": "53.3 s (01600) is registered and shows the whole machine, so the out-of-frame stretch is 51.9-52.8 s. Add 4.9-5.5 s, where the camera swung toward the couch."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Problem 9 (minor): a spinning ceiling fan at 48.2-51.1 s, and the operator reflected in the TV at 37.1-38.0 s and 51.9 s.",
+    "verdict": "confirmed",
+    "evidence": "Blurred blades over otherwise sharp frames (01506, sharpness 358). Silhouettes in 01114, 01140 and 01557.",
+    "correction": "Also 50.9 s (01526)."
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Problem 10 (minor): hard ceiling and window light rather than soft light, specular highlights on the stainless, auto-exposure drift (153.5-225.7).",
+    "verdict": "confirmed",
+    "evidence": "Specular streaks in 00931 and 01330. metrics.json gives a minimum mean of 153.5 (32.3 s) and a maximum of 225.7 (26.5 s).",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Problem 11 (minor): five sharp frames at 13.8-16.0 s (sharpness 150-283) did not register. They have up to 427 inliers among themselves and at most 59 to registered frames. Ring 1 still closes.",
+    "verdict": "confirmed",
+    "evidence": "metrics.json gives 220, 283, 233, 223 and 150. In database.db the best pair among them has 427 inliers, and 00435 and 00465 reach registered frames with 59. Ring 1's 33.8 deg gap (184.0-217.8) is this stretch.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Problem 12 (minor): COLMAP's focal length (1661 px) is 1.36x the metadata value (1222 px), so the metadata intrinsics should not be used.",
+    "verdict": "confirmed",
+    "evidence": "report.md and report.json give params 1660.53 with k1 0.041.",
+    "correction": ""
+   },
+   {
+    "clip": "IMG_1823",
+    "claim": "Verdict usable_with_caveats: ring 1 is complete (47 frames, 33.8 deg gap, 0.858 px), the parts and the scale are usable, 35 of 111 frames dropped out, and the low coverage is missing.",
+    "verdict": "confirmed",
+    "evidence": "The numbers match report.md. My own triangulation confirms the scale and that the tape stayed put. Every part is visible.",
+    "correction": "Add a caveat: 01446 and 01460 carry wrong poses and must be removed or re-registered before training the splat."
+   }
+  ],
+  "missed": [
+   {
+    "clip": "IMG_1823",
+    "what": "Two registered frames are mis-posed. 01446 (48.2 s) and 01460 (48.7 s) are placed 1.02-1.06 units, about 17 cm at 163 mm per unit, below the table plane, looking up 31-32 deg. Both frames show the table's top surface from just above: a crumb, the machine's shadow, the cord resting on the table, and the STANLEY case standing on it with the blade flat. They are tied to the model only weakly: 01446 has at most 42 inliers (to 01044 and 01032, mostly on the distant hallway) and 01460 at most 27. These two frames produce the report's -20.3 deg minimum elevation, its -31.9 deg minimum pitch and half of the 'below centre' band, and they are the basis of the reviewer's 'below the table top' diagnosis. Drop or re-register them before training the splat. 01600 (53.3 s) is also only weakly tied, with at most 25 inliers to registered frames, and is worth checking.",
+    "times": "48.2-48.7 s",
+    "severity": "major"
+   },
+   {
+    "clip": "IMG_1823",
+    "what": "The steam side is the weakest part of the model, which matters for 3 of the 9 steps (wand swing, knob open, knob close). Both large ring gaps lie on it: ring 2's 113.8 deg (30.2-144.0 deg) and ring 3's 151.5 deg (11.4-162.9 deg). Ring 1 also swept it 2.5x faster than average, covering 81 deg in 2.3 s, and holds the clip's largest overall gap (27 deg at 83.5-110.5 deg). Between azimuth 48 and 129 deg there are only six registered frames, all from 46-56 deg above, so the knob face and the wand pivot are seen only obliquely from above.",
+    "times": "21.5-23.7 s; 36.4-39.5 s; 48.7-55.2 s",
+    "severity": "minor"
+   },
+   {
+    "clip": "IMG_1823",
+    "what": "A framing lapse in ring 1 was not flagged. The camera swings toward the couch, cutting the machine at the left edge from 4.9 s, and at 5.4-5.5 s only the handle and tray remain in frame. The last frame (55.2 s) also cuts the steam-knob side at the right edge.",
+    "times": "4.9-6.5 s; 55.2 s",
+    "severity": "minor"
+   },
+   {
+    "clip": "IMG_1823",
+    "what": "The steam knob's rest position is readable. Its white index dot sits at about 9 o'clock, beside the printed 'o-' (off) mark, so the knob is probably closed. The rest state is better than 'cannot be read'.",
+    "times": "36.0 s (01079), 50.2 s (01506), 50.9 s (01526)",
+    "severity": "minor"
+   },
+   {
+    "clip": "IMG_1823",
+    "what": "The ring-3 failures at 44.0-47.5 s are not caused by exposure. The ceiling there is unclipped (mean 238-240, 0% at 250 or brighter; frame clipping 25-28%, below the clip median). The frames fail because a smooth, featureless ceiling fills the top half under a steep up-tilt and the base and table are out of view. Turning HDR off would not fix this; framing would.",
+    "times": "44.0-47.5 s",
+    "severity": "minor"
+   },
+   {
+    "clip": "IMG_1823",
+    "what": "Evidence the review did not use: the dual spout is also visible from below-left at 50.2 s (01506, unregistered), and the operator's TV reflection also appears at 50.9 s (01526).",
+    "times": "50.2-50.9 s",
+    "severity": "minor"
+   },
+   {
+    "clip": "IMG_1823",
+    "what": "A horizontal line just above the tank floor appears from both the high back view and the low back view. It could be a shallow residual water level rather than the tank's inner floor, which adds to the specks as a sign the tank may not be dry.",
+    "times": "16.1 s (00483), 34.0 s (01019)",
+    "severity": "minor"
+   }
+  ],
+  "corrected_steps": [],
+  "verdict": {
+   "clip": "IMG_1823",
+   "verdict": "usable_with_caveats",
+   "reason": "Ring 1 (0-25.6 s) is complete and registered: 47 frames, largest gap 33.8 deg, 0.858 px. The tape's 2-11 in marks triangulate onto the table plane (about 163 mm per model unit) and did not move between 0.0 and 55.2 s. Every part is visible, and the machine is unplugged with its parts at rest (the knob is probably closed). Caveats: 1) Remove or re-register 01446 and 01460, which are placed about 17 cm below the table top. 2) Below ring 1 there are no registered views of the steam side (azimuth 48-129 deg has only six high views) and none under the group head, so the knob axis, the wand pivot and the portafilter axis will rest on oblique views from above or from the front. 3) The table is untextured and clipped. 4) There are two stickers. 5) No tape measurements of the machine were filmed."
+  },
+  "comparison": "The review is careful and mostly accurate. I checked its COLMAP numbers against report.md and the COLMAP database and they hold: 365-1734 keypoints and a best pair of 31 inliers at 30.8-33.8 s; 620, 203, 157, 115 and at most 33 inliers for the left-side cluster; 0-3 pairs and at most 20 inliers at 44-48 s; 427 and 59 at 13.8-16 s. Its reading of the frames also holds: no brand, the PRESSURE gauge, the lock icons on the collar, three buttons, the left-side steam knob with its 'o' mark, the brandless Warm Reminder sticker with the counter-clockwise instruction, the dual spout, the plug on the floor, the gauge at zero, the STANLEY tape with legible 2-11 in marks that did not move, the TV reflections and the ceiling fan. Its main error is in the diagnosis of ring 3. It took the report's -20.3 deg minimum elevation at face value, cited an unregistered frame (01330) as its example, and concluded that the camera went below the table top. That elevation actually belongs to 01446 and 01460. Their poses sit about 17 cm under the table plane, yet both frames show the table top, cord and tape case from just above. They are held to the model by at most 42 inliers and should be dropped. The 44-48 s failures come from a steep up-tilt that fills the frame with an unclipped but featureless ceiling, not from clipping or a camera under the table. Both large ring gaps (113.8 and 151.5 deg) lie on the steam side, not the right-back as Problem 1 says, so the knob and wand pivot have only six high registered views. Smaller slips: the machine is cut at 4.9-5.5 s and 55.2 s; MIN is not visible at 16.1 s; there are four registered low front views, not one; 38.0 s is not at drip-tray height; and the knob's index can be read as sitting at its off mark. The verdict of usable_with_caveats stands, with the added caveat that the two bad poses must be removed."
+ }
+}

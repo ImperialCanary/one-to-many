@@ -1,0 +1,64 @@
+{
+ "name": "joint-hamilton-beach",
+ "reference": "IMG_1783",
+ "reference_turns": 2.99,
+ "clips": [
+  "IMG_1783",
+  "IMG_5259"
+ ],
+ "alignments": [
+  {
+   "reference": "IMG_1783",
+   "clip": "IMG_5259",
+   "frame_pairs_with_matches": 2771,
+   "links": 1933,
+   "aligned": true,
+   "inliers": 603,
+   "inlier_fraction": 0.312,
+   "threshold_x_camdist": 0.01,
+   "residual_median_x_camdist": 0.0024,
+   "scale": 0.6591,
+   "rotation": [
+    [
+     0.6347759517388871,
+     -0.46392089062575403,
+     0.6179295253789044
+    ],
+    [
+     0.24295994872396204,
+     0.8789790981382798,
+     0.41032451590426106
+    ],
+    [
+     -0.7335052517944505,
+     -0.11033200930384456,
+     0.6706689893777228
+    ]
+   ],
+   "translation": [
+    -0.9190055082098474,
+    0.006980819414564632,
+    -1.7222087876056267
+   ],
+   "inliers_on_object": 366,
+   "inliers_on_table": 237,
+   "inliers_elsewhere": 0,
+   "cameras_file": "cameras_IMG_5259_in_IMG_1783.json",
+   "viewpoint": {
+    "azimuth_span_deg": 122.3,
+    "azimuth_from_to_deg": [
+     298.0,
+     60.3
+    ],
+    "elevation_median_deg": 40.0,
+    "elevation_range_deg": [
+     35.4,
+     48.5
+    ],
+    "distance_median_x_scan_camdist": 1.0,
+    "pitch_median_deg": 43.3
+   }
+  }
+ ],
+ "matching": null
+}

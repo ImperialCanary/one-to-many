@@ -23,6 +23,7 @@ dependencies = [
 [project.optional-dependencies]
 models = ["transformers>=4.40", "huggingface_hub>=0.20"]
 plots = ["matplotlib>=3.7"]
+capture = ["opencv-python-headless>=4.8", "pycolmap>=3.11"]
 dev = ["pytest>=7", "httpx>=0.27"]
 
 [project.scripts]

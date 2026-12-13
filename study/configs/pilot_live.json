@@ -1,0 +1,13 @@
+{
+  "id": "pilot_live",
+  "title": "Pilot - injected semantic errors vs the live pipeline (H3 needs live steps)",
+  "factor": "anchoring",
+  "conditions": ["correct", "semantic", "live"],
+  "tasks": ["espresso-shot@espresso/t1", "bicycle-preride@bicycle/t1", "cabinet-doors@cabinet/t1"],
+  "technique": "plain",
+  "steps_per_block": 8,
+  "errors_per_block": 3,
+  "n_participants": 6,
+  "seed": 7,
+  "profile": "data/profiles/pipeline.json"
+}

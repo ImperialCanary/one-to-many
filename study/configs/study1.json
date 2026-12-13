@@ -1,0 +1,21 @@
+{
+  "id": "study1",
+  "title": "Study 1 - anchoring error type (RQ1)",
+  "factor": "anchoring",
+  "conditions": ["correct", "geo_small", "geo_large", "semantic", "gross"],
+  "tasks": ["bicycle-preride@bicycle/t1", "espresso-shot@espresso/t1", "cabinet-doors@cabinet/t1",
+            "bicycle-preride@bicycle/t2", "espresso-shot@espresso/t2", "cabinet-doors@cabinet/t2"],
+  "technique": "plain",
+  "steps_per_block": 10,
+  "errors_per_block": 3,
+  "first_error_after": 1,
+  "min_gap": 1,
+  "min_correct_frac": 0.6,
+  "geometric_levels": {"small": "0.5", "large": "0.9"},
+  "confirm_threshold": 0.6,
+  "topk": 3,
+  "n_participants": 20,
+  "seed": 2026,
+  "profile": "data/profiles/pipeline.json",
+  "questionnaires": {"pre": ["demographics"], "after_block": ["nasa_tlx", "trust_jian"], "post": ["post_study"]}
+}

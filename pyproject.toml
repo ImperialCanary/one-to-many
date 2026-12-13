@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cwar"
+version = "0.1.0"
+description = "Confidently Wrong: semantic anchoring errors in cross-instance AR guidance. Semantic-splat pipeline, anchor transfer, error injection, study apparatus and analysis."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "torch>=2.1",
+  "pillow>=9",
+  "pandas>=2.0",
+  "statsmodels>=0.14",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+models = ["transformers>=4.40", "huggingface_hub>=0.20"]
+plots = ["matplotlib>=3.7"]
+dev = ["pytest>=7", "httpx>=0.27"]
+
+[project.scripts]
+cwar = "cwar.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
+markers = [
+  "models: needs DINOv2/SAM weights (downloaded from Hugging Face)",
+  "slow: takes more than a few seconds",
+]

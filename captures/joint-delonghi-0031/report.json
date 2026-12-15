@@ -1,0 +1,137 @@
+{
+ "name": "joint-delonghi-0031",
+ "reference": "IMG_0031",
+ "reference_turns": 1.94,
+ "clips": [
+  "IMG_0031",
+  "IMG_5256",
+  "IMG_5258"
+ ],
+ "alignments": [
+  {
+   "reference": "IMG_0031",
+   "clip": "IMG_5256",
+   "frame_pairs_with_matches": 2076,
+   "links": 2799,
+   "aligned": true,
+   "inliers": 111,
+   "inlier_fraction": 0.04,
+   "threshold_x_camdist": 0.01,
+   "residual_median_x_camdist": 0.0015,
+   "scale": 0.58761,
+   "rotation": [
+    [
+     -0.14681924514764516,
+     -0.5140693950854267,
+     0.8450897977675382
+    ],
+    [
+     0.3771064077612285,
+     0.7607359166909359,
+     0.5282722993701473
+    ],
+    [
+     -0.9144587833684458,
+     0.39624931809771524,
+     0.08216818987538822
+    ]
+   ],
+   "translation": [
+    -1.1912460243672258,
+    -1.1480843562719474,
+    0.11581994756682557
+   ],
+   "second_group": {
+    "links": 1361,
+    "on_object": 0,
+    "on_table": 0,
+    "elsewhere": 1361,
+    "rotation_deg": 90.5,
+    "shift_x_camdist": 0.321
+   },
+   "placement_from": "the links on the machine, fitted on their own",
+   "inliers_on_object": 111,
+   "inliers_on_table": 0,
+   "inliers_elsewhere": 0,
+   "cameras_file": "cameras_IMG_5256_in_IMG_0031.json",
+   "viewpoint": {
+    "azimuth_span_deg": 142.1,
+    "azimuth_from_to_deg": [
+     263.2,
+     45.3
+    ],
+    "elevation_median_deg": 42.5,
+    "elevation_range_deg": [
+     40.0,
+     50.5
+    ],
+    "distance_median_x_scan_camdist": 0.96,
+    "pitch_median_deg": 42.7
+   }
+  },
+  {
+   "reference": "IMG_0031",
+   "clip": "IMG_5258",
+   "frame_pairs_with_matches": 1727,
+   "links": 1238,
+   "aligned": true,
+   "inliers": 231,
+   "inlier_fraction": 0.187,
+   "threshold_x_camdist": 0.01,
+   "residual_median_x_camdist": 0.0018,
+   "scale": 0.53459,
+   "rotation": [
+    [
+     0.9874685648107204,
+     0.14317700094691396,
+     -0.06637906229003836
+    ],
+    [
+     -0.10313871477976064,
+     0.9038444890040747,
+     0.4152439586683271
+    ],
+    [
+     0.11944973429956471,
+     -0.40319410473965445,
+     0.9072851122326169
+    ]
+   ],
+   "translation": [
+    -0.35623361120835945,
+    -0.5804723409295627,
+    -0.0360215547410605
+   ],
+   "other_group": {
+    "links": 159,
+    "on_object": 0,
+    "on_table": 0,
+    "elsewhere": 159,
+    "rotation_deg": 91.6,
+    "shift_x_camdist": 0.086
+   },
+   "inliers_on_object": 228,
+   "inliers_on_table": 0,
+   "inliers_elsewhere": 3,
+   "cameras_file": "cameras_IMG_5258_in_IMG_0031.json",
+   "viewpoint": {
+    "azimuth_span_deg": 163.1,
+    "azimuth_from_to_deg": [
+     263.6,
+     66.7
+    ],
+    "elevation_median_deg": 42.7,
+    "elevation_range_deg": [
+     35.4,
+     46.7
+    ],
+    "distance_median_x_scan_camdist": 0.81,
+    "pitch_median_deg": 39.5
+   }
+  }
+ ],
+ "matching": {
+  "extract_s": 129,
+  "match_s": 3255
+ }
+}

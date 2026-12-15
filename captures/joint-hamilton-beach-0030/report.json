@@ -1,0 +1,75 @@
+{
+ "name": "joint-hamilton-beach-0030",
+ "reference": "IMG_1783",
+ "reference_turns": 2.99,
+ "clips": [
+  "IMG_1783",
+  "IMG_0030"
+ ],
+ "alignments": [
+  {
+   "reference": "IMG_1783",
+   "clip": "IMG_0030",
+   "frame_pairs_with_matches": 3343,
+   "links": 2699,
+   "aligned": true,
+   "inliers": 1419,
+   "inlier_fraction": 0.526,
+   "threshold_x_camdist": 0.01,
+   "residual_median_x_camdist": 0.0015,
+   "scale": 1.16861,
+   "rotation": [
+    [
+     0.9566020161262326,
+     0.0258915567551337,
+     -0.2902450861462128
+    ],
+    [
+     -0.08233175300787599,
+     0.9794762756788709,
+     -0.1839774655464612
+    ],
+    [
+     0.27952471302172366,
+     0.19988960120787902,
+     0.9391006773179745
+    ]
+   ],
+   "translation": [
+    0.053106052083121635,
+    0.7633869207202773,
+    -0.7332498291788476
+   ],
+   "second_group": {
+    "links": 373,
+    "on_object": 17,
+    "on_table": 356,
+    "elsewhere": 0,
+    "rotation_deg": 8.2,
+    "shift_x_camdist": 0.054
+   },
+   "inliers_on_object": 1403,
+   "inliers_on_table": 14,
+   "inliers_elsewhere": 2,
+   "cameras_file": "cameras_IMG_0030_in_IMG_1783.json",
+   "viewpoint": {
+    "azimuth_span_deg": 347.1,
+    "azimuth_from_to_deg": [
+     138.7,
+     125.8
+    ],
+    "elevation_median_deg": 22.4,
+    "elevation_range_deg": [
+     17.3,
+     32.0
+    ],
+    "distance_median_x_scan_camdist": 1.1,
+    "pitch_median_deg": 23.5
+   }
+  }
+ ],
+ "matching": {
+  "extract_s": 125,
+  "match_s": 1370
+ }
+}

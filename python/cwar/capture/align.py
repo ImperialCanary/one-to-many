@@ -84,6 +84,19 @@ def ransac_similarity(Q: np.ndarray, P: np.ndarray, thr: float, iters: int = 400
     return s, R, t, best, r
 
 
+def machine_placement(Q: np.ndarray, P: np.ndarray, on_machine: np.ndarray, thr: float, min_agree: int = 30):
+    """A similarity fitted to the links whose scan point lies on the machine only. Returns s, R, t and
+    the inlier mask and residuals over all links, or None when fewer than `min_agree` of them agree."""
+    if on_machine.sum() < min_agree:
+        return None
+    fit = ransac_similarity(Q[on_machine], P[on_machine], thr, seed=2)
+    if fit is None or fit[3].sum() < min_agree:
+        return None
+    s, R, t, _inl, _r = fit
+    r = np.linalg.norm(s * Q @ R.T + t - P, axis=1)
+    return s, R, t, r < thr, r
+
+
 def cross_links(db_path: Path, ref: str, clip: str, ref_ids: dict, clip_ids: dict) -> tuple[list, int]:
     """(ref point, clip point, votes) links from verified matches between frames of the two clips."""
     con = sqlite3.connect(str(db_path))
@@ -149,24 +162,27 @@ def align_clip(ref_root: Path, clip_root: Path, db_path: Path, out_dir: Path) ->
         res["reason"] = "too few links agree on one similarity"
     # where the agreeing links lie, in the scan's object frame
     plane = ((ref_s.get("scene") or {}).get("plane")) or {}
-
-    def where(mask: np.ndarray) -> dict:
-        if not (of and plane):
-            return {}
+    zones = None
+    if of and plane:
         X = np.asarray(of["centre"])
         n, p0 = np.asarray(plane["normal"]), np.asarray(plane["point"])
-        h = (P[mask] - p0) @ n
-        rad = np.linalg.norm((P[mask] - X) - np.outer((P[mask] - X) @ n, n), axis=1)
-        on_obj = (h > 0.004 * camd) & (rad < 0.35 * camd)
-        on_table = np.abs(h) <= 0.004 * camd
+        h = (P - p0) @ n
+        rad = np.linalg.norm((P - X) - np.outer((P - X) @ n, n), axis=1)
+        zones = ((h > 0.004 * camd) & (rad < 0.35 * camd), np.abs(h) <= 0.004 * camd)
+
+    def where(mask: np.ndarray) -> dict:
+        if zones is None:
+            return {}
+        on_obj, on_table = zones[0][mask], zones[1][mask]
         return {"on_object": int(on_obj.sum()), "on_table": int((on_table & ~on_obj).sum()), "elsewhere": int((~on_obj & ~on_table).sum())}
 
     w = where(inl)
     # A second group of links that agree with each other but need a different placement means that
     # something (the machine, or the table with it) moved relative to the rest between the clips.
     # Poses relative to the machine are what the step descriptions need, so the group with more
-    # points on the machine becomes the placement. Groups with no support on the machine or table
-    # are usually repeated texture (sofa trim, rugs) and are ignored.
+    # points on the machine becomes the placement. A group with no support on the machine or table is
+    # never used for the placement, only reported: the room changed around the machine, or a texture
+    # repeats (sofa trim, rugs).
     rest = ~inl
     if rest.sum() >= 30:
         fit2 = ransac_similarity(Q[rest], P[rest], thr, seed=1)
@@ -175,11 +191,14 @@ def align_clip(ref_root: Path, clip_root: Path, db_path: Path, out_dir: Path) ->
             inl2 = np.zeros(len(P), bool)
             inl2[np.flatnonzero(rest)[inl2_sub]] = True
             w2 = where(inl2)
-            if w2 and w2["on_object"] + w2["on_table"] >= max(20, 0.3 * inl2.sum()):
-                dR = R2 @ R.T
-                angle = math.degrees(math.acos(np.clip((np.trace(dR) - 1) / 2, -1, 1)))
-                c = Q[inl2].mean(0)
-                shift = float(np.linalg.norm((s2 * R2 @ c + t2) - (s * R @ c + t)) / camd)
+            dR = R2 @ R.T
+            angle = math.degrees(math.acos(np.clip((np.trace(dR) - 1) / 2, -1, 1)))
+            c = Q[inl2].mean(0)
+            shift = float(np.linalg.norm((s2 * R2 @ c + t2) - (s * R @ c + t)) / camd)
+            if w2 and w2["on_object"] + w2["on_table"] < max(20, 0.3 * inl2.sum()):
+                # kept for the report: the room changed around the machine, or a texture repeats
+                res["other_group"] = {"links": int(inl2.sum()), **w2, "rotation_deg": round(angle, 1), "shift_x_camdist": round(shift, 3)}
+            elif w2:
                 first = {"links": int(inl.sum()), **w}
                 second = {"links": int(inl2.sum()), **w2}
                 if w2["on_object"] > w["on_object"]:
@@ -191,6 +210,25 @@ def align_clip(ref_root: Path, clip_root: Path, db_path: Path, out_dir: Path) ->
                                 "scale": round(float(s), 5), "rotation": R.tolist(), "translation": t.tolist(),
                                 "placement_from": "the group with more points on the machine"})
                 res["second_group"] = {**second, "rotation_deg": round(angle, 1), "shift_x_camdist": round(shift, 3)}
+    # The machine's own group can be too small for the search above: when the machine was turned on
+    # its table between the clips, the room, or a repeating rug, out-votes it ten to one. If the
+    # placement found has no support on the machine, fit the links on the machine on their own.
+    if zones is not None and w["on_object"] < max(20, 0.1 * inl.sum()):
+        fit_m = machine_placement(Q, P, zones[0], thr)
+        if fit_m is not None:
+            sm, Rm, tm, inlm, rm = fit_m
+            dR = Rm @ R.T
+            angle = math.degrees(math.acos(np.clip((np.trace(dR) - 1) / 2, -1, 1)))
+            c = Q[inl].mean(0)
+            shift = float(np.linalg.norm((sm * Rm @ c + tm) - (s * R @ c + t)) / camd)
+            res["second_group"] = {"links": int(inl.sum()), **w, "rotation_deg": round(angle, 1), "shift_x_camdist": round(shift, 3)}
+            res.pop("other_group", None)  # it was measured against the placement replaced here
+            s, R, t, inl, r = sm, Rm, tm, inlm, rm
+            w = where(inl)
+            res.update({"inliers": int(inl.sum()), "inlier_fraction": round(float(inl.mean()), 3),
+                        "residual_median_x_camdist": round(float(np.median(r[inl]) / camd), 4),
+                        "scale": round(float(s), 5), "rotation": R.tolist(), "translation": t.tolist(),
+                        "placement_from": "the links on the machine, fitted on their own"})
     if w:
         res["inliers_on_object"], res["inliers_on_table"], res["inliers_elsewhere"] = w["on_object"], w["on_table"], w["elsewhere"]
     # absolute support counts: the share of all links depends on how much room both clips happen to see
@@ -286,7 +324,8 @@ def describe(res: dict) -> list[str]:
               f"{res['inliers_elsewhere']} elsewhere (room, ruler, cables)."]
         if res["inliers_on_object"] >= max(20, 0.1 * res["inliers"]):
             L += ["  - The placement rests on points on the machine, so these poses hold relative to the machine."
-                  + ("" if res.get("second_group") else " No other part of the scene needed a different placement, so nothing visible moved between the clips.")]
+                  + ("" if res.get("second_group") or res.get("other_group")
+                     else " No other part of the scene needed a different placement, so nothing visible moved between the clips.")]
         else:
             L += ["  - **Few or no agreeing points are on the machine**: the clips agree on the surroundings, not on the machine. "
                   "Check `links_*.jpg`; the machine probably moved between the clips, and these poses then hold for the room only."]
@@ -295,7 +334,13 @@ def describe(res: dict) -> list[str]:
         L += [f"  - Another group of {g['links']} links ({g.get('on_object', '?')} on the machine, {g.get('on_table', '?')} on the table, "
               f"{g.get('elsewhere', '?')} elsewhere) agrees on a placement {g['rotation_deg']} deg and {g['shift_x_camdist'] * 100:.1f}% of the "
               "camera distance away from the one used: part of the scene moved relative to the rest between the clips."
-              + (" The placement above uses the group with more points on the machine." if res.get("placement_from") else "")]
+              + (f" The placement above uses {res['placement_from']}." if res.get("placement_from") else "")]
+    o = res.get("other_group")
+    if o:
+        L += [f"  - Another group of {o['links']} links ({o['on_object']} on the machine, {o['on_table']} on the table, {o['elsewhere']} elsewhere) "
+              f"agrees on a placement {o['rotation_deg']} deg and {o['shift_x_camdist'] * 100:.1f}% of the camera distance away. It has too little "
+              "support on the machine or table to use: the room around the machine changed between the clips, or a repeating texture "
+              "(a rug, sofa trim) matched in two ways."]
     v = res.get("viewpoint")
     if v:
         L += [f"  - {c} was filmed from {v['azimuth_span_deg']} deg of azimuth around the machine (from {v['azimuth_from_to_deg'][0]} to "

@@ -272,14 +272,23 @@ def table_and_extents(rec, poses: list[dict], frame: dict, extents: bool = True,
     # the highest well-populated level slab below the object centre, i.e. the table top.
     hs = (near - p0) @ n
     hc = float((X - p0) @ n)
-    need = max(150, int(0.25 * best_n))
-    off, cnt_at = 0.0, best_n
-    for b in np.arange(0.2 * camd, hc - 2 * thr, thr / 2)[::-1]:  # a floor-to-table gap, not a tray or mat
-        if int((np.abs(hs - b) < thr).sum()) >= need:
-            cand = np.arange(b - 2 * thr, b + thr / 4, thr / 4)
-            counts = [int((np.abs(hs - c) < thr).sum()) for c in cand]
-            off, cnt_at = float(cand[int(np.argmax(counts))]), int(max(counts))
-            break
+    outside = np.linalg.norm((near - X) - np.outer((near - X) @ n, n), axis=1) > 0.25 * camd
+
+    def highest_slab(min_count: int, min_outside: int):
+        for b in np.arange(0.2 * camd, hc - 2 * thr, thr / 2)[::-1]:  # a floor-to-table gap, not a tray or mat
+            slab = np.abs(hs - b) < thr
+            if int(slab.sum()) >= min_count and int((slab & outside).sum()) >= min_outside:
+                cand = np.arange(b - 2 * thr, b + thr / 4, thr / 4)
+                counts = [int((np.abs(hs - c) < thr).sum()) for c in cand]
+                return float(cand[int(np.argmax(counts))]), int(max(counts))
+        return None
+
+    # A textured wooden floor can hold several times the points of a white table top. When no slab
+    # reaches a quarter of the floor's count, accept a sparser one (a tenth) if enough of it lies
+    # beyond the machine's footprint, as a table top does and a drip tray or cup rest does not.
+    found = (highest_slab(max(150, int(0.25 * best_n)), 0)
+             or highest_slab(max(150, int(0.1 * best_n)), max(75, int(0.05 * best_n))))
+    off, cnt_at = found if found else (0.0, best_n)
     p0 = p0 + off * n
     out: dict = {"plane": {"inliers": cnt_at, "normal_vs_up_deg": round(float(np.degrees(np.arccos(np.clip(n @ up, -1, 1)))), 2),
                            "centre_height": round(float((X - p0) @ n), 4), "centre_height_over_cam_dist": round(float((X - p0) @ n) / camd, 3),

@@ -1,0 +1,221 @@
+{
+ "name": "IMG_1837",
+ "clips": {
+  "-": {
+   "meta": {
+    "file": "IMG_1837.MOV",
+    "bytes": 191308757,
+    "tracks": [
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 48000,
+      "duration_s": 59.605,
+      "handler": "soun",
+      "codec": "mp4a",
+      "samples": 2794,
+      "sample_delta": 1024,
+      "variable_frame_rate": false
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 48000,
+      "duration_s": 59.563,
+      "handler": "soun",
+      "codec": "apac",
+      "samples": 2792,
+      "sample_delta": 1024,
+      "variable_frame_rate": false
+     },
+     {
+      "rotation_deg": 90,
+      "tkhd_wh": [
+       3840,
+       2160
+      ],
+      "timescale": 600,
+      "duration_s": 59.567,
+      "handler": "vide",
+      "codec": "avc1",
+      "coded_wh": [
+       3840,
+       2160
+      ],
+      "boxes": [
+       "avcC"
+      ],
+      "colour": {
+       "primaries": 1,
+       "transfer": 1,
+       "matrix": 1,
+       "transfer_name": "BT.709 (SDR)"
+      },
+      "samples": 1787,
+      "sample_delta": 20,
+      "variable_frame_rate": false
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 600,
+      "duration_s": 59.543,
+      "handler": "meta",
+      "codec": "mebx",
+      "samples": 1,
+      "sample_delta": 35726,
+      "variable_frame_rate": false
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 10000,
+      "duration_s": 59.543,
+      "handler": "meta",
+      "codec": "mebx",
+      "samples": 1,
+      "sample_delta": 595433,
+      "variable_frame_rate": false
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 600,
+      "duration_s": 59.543,
+      "handler": "meta",
+      "codec": "mebx",
+      "samples": 47,
+      "sample_delta": 20,
+      "variable_frame_rate": true
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 600,
+      "duration_s": 59.543,
+      "handler": "meta",
+      "codec": "mebx",
+      "samples": 3571,
+      "sample_delta": 10,
+      "variable_frame_rate": false
+     },
+     {
+      "rotation_deg": 0,
+      "tkhd_wh": [
+       0,
+       0
+      ],
+      "timescale": 600,
+      "duration_s": 59.543,
+      "handler": "meta",
+      "codec": "mebx",
+      "samples": 1,
+      "sample_delta": 35726,
+      "variable_frame_rate": false
+     }
+    ],
+    "apple": {
+     "com.apple.quicktime.camera.lens_model": "iPhone 17 Pro Max back camera 6.765mm f/1.78",
+     "com.apple.quicktime.camera.focal_length.35mm_equivalent": "25",
+     "com.apple.quicktime.camera.lens_irisfnumber": "F1.78",
+     "com.apple.quicktime.apple-maker-note.74": 2,
+     "com.apple.quicktime.apple-maker-note.97": 24,
+     "com.apple.quicktime.full-frame-rate-playback-intent": 1,
+     "com.apple.quicktime.metadata.1": 1,
+     "com.apple.quicktime.make": "Apple",
+     "com.apple.quicktime.model": "iPhone 17 Pro Max",
+     "com.apple.quicktime.software": "26.6.2",
+     "com.apple.quicktime.creationdate": "2026-12-13T15:51:29-0500"
+    },
+    "duration_s": 59.567,
+    "has_audio": true,
+    "video": {
+     "codec": "avc1",
+     "coded_wh": [
+      3840,
+      2160
+     ],
+     "rotation_deg": 90,
+     "display_wh": [
+      2160,
+      3840
+     ],
+     "fps": 30.0,
+     "frames": 1787,
+     "variable_frame_rate": false,
+     "transfer": "BT.709 (SDR)",
+     "dolby_vision": false
+    },
+    "device": {
+     "make": "Apple",
+     "model": "iPhone 17 Pro Max",
+     "software": "26.6.2",
+     "created": "2026-12-13T15:51:29-0500",
+     "lens": "iPhone 17 Pro Max back camera 6.765mm f/1.78",
+     "focal_35mm_equiv": "25"
+    }
+   },
+   "frames": {
+    "fps": 30.0,
+    "decoded_frames": 1787,
+    "frame_wh": [
+     2160,
+     3840
+    ],
+    "window_frames": 15,
+    "selected_frames": 120,
+    "sharpness": {
+     "median": 256.3,
+     "p10": 239.5,
+     "p90": 273.1,
+     "selected_median": 263.5,
+     "selected_below_threshold": 0
+    },
+    "blurry_runs": [],
+    "brightness": {
+     "median": 112.3,
+     "min": 107.7,
+     "max": 118.6,
+     "range_over_median": 0.1
+    },
+    "clipped_highlights_pct": {
+     "median": 0.18,
+     "max": 0.33
+    }
+   }
+  }
+ },
+ "sfm": {
+  "images": 120,
+  "timings_s": {
+   "extract_s": 20,
+   "match_s": 158,
+   "map_s": 89
+  },
+  "models": [],
+  "settings": {
+   "camera_model": "SIMPLE_RADIAL",
+   "max_image_size": 1920,
+   "max_features": 8192,
+   "focal_fixed_px": null
+  }
+ }
+}

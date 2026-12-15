@@ -40,6 +40,14 @@
     0.006980819414564632,
     -1.7222087876056267
    ],
+   "other_group": {
+    "links": 164,
+    "on_object": 0,
+    "on_table": 16,
+    "elsewhere": 148,
+    "rotation_deg": 87.9,
+    "shift_x_camdist": 1.488
+   },
    "inliers_on_object": 366,
    "inliers_on_table": 237,
    "inliers_elsewhere": 0,

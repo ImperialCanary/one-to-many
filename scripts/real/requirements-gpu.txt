@@ -1,0 +1,18 @@
+# GPU environment for scripts/real: Python 3.10 with CUDA 12.4 wheels.
+# These versions ran the real-capture pipeline on 2026-12-14 (RTX 4060 Laptop, 8 GB).
+# The environment lives outside the repo, in ..\.venv-gpu. To recreate it (commands not re-run from scratch):
+#   uv venv ..\.venv-gpu --python 3.10
+#   uv pip install --python ..\.venv-gpu\Scripts\python.exe -r scripts\real\requirements-gpu.txt --index-strategy unsafe-best-match
+#   uv pip install --python ..\.venv-gpu\Scripts\python.exe -e ".[models,capture,dev,plots]"
+# gsplat publishes prebuilt Windows wheels only for some torch/CUDA pairs; cp310 + torch 2.4 + cu124 is one of them.
+# transformers 5.x needs torch >= 2.6, so it is pinned to 4.46.3.
+--extra-index-url https://download.pytorch.org/whl/cu124
+--extra-index-url https://docs.gsplat.studio/whl/pt24cu124
+torch==2.4.1+cu124
+torchvision==0.19.1+cu124
+gsplat==1.5.3+pt24cu124
+transformers==4.46.3
+setuptools
+jaxtyping
+rich
+ninja

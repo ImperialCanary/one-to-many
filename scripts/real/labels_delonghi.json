@@ -1,0 +1,51 @@
+[
+ {
+  "name": "water_tank",
+  "px": [
+   440,
+   333
+  ]
+ },
+ {
+  "name": "power_button",
+  "px": [
+   293,
+   405
+  ]
+ },
+ {
+  "name": "brew_button",
+  "px": [
+   221,
+   378
+  ]
+ },
+ {
+  "name": "portafilter",
+  "px": [
+   205,
+   473
+  ]
+ },
+ {
+  "name": "drip_tray",
+  "px": [
+   275,
+   545
+  ]
+ },
+ {
+  "name": "steam_wand",
+  "px": [
+   381,
+   505
+  ]
+ },
+ {
+  "name": "steam_knob",
+  "px": [
+   400,
+   403
+  ]
+ }
+]

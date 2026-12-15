@@ -1,0 +1,59 @@
+[
+ {
+  "text": "Remove the water tank",
+  "part": "water_tank",
+  "px": [
+   225,
+   460
+  ],
+  "frame": "05520.png"
+ },
+ {
+  "text": "Turn on the power",
+  "part": "power_button",
+  "px": [
+   176,
+   305
+  ]
+ },
+ {
+  "text": "Lock the portafilter in",
+  "part": "portafilter",
+  "px": [
+   243,
+   470
+  ]
+ },
+ {
+  "text": "Press the brew button",
+  "part": "brew_button",
+  "px": [
+   180,
+   361
+  ]
+ },
+ {
+  "text": "Pull out the drip tray",
+  "part": "drip_tray",
+  "px": [
+   265,
+   585
+  ]
+ },
+ {
+  "text": "Swing the steam wand out",
+  "part": "steam_wand",
+  "px": [
+   418,
+   425
+  ]
+ },
+ {
+  "text": "Open the steam knob",
+  "part": "steam_knob",
+  "px": [
+   345,
+   325
+  ]
+ }
+]

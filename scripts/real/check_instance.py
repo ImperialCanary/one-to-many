@@ -9,7 +9,7 @@ from cwar.io.cameras import load_cameras
 from cwar.io.ply import load_gaussians_ply
 inst, out = Path(sys.argv[1]), Path(sys.argv[2])
 g = load_gaussians_ply(inst / 'splat.ply'); cams = load_cameras(inst / 'train' / 'cameras.json')
-ras = Rasterizer(g, device='cuda')
+ras = Rasterizer(g)  # CWAR_DEVICE, else the GPU when there is one, else the CPU
 tiles = []
 for c in [cams[0], cams[len(cams) // 3], cams[2 * len(cams) // 3]]:
     rgb, _alpha, _depth = ras.render_rgb(c, background=(0.5, 0.5, 0.5))   # uint8 HxWx3

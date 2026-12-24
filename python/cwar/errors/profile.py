@@ -4,10 +4,14 @@ A profile summarises, per object category and pooled:
 
 * class frequencies (correct / geometric / semantic / gross) and the missing rate,
 * the semantic split into repeated-part and neighbour confusions,
-* offset magnitudes (metres) of geometric errors -> "small" and "large" injected offsets,
+* offset magnitudes (metres) of geometric errors -> "small" and "large" injected offsets, and how many
+  offsets they rest on ("offset_counts"),
 * the confidence the method reported for each class -> how injected steps are styled,
+* per class, the share of placements by source (matched segment / geometry fallback / dense spot match /
+  other) -> how much of a class, and so of its confidence histogram, comes from fallbacks rather than matches,
 * the rank of the true part among the method's candidates when it was wrong -> top-k displays,
-* expected calibration error of the confidence for "on the right part".
+* expected calibration error of the confidence for "on the right part", and for "correct": the confidence
+  of a geometry fallback is its hit rate, the rate of being correct, so the second is the one that grades it.
 
 ``ErrorProfile`` wraps a profile and provides the sampling helpers the injection planner needs.
 ``default_profile`` is a literature-based stand-in (SOCO: ~79% concept vs ~60% instance accuracy)
@@ -24,6 +28,7 @@ import numpy as np
 from .taxonomy import ERROR_CLASSES
 
 QUANTILES = [0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95]
+SOURCES = ("match", "geometry", "dense", "other")  # "dense": placed by dense spot matching (transfer.dense)
 BINS = np.linspace(0.0, 1.0, 21)
 
 
@@ -47,6 +52,23 @@ def ece(conf: np.ndarray, correct: np.ndarray, n_bins: int = 10) -> float:
     return float(e)
 
 
+def _source(r: dict) -> str:
+    s = r.get("source")
+    return s if s in SOURCES else "other"
+
+
+def source_shares(records: list[dict]) -> dict:
+    """Share of the records by placement source (``SOURCES``); "other" covers baselines and records without
+    a source. "dense" was counted under "other" before the dense methods had a source of their own."""
+    n = max(len(records), 1)
+    cnt = Counter(_source(r) for r in records)
+    return {**{s: cnt.get(s, 0) / n for s in SOURCES}, "n": len(records)}
+
+
+def _n_finite(x: list) -> int:
+    return sum(1 for v in x if v is not None and np.isfinite(v))
+
+
 def summarize(records: list[dict]) -> dict:
     n = len(records)
     placed = [r for r in records if r["error_class"] != "missing"]
@@ -65,9 +87,17 @@ def summarize(records: list[dict]) -> dict:
         if v:
             conf[c] = {"mean": float(np.mean(v)), "hist": np.histogram(v, BINS)[0].tolist(), "quantiles": _quantiles(v)}
     on_part = np.array([r["error_class"] in ("correct", "geometric") for r in placed], float)
+    correct = np.array([r["error_class"] == "correct" for r in placed], float)
     confs = np.array([r.get("confidence", np.nan) for r in placed], float)
     ok = np.isfinite(confs)
     ious = [r["placement_iou"] for r in placed if r.get("placement_iou") is not None and np.isfinite(r["placement_iou"])]
+    offsets = {
+        "geometric": [r.get("distance_m") for r in placed if r["error_class"] == "geometric"
+                      and r.get("geometric_kind", "on_part") == "on_part"],
+        "off_object": [r.get("distance_m") for r in placed if r["error_class"] == "geometric"
+                       and r.get("geometric_kind") == "off_object"],
+        "correct": [r.get("distance_m") for r in placed if r["error_class"] == "correct"],
+    }
     return {
         "n": n,
         "n_placed": len(placed),
@@ -79,14 +109,20 @@ def summarize(records: list[dict]) -> dict:
         # different failure (often far away) and would inflate the magnitudes used for injected offsets
         "geometric_kinds": {k: sum(1 for r in placed if r["error_class"] == "geometric" and r.get("geometric_kind") == k)
                             / max(cls.get("geometric", 0), 1) for k in ("on_part", "off_object")},
-        "geometric_offset_m": _quantiles([r.get("distance_m") for r in placed if r["error_class"] == "geometric"
-                                          and r.get("geometric_kind", "on_part") == "on_part"]),
-        "off_object_offset_m": _quantiles([r.get("distance_m") for r in placed if r["error_class"] == "geometric"
-                                           and r.get("geometric_kind") == "off_object"]),
-        "correct_offset_m": _quantiles([r.get("distance_m") for r in placed if r["error_class"] == "correct"]),
+        "geometric_offset_m": _quantiles(offsets["geometric"]),
+        "off_object_offset_m": _quantiles(offsets["off_object"]),
+        "correct_offset_m": _quantiles(offsets["correct"]),
+        # how many distances each of the three sets of quantiles rests on: the two injected offset levels are
+        # quantiles of "geometric", and with a handful of offsets the large one is a single placement
+        "offset_counts": {k: _n_finite(v) for k, v in offsets.items()},
         "confidence": conf,
+        # in the first synthetic profile 86% of geometric errors were fallbacks, whose confidence was then
+        # P(not visible); the studies style injected errors from these histograms, so the mix is recorded
+        "source_by_class": {c: source_shares([r for r in placed if r["error_class"] == c]) for c in ERROR_CLASSES},
+        "source_share": source_shares(placed),
         "true_rank_when_wrong": {k: v / max(len(wrong), 1) for k, v in sorted(ranks.items())},
         "ece_on_part": ece(confs[ok], on_part[ok]) if ok.any() else float("nan"),
+        "ece_correct": ece(confs[ok], correct[ok]) if ok.any() else float("nan"),
         "placement_iou_mean": float(np.mean(ious)) if ious else float("nan"),
     }
 

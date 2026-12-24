@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { confidenceStyle, hedged } from './lib/confidence';
 import type { PartIndex } from './lib/partmap';
+import { candidateHighlights, targetLabel } from './lib/placement';
 import type { Telemetry } from './lib/telemetry';
 import type { Anchor, PlanBlock, PlanStep, Technique, Vec3 } from './lib/types';
 import { Label3D } from './render/label';
@@ -48,6 +49,11 @@ export class TechniqueLayer {
     ], 0.16);
     this.confirmPanel.visible = false;
     this.group.add(this.confirmPanel);
+  }
+
+  /** The part map the layer draws on. */
+  get partIndex(): PartIndex {
+    return this.parts;
   }
 
   setParts(parts: PartIndex): void {
@@ -96,8 +102,12 @@ export class TechniqueLayer {
         break;
       }
       case 'candidates': {
+        // a part is highlighted once, in the style of its best candidate: two live candidates can lie on one part,
+        // and the overlay keeps one highlight per part, so the later, fainter one would replace the first
+        for (const h of candidateHighlights(d.candidates, CANDIDATE_OPACITY, (pid) => this.parts.resolve(pid))) {
+          this.overlay.highlight(h.part, { color: ACCENT, opacity: h.opacity, box: h.box });
+        }
         d.candidates.forEach((c, i) => {
-          this.overlay.highlight(c.part, { color: ACCENT, opacity: CANDIDATE_OPACITY[i] ?? 0.3, box: i === 0 });
           if (i === 0) this.addLabel(step.text, c.position, { badge: '1' });
           else this.addLabel('or here?', c.position, { badge: String(i + 1), opacity: 0.75, outline: 'dashed', width: 0.07, muted: true });
         });
@@ -136,7 +146,7 @@ export class TechniqueLayer {
     this.labels = [];
     this.overlay.clearHighlights();
     this.overlay.highlight(c.part, { color: ACCENT, opacity: 0.9, box: true });
-    const partLabel = this.parts.label(step.target_part);
+    const partLabel = targetLabel(this.parts, step.target_part, step.part_name);
     const l = this.addLabel(`Is this the ${partLabel}?`, c.position, { outline: 'dashed', badge: '?' });
     this.confirmPanel.position.copy(l.card.position).add(new THREE.Vector3(0, -0.06, 0));
     this.confirmPanel.visible = true;
@@ -171,7 +181,7 @@ export class TechniqueLayer {
       }
       this.labels = [];
       this.confirmState = 'pointing';
-      this.onPointingRequest(`${step.text} (find the ${this.parts.label(step.target_part)} yourself)`);
+      this.onPointingRequest(`${step.text} (find the ${targetLabel(this.parts, step.target_part, step.part_name)} yourself)`);
     }
   }
 

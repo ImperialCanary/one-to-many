@@ -11,6 +11,28 @@ export interface HighlightStyle {
   box?: boolean;
 }
 
+/**
+ * Most surface samples a highlight draws per part. Exports before 2026-12-22 carried 400 random samples per
+ * part, and a highlight drew them all: a speckle on a large part. Exports now carry one sample per 4 mm voxel
+ * (about 10 000 on a machine's body). Drawn in full, a large part's highlight turns into a solid region while
+ * a small part's stays as it was, which would change the stimulus by part size. Drawing at most this many
+ * keeps every part's highlight close to what it was: on the real machines a body's highlight covers 1.2 to
+ * 1.4 times the pixels it did, against 5.6 to 6.9 times when every sample is drawn.
+ */
+export const HIGHLIGHT_MAX_POINTS = 400;
+
+/** At most `max` of a part's samples (xyz triples), evenly through the list: deterministic, all if fewer. */
+export function displaySamples(pts: Float32Array, max = HIGHLIGHT_MAX_POINTS): Float32Array {
+  const n = pts.length / 3;
+  if (n <= max) return pts.slice();
+  const out = new Float32Array(3 * max);
+  for (let j = 0; j < max; j++) {
+    const i = 3 * Math.floor((j * n) / max);
+    out.set(pts.subarray(i, i + 3), 3 * j);
+  }
+  return out;
+}
+
 export class PartOverlay extends THREE.Group {
   private items = new Map<number, THREE.Object3D[]>();
 
@@ -25,7 +47,7 @@ export class PartOverlay extends THREE.Group {
     const objs: THREE.Object3D[] = [];
     if (pts.length) {
       const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.BufferAttribute(pts.slice(), 3));
+      g.setAttribute('position', new THREE.BufferAttribute(displaySamples(pts), 3));
       const m = new THREE.PointsMaterial({
         color: style.color, size: style.size ?? 7, sizeAttenuation: false, transparent: true,
         opacity: style.opacity, depthTest: false, blending: THREE.AdditiveBlending,

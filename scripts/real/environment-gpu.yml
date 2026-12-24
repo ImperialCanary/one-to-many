@@ -1,0 +1,55 @@
+# GPU environment for scripts/real on an RTX 50-series card: conda-forge builds of pytorch and gsplat.
+#
+# Why not requirements-gpu.txt: that file is the first run's environment (Python 3.10, torch 2.4.1+cu124, the prebuilt
+# gsplat wheel for it, made on an RTX 4060). An RTX 5060 (compute capability 12.0, sm_120) is, as far as we know, only
+# supported by PyTorch from 2.7 with CUDA 12.8 on (the project's .venv has torch 2.11.0+cu128). That torch 2.4.1+cu124
+# cannot drive it was not tested here: that torch was never installed on this laptop. gsplat publishes no prebuilt
+# Windows wheel for a newer torch (looked up 2026-12-19), and its PyPI package compiles CUDA code on first use, which
+# needs a compiler and the CUDA toolkit. conda-forge has win-64 builds of gsplat 1.5.3 (build 11: pytorch 2.13.0,
+# cuda-version 13.0).
+#
+# What it is for: decoding the videos (OpenCV), reading and writing COLMAP models (pycolmap) and training splats
+# (gsplat), that is scripts/real/rebuild_work.py and scripts/real/train_splat.py, and python -m cwar capture
+# (run it from python/: from the repository root it fails with "No module named cwar").
+# Everything else runs in the project's own .venv. Nothing of the project is installed into it (the scripts put
+# python/ on sys.path themselves) and it has no pytest.
+#
+# Created on 2026-12-19 with micromamba 2.10.0 (micro.mamba.pm), not from this file but with the two commands below,
+# which this file restates; `micromamba create -f scripts/real/environment-gpu.yml -r ROOT -p ROOT/envs/gpu` should
+# give the same environment but HAS NOT BEEN RUN:
+#
+#   micromamba create -r C:/Users/<you>/.cw-mamba -p C:/Users/<you>/.cw-mamba/envs/gpu -c conda-forge --override-channels \
+#       python=3.12 "pytorch=2.13.0=cuda130*" gsplat=1.5.3 cuda-version=13.0 numpy pillow pip
+#   micromamba run -r C:/Users/<you>/.cw-mamba -p C:/Users/<you>/.cw-mamba/envs/gpu python -m pip install opencv-python-headless pycolmap
+#
+# Run something in it (from the repository root):
+#   micromamba run -r C:/Users/<you>/.cw-mamba -p C:/Users/<you>/.cw-mamba/envs/gpu python -X utf8 scripts/real/rebuild_work.py ...
+#
+# What the smoke test printed on 2026-12-19 (Windows 11, NVIDIA GeForce RTX 5060 Laptop GPU, driver 591.91):
+#   python 3.12.16 | torch 2.13.0 | cuda build 13.0 | available True
+#   device NVIDIA GeForce RTX 5060 Laptop GPU | capability (12, 0) | arch list [... 'sm_120', 'compute_120']
+#   gsplat 1.5.3: 500 Gaussians rasterized at 64 x 64, gradients finite and non-zero
+#   cv2 5.1.0 | pycolmap 4.2.1 | numpy 2.5.5 | PIL 13.0.0
+# Resolved builds: pytorch 2.13.0 cuda130_mkl_py312_h800a312_302, gsplat 1.5.3 py312h2ecfa03_11, cuda-version 13.0,
+# numpy 2.5.5, pillow 13.0.0, pip 26.3.1; from PyPI: opencv-python-headless 5.1.0.95, pycolmap 4.2.1.
+# Size: 4.5 GB, plus 6.4 GB of package cache.
+#
+# numpy, pillow, opencv-python-headless and pycolmap were installed without a version; the versions above are what
+# that gave on that day, and they are pinned here so that the file describes the environment that was shown to work.
+# OpenCV 5.1.0 applies the rotation recorded in a phone video when it decodes (portrait frames come out portrait),
+# which rebuild_work.py checks and train_splat.py relies on.
+name: cw-gpu
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pytorch=2.13.0=cuda130*
+  - gsplat=1.5.3
+  - cuda-version=13.0
+  - numpy=2.5.5
+  - pillow=13.0.0
+  - pip
+  - pip:
+      - opencv-python-headless==5.1.0.95
+      - pycolmap==4.2.1

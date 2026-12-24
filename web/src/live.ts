@@ -4,7 +4,8 @@
 
 import * as THREE from 'three';
 import type { PartIndex } from './lib/partmap';
-import type { Display, PlanBlock, PlanStep, Vec3 } from './lib/types';
+import { classifyPlacement, displayCandidates, liveConfirmRequired, liveInfo, LOOKUP_M } from './lib/placement';
+import type { Candidate, Display, ErrorClass, LiveInfo, PlanBlock, PlanStep, Technique, TransferResponse, Vec3 } from './lib/types';
 import type { SplatMesh } from './render/splat';
 import type { XRApp } from './xr/app';
 
@@ -14,24 +15,6 @@ export interface Frame {
   height: number;
   camera: { width: number; height: number; fx: number; fy: number; cx: number; cy: number; w2c: number[][]; name: string };
   depth: Float32Array | null; // row-major, top row first, metres along the optical axis (NaN = unknown)
-}
-
-interface LivePlacement {
-  anchor_id: string;
-  uv: [number, number] | null;
-  xyz_object: Vec3 | null;
-  confidence: number;
-  source: string;
-  landed_part?: number | null;
-  error_class?: string;
-  semantic_kind?: string | null;
-  distance_m?: number | null;
-  true_position?: Vec3;
-  true_rank?: number | null;
-  placement_iou?: number;
-  placement_purity?: number | null;
-  placement_coverage?: number | null;
-  candidates: { prob: number; part?: number | null; xyz_object?: Vec3 | null; uv?: [number, number] | null }[];
 }
 
 /** OpenCV-convention intrinsics and world->camera pose for a three.js perspective camera. */
@@ -158,7 +141,13 @@ export async function captureXRFrame(app: XRApp): Promise<Frame | null> {
     camera: { width, height, fx, fy, cx: width / 2 - (p[8] * width) / 2, cy: height / 2 + (p[9] * height) / 2, w2c, name: 'xr-camera' } };
 }
 
-export async function requestTransfer(frame: Frame, block: PlanBlock, objectToWorld: THREE.Matrix4): Promise<LivePlacement[]> {
+/**
+ * The form of POST /api/transfer. `method` ('parts' | 'hybrid' | 'dense') is sent only when given, so that
+ * the server's default applies otherwise (its CWAR_TRANSFER_METHOD, else by the kind of the pair: 'hybrid' on a
+ * different model, 'parts' on the same machine or model).
+ */
+export function transferForm(frame: Frame, block: Pick<PlanBlock, 'reference_instance' | 'guidance' | 'target_instance'>,
+  objectToWorld: THREE.Matrix4, method: string | null = null): FormData {
   const fd = new FormData();
   fd.append('image', frame.image, 'frame.png');
   if (frame.depth) fd.append('depth', new Blob([frame.depth.buffer as ArrayBuffer]), 'depth.f32');
@@ -167,9 +156,32 @@ export async function requestTransfer(frame: Frame, block: PlanBlock, objectToWo
   fd.append('guidance', block.guidance);
   fd.append('target', block.target_instance);
   fd.append('object_to_world', JSON.stringify(Array.from(objectToWorld.elements)));
-  const res = await fetch('/api/transfer', { method: 'POST', body: fd });
+  if (method) fd.append('method', method);
+  return fd;
+}
+
+/** Run the transfer pipeline on one frame. Returns the whole response, not only its placements. */
+export async function requestTransfer(frame: Frame, block: PlanBlock, objectToWorld: THREE.Matrix4,
+  method: string | null = null): Promise<TransferResponse> {
+  const res = await fetch('/api/transfer', { method: 'POST', body: transferForm(frame, block, objectToWorld, method) });
   if (!res.ok) throw new Error(`transfer: ${res.status} ${await res.text()}`);
-  return (await res.json()).placements as LivePlacement[];
+  const out = (await res.json()) as TransferResponse;
+  if (!out || !Array.isArray(out.placements)) throw new Error('transfer: the response has no placements');
+  return out;
+}
+
+/** The lift's cylinder radii and per-part factor (partmap.ts, PartIndex.liftRay). */
+export { LIFT_RADII_M, LIFT_SPACING_FACTOR } from './lib/partmap';
+
+/**
+ * The part a world ray (head gaze, a mouse pointer) points at: the part map's sample it lifts onto, by the
+ * pixel lift's own rule. The front-most sample within 2 cm of the ray, used before, was often a part in front
+ * of the one under the ray, and the more often the denser the exported samples (on the real machines it
+ * agreed with the evaluation's landed part 798 and 773 times of 1177, against 876 and 990 for this rule).
+ */
+export function rayToPart(parts: PartIndex, ray: THREE.Ray, objectToWorld: THREE.Matrix4): number | null {
+  const r = ray.clone().applyMatrix4(objectToWorld.clone().invert());
+  return parts.liftRay([r.origin.x, r.origin.y, r.origin.z], [r.direction.x, r.direction.y, r.direction.z])?.part ?? null;
 }
 
 /** Lift a pixel onto the registered part map along the camera ray (when no depth was available). */
@@ -180,33 +192,69 @@ function uvToObject(uv: [number, number], cam: Frame['camera'], parts: PartIndex
   const t = new THREE.Vector3(R[0][3], R[1][3], R[2][3]);
   const origin = t.clone().applyMatrix3(Rt).multiplyScalar(-1).applyMatrix4(worldToObject);
   const dir = dc.applyMatrix3(Rt).transformDirection(worldToObject);
-  const hit = parts.rayPart([origin.x, origin.y, origin.z], [dir.x, dir.y, dir.z], 0.015);
-  return hit ? hit.point : null;
+  return parts.liftRay([origin.x, origin.y, origin.z], [dir.x, dir.y, dir.z])?.point ?? null;
 }
 
-export function liveDisplay(step: PlanStep, placements: LivePlacement[], frame: Frame, parts: PartIndex,
-  objectToWorld: THREE.Matrix4): { display: Display | null; extra: Record<string, unknown> } {
-  const p = placements.find((x) => x.anchor_id === step.anchor_id);
+/**
+ * The display of a live step from the transfer response, with what is logged about it.
+ *
+ * Every technique pins its marker on `display.position`, or on `display.candidates[0]` (candidates, confirm):
+ * the two are the same point, the scored placement. `confirm_required` is whether the confirm prompt fires,
+ * which only the confirm technique does; `extra.needs_confirmation` is the placement's own flag.
+ * `methodRequested` is what was asked of the server (null: its default) and is only logged.
+ *
+ * `target_part` and `target_name` are the part the step is scored against, and the caller must put them on
+ * the step it shows and logs. The server scores against the hand-marked spot of the step, whose part need not
+ * be the plan's: the plan takes the target's part that has the name of the lifted reference part the anchor
+ * was authored on (a power switch authored on the piece "body" has the plan target "body"). The plan's part
+ * is kept only when the server named none (no truth for the step, or an older server).
+ *
+ * A frame without depth gives the server no 3D position: it answers error class 'missing' for a placement
+ * that the runtime then lifts onto the part map and shows. Such a placement is scored here, against the true
+ * position the server sent (`extra.scored_by` 'client'), instead of being logged as missing at offset 0.
+ */
+export function liveDisplay(step: PlanStep, response: TransferResponse, frame: Frame, parts: PartIndex,
+  objectToWorld: THREE.Matrix4, technique: Technique = 'plain', methodRequested: string | null = null):
+  { display: Display | null; extra: LiveInfo; confirm_required: boolean; target_part: number; target_name: string } {
+  const p = response.placements.find((x) => x.anchor_id === step.anchor_id);
+  const scoredPart = typeof p?.target_part === 'number' ? p.target_part : null;
+  const target_part = scoredPart ?? step.target_part;
+  const target_name = scoredPart === null ? step.part_name : parts.part(scoredPart)?.name || step.part_name;
   const w2o = objectToWorld.clone().invert();
   const pos = p ? p.xyz_object ?? (p.uv ? uvToObject(p.uv, frame.camera, parts, w2o) : null) : null;
-  const extra = {
-    live: true, source: p?.source ?? 'none', placement_iou: p?.placement_iou ?? null, true_rank: p?.true_rank ?? null,
-    placement_purity: p?.placement_purity ?? null, placement_coverage: p?.placement_coverage ?? null,
-  };
-  if (!p || !pos) return { display: null, extra };
-  const landed = p.landed_part ?? parts.nearestPart(pos, 0.02)?.part ?? -1;
-  const candidates = p.candidates
+  const extra: LiveInfo = { ...liveInfo(response, p, !!pos, methodRequested), target_name, scored_by: null };
+  if (!p || !pos) return { display: null, extra, confirm_required: false, target_part, target_name };
+  const listed = p.candidates
     .map((c) => ({ c, xyz: c.xyz_object ?? (c.uv ? uvToObject(c.uv, frame.camera, parts, w2o) : null) }))
     .filter((x) => x.xyz)
-    .map(({ c, xyz }) => {
-      const part = c.part ?? parts.nearestPart(xyz!, 0.02)?.part ?? -1;
-      return { part, name: part >= 0 ? parts.label(part) : '', prob: c.prob, position: xyz! };
+    .map(({ c, xyz }): Candidate => {
+      const part = c.part ?? parts.nearestPart(xyz!, LOOKUP_M)?.part ?? -1;
+      return { part, name: part >= 0 ? parts.label(part) : '', prob: c.prob, position: xyz!, ...(c.placed ? { placed: true } : {}) };
     });
+  // the part under the placement: as scored by the server, else as the server put it on the placement's own entry
+  const own = p.candidates.find((c) => c.placed);
+  const landed = p.landed_part ?? own?.part ?? parts.nearestPart(pos, LOOKUP_M)?.part ?? -1;
+  const landedName = landed >= 0 ? parts.label(landed) : '';
+  const candidates = displayCandidates({ part: landed, name: landedName, confidence: p.confidence, position: pos }, listed);
+  // error_class is null when the server had no truth for the step: the display then reads 'correct', as it
+  // always did, and extra.scored_by (null) and extra.truth_source (null) are what say that it was not scored.
+  // Such a step has no offset and no true position (null): a made-up 0 would read as a perfect placement.
+  let score: { error_class: ErrorClass; semantic_kind: string | null; offset_m: number | null } = { error_class: 'correct', semantic_kind: null, offset_m: null };
+  if (p.error_class === 'missing') {
+    if (scoredPart !== null && p.true_position) {
+      const offset_m = Math.hypot(pos[0] - p.true_position[0], pos[1] - p.true_position[1], pos[2] - p.true_position[2]);
+      score = { ...classifyPlacement(scoredPart, landed, offset_m, parts), offset_m };
+      extra.scored_by = 'client';
+    }
+  } else if (p.error_class != null) {
+    score = { error_class: p.error_class as ErrorClass, semantic_kind: p.semantic_kind ?? null, offset_m: p.distance_m ?? null };
+    extra.scored_by = 'server';
+  }
   const display: Display = {
-    kind: 'live', error_class: (p.error_class as Display['error_class']) ?? 'correct', semantic_kind: p.semantic_kind ?? null,
-    target_part: step.target_part, target_name: step.part_name, displayed_part: landed,
-    displayed_name: landed >= 0 ? parts.label(landed) : 'none', position: pos, true_position: p.true_position ?? pos,
-    offset_m: p.distance_m ?? 0, confidence: p.confidence, candidates,
+    kind: 'live', error_class: score.error_class, semantic_kind: score.semantic_kind,
+    target_part, target_name, displayed_part: landed,
+    displayed_name: landed >= 0 ? parts.label(landed) : 'none', position: pos, true_position: p.true_position ?? null,
+    offset_m: score.offset_m, confidence: p.confidence, candidates, source: p.source, p_not_visible: p.p_not_visible ?? null,
   };
-  return { display, extra };
+  return { display, extra, confirm_required: liveConfirmRequired(technique, p, p.confirm_required), target_part, target_name };
 }

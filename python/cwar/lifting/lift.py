@@ -18,6 +18,10 @@ Pipeline (one rasterizer pass per view, then purely 3D bookkeeping):
    against the current partition.
 5. **Descriptors and graph.** Multi-view part descriptors by mask-pooling dense features inside each
    part's *rendered* footprint; object-aligned boxes and PCA OBBs; contact-based adjacency graph.
+6. **Merge evidence.** For every pair of final parts, in how many views one mask held both and in how many
+   the masks kept them apart (see ``lifting.merge.comembership_evidence``). It is only recorded with the part
+   map: the partition does not depend on it. Real scans come out over-split, and this lets the pieces be
+   merged later without lifting again.
 
 Why mask-level association: evidence between neighbouring Gaussians across a part junction is
 biased -- junction pixels are often unlabelled when two parts are segmented apart, but covered when
@@ -37,12 +41,12 @@ from scipy.sparse import coo_matrix, csr_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
-from ..geometry import part_box
 from ..gs.model import GaussianCloud
 from ..gs.raster import Rasterizer, one_hot_signal
 from ..io.cameras import Camera
 from ..perception.features import upsample
 from ..util import log
+from .merge import comembership_evidence, contact_counts, contact_strength, part_geometry
 from .parts import Part, PartMap, distinct_colors
 
 
@@ -73,6 +77,13 @@ class LiftConfig:
     adjacency_radius_factor: float = 3.0
     min_contact: int = 3
     max_view_descriptors: int = 12
+    # merge evidence: a part is seen in a view with this many observed Gaussians, and well seen with this share
+    # of its ever-observed Gaussians too; a mask holds a well-seen part if it labels more than
+    # `comember_majority` of those, and keeps another part apart if it labels less than `comember_apart` of it
+    comember_min_gaussians: int = 8
+    comember_min_frac: float = 0.2
+    comember_majority: float = 0.5
+    comember_apart: float = 0.2
 
 
 @dataclass
@@ -385,26 +396,17 @@ class Lifter:
     # ----------------------------------------------------------------- 5. parts
     def adjacency(self, z: np.ndarray, P: int) -> np.ndarray:
         cfg = self.cfg
-        keep = np.nonzero((z >= 0) & (self.opacity > 0.15))[0]
-        if len(keep) < 2:
-            return np.zeros((P, P), np.int32)
-        r = cfg.adjacency_radius_factor * self.spacing
-        pts = self.g.means[keep]
-        d, j = cKDTree(pts).query(pts, k=min(12, len(keep)), distance_upper_bound=r)
-        zl = z[keep]
-        rows = np.repeat(np.arange(len(keep)), j.shape[1] - 1)
-        jj, dd = j[:, 1:].ravel(), d[:, 1:].ravel()
-        ok = np.isfinite(dd)
-        rows, jj = rows[ok], jj[ok]
-        a, b = zl[rows], zl[jj]
-        diff = a != b
-        C = np.zeros((P, P), np.int64)
-        if diff.any():  # count each Gaussian once per neighbouring part
-            pairs = np.unique(np.stack([rows[diff], b[diff]], 1), axis=0)
-            np.add.at(C, (zl[pairs[:, 0]], pairs[:, 1]), 1)
-        C = np.maximum(C, C.T)
-        C[C < cfg.min_contact] = 0
-        return C.astype(np.int32)
+        return contact_counts(self.g.means, self.opacity, z, P, cfg.adjacency_radius_factor * self.spacing, cfg.min_contact)
+
+    def merge_evidence(self, z: np.ndarray, labels: np.ndarray, P: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """(comembership, coobserved, coseparated) of the parts in `z` under the voted per-view labels."""
+        return comembership_evidence(labels, z, P, **self.evidence_settings())
+
+    def evidence_settings(self) -> dict:
+        """The settings of ``merge_evidence``, as stored in ``meta["merge_evidence"]`` next to the arrays."""
+        cfg = self.cfg
+        return {"min_gaussians": cfg.comember_min_gaussians, "min_frac": cfg.comember_min_frac,
+                "majority": cfg.comember_majority, "apart": cfg.comember_apart}
 
     def build_parts(self, z: np.ndarray, views: list[View], feats: np.ndarray | None, feature_info: dict, pca) -> PartMap:
         cfg = self.cfg
@@ -414,24 +416,8 @@ class Lifter:
         parts: list[Part] = []
         for p in range(P):
             idx = np.nonzero(z == p)[0]
-            pts = g.means[idx]
-            w = self.opacity[idx]
-            centroid = (w[:, None] * pts).sum(0) / max(w.sum(), 1e-9)
-            c, h = part_box(pts)
-            if len(pts) >= 8:
-                X = pts - pts.mean(0)
-                _, _, vt = np.linalg.svd(X, full_matrices=False)
-                if np.linalg.det(vt) < 0:
-                    vt[2] *= -1
-                proj = X @ vt.T
-                lo, hi = np.quantile(proj, 0.02, axis=0), np.quantile(proj, 0.98, axis=0)
-                ohalf = np.maximum(0.5 * (hi - lo), 1e-3)
-                ocent = pts.mean(0) + vt.T @ (0.5 * (hi + lo))
-            else:
-                vt, ohalf, ocent = np.eye(3), np.full(3, 1e-3), pts.mean(0) if len(pts) else c
-            parts.append(Part(id=p, n_gaussians=int(len(idx)), centroid=centroid.tolist(), box_center=c.tolist(),
-                              box_half=h.tolist(), obb_center=np.asarray(ocent).tolist(), obb_axes=vt.tolist(),
-                              obb_half=ohalf.tolist(), color=colors[p].tolist()))
+            parts.append(Part(id=p, n_gaussians=int(len(idx)), color=colors[p].tolist(),
+                              **part_geometry(g.means[idx], self.opacity[idx])))
         # multi-view descriptors from rendered part footprints
         D = None
         vdesc: list[list[np.ndarray]] = [[] for _ in range(P)]
@@ -474,9 +460,8 @@ class Lifter:
                 view_descriptors.append(np.zeros((0, D), np.float32))
                 view_weights.append(np.zeros(0, np.float32))
         C = self.adjacency(z, P)
-        sizes = np.array([max(pp.n_gaussians, 1) for pp in parts], float)
-        strength = C / np.maximum(np.minimum.outer(sizes, sizes), 1.0) if P else np.zeros((0, 0))
-        return PartMap(parts=parts, gaussian_part=z.astype(np.int32), adjacency=np.clip(strength, 0, 1).astype(np.float32),
+        strength = contact_strength(C, np.array([pp.n_gaussians for pp in parts], float))
+        return PartMap(parts=parts, gaussian_part=z.astype(np.int32), adjacency=strength,
                        contact=C, descriptors=descs, view_descriptors=view_descriptors, view_weights=view_weights,
                        gaussian_features=None if feats is None else feats.astype(np.float16), feature=feature_info,
                        pca_mean=None if pca is None else pca[0], pca_basis=None if pca is None else pca[1])
@@ -505,13 +490,17 @@ class Lifter:
         if bad:
             z = self.cleanup(np.where(np.isin(z, bad), -1, z))
             pm = self.build_parts(z, views, feats, feature_info or {}, pca)
+        pm.comembership, pm.coobserved, pm.coseparated = self.merge_evidence(pm.gaussian_part, labels, pm.n_parts)
         stats = {"n_views": len(views), "n_groups_initial": int(n_groups), "n_split": int(n_split), "n_parts": pm.n_parts,
                  "assigned_fraction": float((pm.gaussian_part >= 0).mean()) if len(pm.gaussian_part) else 0.0,
                  "observed_labelled_fraction": float((labels > 0).sum() / max((labels >= 0).sum(), 1)),
-                 "spacing": self.spacing, "association": cfg.association}
+                 "spacing": self.spacing, "association": cfg.association,
+                 # what a later merge needs to rebuild the contact graph the same way
+                 "adjacency_radius": cfg.adjacency_radius_factor * self.spacing, "min_contact": cfg.min_contact}
         log.info("lifting: %d views, %d groups, %d splits -> %d parts, %.1f%% Gaussians assigned", len(views), n_groups,
                  n_split, pm.n_parts, 100 * stats["assigned_fraction"])
         pm.meta["lifting"] = stats
+        pm.meta["merge_evidence"] = self.evidence_settings()
         return LiftResult(partmap=pm, stats=stats)
 
 

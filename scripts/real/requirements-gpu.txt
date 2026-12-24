@@ -1,3 +1,9 @@
+# NOTE (2026-12-20): this is the environment of the FIRST run (RTX 4060 Laptop). It cannot be used on an RTX 50-series
+# GPU: as far as we know PyTorch drives those cards only from 2.7 with CUDA 12.8 on (torch 2.4.1+cu124 was not tried
+# on one), and gsplat has no prebuilt Windows wheel for a newer torch.
+# On such a machine use scripts/real/environment-gpu.yml (conda-forge builds, made and smoke-tested on an RTX 5060).
+# The file below is kept unchanged as the record of what the first run used.
+#
 # GPU environment for scripts/real: Python 3.10 with CUDA 12.4 wheels.
 # These versions ran the real-capture pipeline on 2026-12-14 (RTX 4060 Laptop, 8 GB).
 # The environment lives outside the repo, in ..\.venv-gpu. To recreate it (commands not re-run from scratch):

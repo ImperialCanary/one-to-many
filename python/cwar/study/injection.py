@@ -39,6 +39,15 @@ class TargetMap:
         self.halves = np.array([p["box_half"] for p in self.parts], float).reshape(-1, 3)
         self.points = self.truth.points or [np.zeros((0, 3)) for _ in self.parts]
         self.names = [p["name"] for p in self.parts]
+        # the right spot of each task step on this instance, by step number counted from 0 (``export_web``
+        # writes them for a target that has any: generated for a procedural object, marked by hand on a real one)
+        self.task: str | None = self.web.get("task") or None
+        self.spots: dict[int, dict] = {}
+        for s in self.web.get("spots") or []:
+            pid, pos = s.get("part_id"), s.get("position")
+            if isinstance(s.get("step"), int) and isinstance(pid, int) and 0 <= pid < len(self.parts) \
+                    and pos is not None and len(pos) == 3:
+                self.spots[s["step"]] = s
 
     @staticmethod
     def load(path) -> "TargetMap":
@@ -46,6 +55,33 @@ class TargetMap:
 
     def part_id(self, name: str) -> int | None:
         return self.names.index(name) if name in self.names else None
+
+    def spot(self, step: int) -> dict | None:
+        """The marked spot of task step ``step`` (counted from 0): {"step", "part", "part_id", "position"},
+        or None when the step has none on this instance (its part is missing, or it is not marked yet)."""
+        return self.spots.get(step)
+
+    def anchor_truth(self, anchor: dict, task: str | None = None) -> tuple[int | None, np.ndarray | None, str | None]:
+        """What a placement of a guidance anchor is scored against: (target part id, right position, source).
+
+        "spot": the anchor's package and this target name the same task (``task`` is the package's) and the
+        anchor's step has a marked spot. That is the right place by definition, also where the two machines
+        lay their parts out differently. Anchors count steps from 1 (``content.step``), spots from 0.
+        "offset": otherwise, when this target has a part with the anchor's ``part_name``, the anchor's box
+        offset on that part (``anchor_point``): a derived point, 0.3 to 3.7 cm from the hand-marked spots on
+        the first real target (docs/real-capture-improvements.md, "Scoring points").
+        (None, None, None): neither exists, and the placement cannot be scored.
+        """
+        step = (anchor.get("content") or {}).get("step")
+        if task and task == self.task and isinstance(step, int):
+            s = self.spot(step - 1)
+            if s is not None:
+                return int(s["part_id"]), np.asarray(s["position"], float), "spot"
+        name = anchor.get("part_name")
+        pid = self.part_id(name) if name else None  # an unnamed reference part has no counterpart by name
+        if pid is not None and anchor.get("offset") is not None:
+            return pid, self.anchor_point(pid, anchor["offset"]), "offset"
+        return None, None, None
 
     def anchor_point(self, pid: int, offset) -> np.ndarray:
         p = offset_to_point(self.centers[pid], self.halves[pid], offset)

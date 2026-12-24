@@ -10,7 +10,8 @@ clock of the sending device), ``src`` ("runtime" | "console" | "questionnaire" |
     registration    transform (4x4 object->world), rms (m), n_landmarks
     block_start     block, condition, technique, task
     step_start      block, step, step_id, target_part, displayed_part, kind, error_class, confidence,
-                    confirm_required
+                    confirm_required; scored (baked plans, scripts/real/build_plan.py); a live step adds live,
+                    source, scored_by, truth_source and the transfer's own fields (docs/studies.md)
     aoi             aoi: "label" | "reference" | "panel" | "part:<id>" | "none"  (head-gaze target changed)
     touch           part (id under the index fingertip, -1 = none), hand
     report          source: "participant" (in-headset button) | "experimenter" (verbal report coded)
@@ -34,6 +35,17 @@ false_alarm        detection on a correct step
 aoi_switches       transitions between distinct gaze targets, ignoring blips < 150 ms
 dwell_*            seconds of head gaze on label / target part / displayed (wrong) part / reference view / other parts
 confirm_*          prompts shown, accepted ("yes" to the first candidate), overridden ("no")
+
+Steps that are not scored
+-------------------------
+A step is unscored when nobody knew where its anchor truly was, so its error class means nothing: a baked
+plan's step with ``scored`` false or kind "unscored", or a live step shown with ``scored_by`` null (logged
+as error class "correct"). A live step is aborted when the pipeline never ran on it: ``source`` "no-frame"
+or "error" (logged as "missing"; the participant was told that nothing could be placed). Their rows have
+error_class "unscored" or "aborted", and is_error, detected, detection_latency, recovery_time, false_alarm and
+placement_iou empty, so that the analysis counts them neither as correct nor as error steps; they are not in
+the block's n_errors. A live step on which the pipeline ran and placed nothing (``source`` "none") stays a
+"missing" error. Logs written before these fields existed are read as before.
 """
 from __future__ import annotations
 
@@ -130,7 +142,7 @@ def process_session(events: list[dict], session: str = "") -> tuple[list[dict], 
                 and e.get("block") == open_step.get("block"):
             trials.append(_step_row(open_step, e, window, aois, blocks.get(open_step["block"], {}), session, participant, study))
             b = blocks.get(open_step["block"])
-            if b is not None and trials[-1]["is_error"]:
+            if b is not None and trials[-1]["is_error"] == 1:  # None: an unscored or aborted step (step_status)
                 b["n_errors"] += 1
                 b["n_errors_acted"] += int(trials[-1]["wrong_part_action"])
             open_step = None
@@ -160,11 +172,27 @@ def process_session(events: list[dict], session: str = "") -> tuple[list[dict], 
     return trials, rows, sess
 
 
+def step_status(st: dict) -> str | None:
+    """'aborted' or 'unscored' for a step_start that must count neither as correct nor as an error, else None."""
+    live = bool(st.get("live"))
+    if live and st.get("source") in ("no-frame", "error"):
+        return "aborted"
+    if st.get("scored") is False or st.get("kind") == "unscored":
+        return "unscored"
+    # shown, but the server had no truth: the runtime logs the display's 'correct' with scored_by null. A step on
+    # which nothing was placed is logged 'missing' and stays an error; older logs have no scored_by at all.
+    if live and "scored_by" in st and st["scored_by"] is None and st.get("error_class", "correct") == "correct":
+        return "unscored"
+    return None
+
+
 def _step_row(st: dict, end: dict, window: list[dict], aois, block: dict, session, participant, study) -> dict:
     t0, t1 = st["t"], end["t"]
     target, displayed = st.get("target_part"), st.get("displayed_part")
-    cls = st.get("error_class", "correct")
-    is_error = cls != "correct"
+    status = step_status(st)
+    scored = status is None
+    cls = status or st.get("error_class", "correct")
+    is_error = scored and cls != "correct"
     codes = [e for e in window if e["type"] == "code"]
     reports = [e for e in window if e["type"] == "report"]
     touches = [e for e in window if e["type"] == "touch" and e.get("part", -1) not in (-1, None)]
@@ -178,14 +206,16 @@ def _step_row(st: dict, end: dict, window: list[dict], aois, block: dict, sessio
         "session": session, "participant": participant, "study": study, "block": st["block"],
         "condition": block.get("condition"), "technique": block.get("technique"), "task": block.get("task"),
         "step": st["step"], "step_id": st.get("step_id"), "kind": st.get("kind"), "error_class": cls,
-        "is_error": int(is_error), "semantic_kind": st.get("semantic_kind") or "", "target_part": target,
+        "is_error": int(is_error) if scored else None, "semantic_kind": st.get("semantic_kind") or "", "target_part": target,
         "displayed_part": displayed, "confidence": st.get("confidence"), "confirm_required": int(bool(st.get("confirm_required"))),
-        "offset_m": st.get("offset_m"), "placement_iou": st.get("placement_iou", 1.0 if displayed == target else 0.0),
+        "offset_m": st.get("offset_m"),
+        "placement_iou": st.get("placement_iou", 1.0 if displayed == target else 0.0) if scored else None,
         "step_time": (t1 - t0) / 1000.0, "wrong_part_action": int(t_wrong_code is not None),
-        "wrong_touch": int(t_wrong_touch is not None), "detected": int(t_detect is not None and is_error),
+        "wrong_touch": int(t_wrong_touch is not None),
+        "detected": int(t_detect is not None and is_error) if scored else None,
         "detection_latency": (t_detect - t0) / 1000.0 if (t_detect is not None and is_error) else "",
         "recovery_time": (t1 - t_first) / 1000.0 if (is_error and t_first is not None) else "",
-        "false_alarm": int(t_detect is not None and not is_error),
+        "false_alarm": int(t_detect is not None and not is_error) if scored else None,
         "confirm_shown": len(conf_shown), "confirm_accepted": int(any(e.get("response") == "yes" and e.get("rank", 1) == 1 for e in conf_resp)),
         "confirm_overridden": int(any(e.get("response") == "no" for e in conf_resp)),
     }

@@ -2,8 +2,13 @@
 lifted part under it, unproject the rendered depth, and store the anchor with cwar.pipeline.anchor_from_point.
 
 Usage (repo root): author_steps.py INSTANCE_DIR FRAME GUIDANCE_ID REF_KEY OUT_JSON OUT_JPG STEPS_JSON [TITLE]
+                                   [--lifted FOLDER] [--task TASK_ID]
 STEPS_JSON lists the steps: text, part name, pixel in the 540x960 frame, and optionally another frame to pick it on.
-A step whose pixel has no lifted part under it is skipped and reported."""
+A step whose pixel has no lifted part under it is skipped and reported.
+--lifted FOLDER authors on the part map in <instance>/FOLDER instead of <instance>/lifted. The package is stamped
+with the part map it was authored on ("partmap"), so that a server or a merge holding another map can refuse it.
+--task TASK_ID records the task the steps belong to ("task": anchor k is step k - 1 of that task, which is how a
+target's hand-marked spots are matched). scripts/real/annotate_instance.py authors from hand-marked spots instead."""
 import json, sys
 from pathlib import Path
 
@@ -14,14 +19,25 @@ sys.path.insert(0, 'python')
 from cwar.gs.raster import Rasterizer  # noqa: E402
 from cwar.io.cameras import load_cameras  # noqa: E402
 from cwar.io.ply import load_gaussians_ply  # noqa: E402
+from cwar.lifting.merge import partmap_stamp  # noqa: E402
 from cwar.lifting.parts import PartMap  # noqa: E402
 from cwar.pipeline import anchor_from_point  # noqa: E402
 
+
+def flag(name, default=None):
+    """An optional '--name VALUE' anywhere on the command line; the positional arguments stay as they were."""
+    if name not in sys.argv:
+        return default
+    i = sys.argv.index(name); value = sys.argv[i + 1]; del sys.argv[i:i + 2]
+    return value
+
+
+LIFTED, TASK = flag('--lifted', 'lifted'), flag('--task')
 inst, frame, gid, ref_key, out_json, out_jpg = Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4], Path(sys.argv[5]), Path(sys.argv[6])
 STEPS = json.loads(Path(sys.argv[7]).read_text())
 TITLE = sys.argv[8] if len(sys.argv) > 8 else 'Hamilton Beach: six steps (real capture)'
 
-pm = PartMap.load(inst / 'lifted')
+pm = PartMap.load(inst / LIFTED)
 g = load_gaussians_ply(inst / 'splat.ply')
 cams = {c.name: c for c in load_cameras(inst / 'train' / 'cameras.json')}
 ras = Rasterizer(g, device='cuda')
@@ -60,7 +76,10 @@ for k, st in enumerate(STEPS, 1):
     report.append({'step': st['text'], 'px': [u, v], 'part': pid, 'part_gaussians': int((pm.gaussian_part == pid).sum()),
                    'depth_m': round(z, 3), 'position': [round(x, 3) for x in a['position']]})
 pkg = {'format': 'cw-guidance', 'version': 1, 'id': gid, 'title': TITLE,
-       'category': 'espresso-real', 'reference_instance': ref_key, 'anchors': anchors, 'steps': steps}
+       'category': 'espresso-real', 'reference_instance': ref_key, 'anchors': anchors, 'steps': steps,
+       'partmap': partmap_stamp(pm)}     # the part map the anchors' ids and offsets refer to
+if TASK:
+    pkg['task'] = TASK                   # anchor k is step k - 1 of this task
 out_json.parent.mkdir(parents=True, exist_ok=True)
 out_json.write_text(json.dumps(pkg, indent=1))
 

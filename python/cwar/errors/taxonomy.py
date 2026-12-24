@@ -83,6 +83,12 @@ class Tolerances:
     near_mult: float = 3.0  # (kept for config compatibility; off-object placements are always geometric)
     lookup_m: float = 0.02  # 3D: a placement belongs to the nearest part within this distance
     lookup_px: int = 3  # 2D: search radius when the placed pixel is background
+    # parts (by name) on which a placement is correct anywhere: no distance test (the evaluation's --anywhere-on)
+    anywhere_parts: tuple = ()
+
+    def limit(self, part_name, default: float) -> float:
+        """The distance limit of a step on this part: none at all where anywhere on the part is right."""
+        return float("inf") if part_name in self.anywhere_parts else default
 
 
 @dataclass

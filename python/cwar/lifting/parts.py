@@ -58,6 +58,11 @@ class PartMap:
     pca_basis: np.ndarray | None = None
     object_frame: np.ndarray = field(default_factory=lambda: np.eye(4))
     meta: dict = field(default_factory=dict)
+    # Merge evidence from the per-view masks (see lifting.merge.comembership_evidence for the exact terms).
+    # Optional: part maps lifted before it existed, and hand-built ones, have None. All symmetric, zero diagonal.
+    comembership: np.ndarray | None = None  # (P,P) float32 share of co-observed views where one mask holds most of both
+    coobserved: np.ndarray | None = None  # (P,P) int32 views in which both parts are seen, at least one of them well
+    coseparated: np.ndarray | None = None  # (P,P) int32 co-observed views in which the masks keep the two parts apart
 
     # ----------------------------------------------------------------- queries
     @property
@@ -142,6 +147,11 @@ class PartMap:
         if self.pca_mean is not None:
             arrays["pca_mean"] = self.pca_mean.astype(np.float32)
             arrays["pca_basis"] = self.pca_basis.astype(np.float32)
+        if self.comembership is not None and self.coobserved is not None:
+            arrays["comembership"] = np.asarray(self.comembership, np.float32)
+            arrays["coobserved"] = np.asarray(self.coobserved, np.int32)
+            if self.coseparated is not None:
+                arrays["coseparated"] = np.asarray(self.coseparated, np.int32)
         np.savez_compressed(folder / "partmap.npz", **arrays)
         return folder
 
@@ -165,7 +175,10 @@ class PartMap:
                        gaussian_features=z["gaussian_features"] if "gaussian_features" in z else None,
                        feature=js.get("feature", {}), pca_mean=z["pca_mean"] if "pca_mean" in z else None,
                        pca_basis=z["pca_basis"] if "pca_basis" in z else None,
-                       object_frame=np.asarray(js.get("object_frame", np.eye(4).tolist())), meta=js.get("meta", {}))
+                       object_frame=np.asarray(js.get("object_frame", np.eye(4).tolist())), meta=js.get("meta", {}),
+                       comembership=z["comembership"] if "comembership" in z else None,
+                       coobserved=z["coobserved"] if "coobserved" in z else None,
+                       coseparated=z["coseparated"] if "coseparated" in z else None)
 
     def to_web(self) -> dict:
         """What the WebXR runtime needs: frames, names, adjacency (no descriptors)."""

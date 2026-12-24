@@ -42,6 +42,47 @@ def _load(path: Path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+# ----------------------------------------------------------------------------- rebuilt work folders
+class RebuiltWorkFolder(ValueError):
+    """The stages asked for would write a capture's exports again from a model rebuilt from those exports."""
+
+
+def rebuilt_note(root: Path) -> dict | None:
+    """The "rebuilt" note of root/work/sfm.json (cwar.capture.rebuild), or None: a real COLMAP model, or none."""
+    from .rebuild import REBUILT_KEY
+
+    s = _load(Path(root) / "work" / "sfm.json")
+    if isinstance(s, dict) and REBUILT_KEY in s:
+        return s[REBUILT_KEY] if isinstance(s[REBUILT_KEY], dict) else {}
+    return None
+
+
+def refuse_rebuilt(root: Path, stages: tuple[str, ...]) -> None:
+    """Raise RebuiltWorkFolder, before anything is written, when `stages` would work on a folder that
+    scripts/real/rebuild_work.py rebuilt from the committed exports.
+
+    A rebuilt model has no 2D observations and no tracks, and work/frames holds only the registered frames, the
+    ones the rebuild checked. 'analyse' would write cameras.json, points3D.ply and work/sfm.json again from that
+    model (work/sfm.json without the note, so that the folder would then pass for a real model), 'report' would
+    write report.json and report.md from it, 'sfm' without 'frames' would run COLMAP on the registered frames
+    alone, and 'frames' without 'sfm' would replace the checked frames under the rebuilt model. A run with both
+    'frames' and 'sfm' decodes the video again and maps it again: it replaces the rebuilt model with a real one
+    and is let through, as is 'meta' alone.
+    """
+    note = rebuilt_note(root)
+    if note is None or ("frames" in stages and "sfm" in stages):
+        return
+    bad = [s for s in stages if s in ("frames", "sfm", "analyse", "report")]
+    if not bad:
+        return
+    raise RebuiltWorkFolder(
+        f"{Path(root).as_posix()}: work/ holds a model that scripts/real/rebuild_work.py rebuilt from the exports "
+        f"({note.get('from', 'cameras.json, points3D.ply, report.json')}), without 2D observations or tracks, and only "
+        f"the registered frames. The stage(s) {', '.join(bad)} would write the capture's exports or those frames again "
+        "from it. Use the exports as they are, or run the capture again from the video (stages meta,frames,sfm,report: "
+        "a new COLMAP run, hours long). Nothing was written.")
+
+
 # ----------------------------------------------------------------------------- stages
 def stage_meta(video: Path, root: Path) -> dict:
     m = mov.read_metadata(video)
@@ -389,6 +430,7 @@ def process_video(video: str | Path, out: str | Path, name: str | None = None, w
     video = Path(video)
     name = name or video.stem
     root = Path(out) / name
+    refuse_rebuilt(root, tuple(stages))
     (root / "work").mkdir(parents=True, exist_ok=True)
     meta = stage_meta(video, root) if "meta" in stages else _load(root / "work" / "meta.json")
     frames_s = stage_frames(video, root, window_s) if "frames" in stages else _load(root / "work" / "frames.json")
@@ -411,13 +453,20 @@ def process_joint(name: str, clip_roots: list[str | Path], out: str | Path, wind
     other (one camera per clip), and each clip's model is mapped into the reference clip's model
     through the 3D points those matches link (`align`). One joint COLMAP reconstruction is not used:
     on these captures it rebuilt the scan wrongly with a low reprojection error. `run=False` reuses
-    the joint feature database of an earlier run.
+    the joint feature database of an earlier run. A clip whose work folder was rebuilt from its exports
+    (scripts/real/rebuild_work.py) is refused before anything is written: its model has no 2D observations to
+    align by.
     """
     from . import align
 
     root = Path(out) / name
     images = root / "work" / "images"
     clips = [Path(c) for c in clip_roots]
+    rebuilt = [c.as_posix() for c in clips if rebuilt_note(c) is not None]
+    if rebuilt:
+        raise RebuiltWorkFolder(f"{', '.join(rebuilt)}: work/ holds a model that scripts/real/rebuild_work.py rebuilt "
+                                "from the exports, without 2D observations or tracks, so it cannot be placed in a joint "
+                                "frame. Run that capture again from the video first. Nothing was written.")
     (root / "work").mkdir(parents=True, exist_ok=True)
     if run:
         if images.exists():

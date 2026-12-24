@@ -166,3 +166,58 @@ def test_simulate_process_analyze(tiny_data, tmp_path, study):
     else:
         assert res["detected_any_error"]["participant"] is not None
         assert res["step_time_correct"]["lmm"]["omnibus"]["df"] == 4
+
+
+def _live_session(starts: list[dict]) -> list[dict]:
+    """A one-block session: each step starts with the given fields, gets a participant report after 2 s and ends at 5 s."""
+    ev = [{"t": 0, "type": "session_start", "participant": "P1", "study": "live"},
+          {"t": 1, "type": "block_start", "block": 0, "condition": "live", "technique": "plain", "task": "t"}]
+    for i, extra in enumerate(starts):
+        t0 = 10_000 * (i + 1)
+        ev += [{"t": t0, "type": "step_start", "block": 0, "step": i, "step_id": f"s{i}", "target_part": 3,
+                "displayed_part": 3, "kind": "live", "error_class": "correct", "confidence": 0.8, **extra},
+               {"t": t0 + 2000, "type": "report", "source": "participant"},
+               {"t": t0 + 5000, "type": "step_end", "block": 0, "step": i, "by": "participant"}]
+    ev.append({"t": 10_000 * (len(starts) + 1), "type": "questionnaire", "instrument": "familiarity", "block": 0,
+               "responses": {}})  # an instrument without scores: the block's row, with its error counts
+    return ev
+
+
+def test_unscored_and_aborted_steps_count_neither_as_correct_nor_as_errors(tmp_path):
+    from cwar.study.process import process_session, process_sessions, step_status
+
+    live = {"live": True, "source": "match", "truth_source": "spot"}
+    starts = [
+        {**live, "scored_by": "server"},                                                   # 0 scored, correct
+        {**live, "scored_by": "server", "error_class": "semantic", "displayed_part": 5},   # 1 scored error
+        {**live, "scored_by": None, "truth_source": None},                                  # 2 shown, no truth
+        {"live": True, "source": "error", "error": "timeout", "displayed_part": -1, "error_class": "missing"},  # 3
+        {"live": True, "source": "no-frame", "displayed_part": -1, "error_class": "missing"},                   # 4
+        {"live": True, "source": "none", "scored_by": None, "displayed_part": -1, "error_class": "missing"},    # 5
+        {"kind": "unscored", "scored": False},                                              # 6 baked, no truth
+        {"kind": "geometric", "error_class": "geometric", "scored": True, "displayed_part": 4},                 # 7
+        {"kind": "correct"},                                                                # 8 an older log
+    ]
+    assert [step_status(s) for s in starts] == [None, None, "unscored", "aborted", "aborted", None, "unscored", None, None]
+    trials, blocks, _ = process_session(_live_session(starts), "S1")
+    by = {r["step"]: r for r in trials}
+    assert [by[i]["error_class"] for i in range(9)] == ["correct", "semantic", "unscored", "aborted", "aborted",
+                                                        "missing", "unscored", "geometric", "correct"]
+    for i in (2, 3, 4, 6):  # the report on them is neither a detection nor a false alarm
+        assert all(by[i][k] in (None, "") for k in ("is_error", "detected", "detection_latency", "recovery_time",
+                                                     "false_alarm", "placement_iou")), by[i]
+        assert by[i]["step_time"] == 5.0 and by[i]["wrong_part_action"] == 0
+    assert [by[i]["is_error"] for i in (0, 1, 5, 7, 8)] == [0, 1, 1, 1, 0]
+    assert [by[i]["false_alarm"] for i in (0, 8)] == [1, 1] and [by[i]["detected"] for i in (1, 5, 7)] == [1, 1, 1]
+    assert by[1]["detection_latency"] == 2.0 and by[1]["recovery_time"] == 3.0
+
+    (tmp_path / "sessions" / "S1").mkdir(parents=True)
+    with open(tmp_path / "sessions" / "S1" / "events.jsonl", "w", encoding="utf-8") as f:
+        f.writelines(json.dumps(e) + "\n" for e in _live_session(starts))
+    process_sessions(tmp_path / "sessions", tmp_path / "out")
+    t = pd.read_csv(tmp_path / "out" / "trials.csv")
+    assert sorted(t.loc[t["is_error"] == 1, "step"]) == [1, 5, 7] and sorted(t.loc[t["is_error"] == 0, "step"]) == [0, 8]
+    assert t.loc[t["is_error"].isna(), "step"].tolist() == [2, 3, 4, 6]
+    assert int(t["false_alarm"].sum()) == 2 and int(t["detected"].sum()) == 3
+    assert len(trials) == 9 and [(r["n_errors"], r["n_errors_acted"]) for r in blocks] == [(3, 0)]
+    assert pd.read_csv(tmp_path / "out" / "blocks.csv")["n_errors"].tolist() == [3]

@@ -1,0 +1,107 @@
+{
+ "format": "cw-clicks",
+ "version": 1,
+ "instance": "delonghi",
+ "model": "De'Longhi",
+ "task": "espresso-basics",
+ "frame_size": [
+  540,
+  960
+ ],
+ "spots": [],
+ "parts": [
+  {
+   "name": "water_tank",
+   "clicks": [
+    {
+     "frame": "04591.png",
+     "px": [
+      440,
+      333
+     ],
+     "label": 1
+    }
+   ]
+  },
+  {
+   "name": "power_button",
+   "clicks": [
+    {
+     "frame": "04591.png",
+     "px": [
+      293,
+      405
+     ],
+     "label": 1
+    }
+   ]
+  },
+  {
+   "name": "brew_button",
+   "clicks": [
+    {
+     "frame": "04591.png",
+     "px": [
+      221,
+      378
+     ],
+     "label": 1
+    }
+   ]
+  },
+  {
+   "name": "portafilter",
+   "clicks": [
+    {
+     "frame": "04591.png",
+     "px": [
+      205,
+      473
+     ],
+     "label": 1
+    }
+   ]
+  },
+  {
+   "name": "drip_tray",
+   "clicks": [
+    {
+     "frame": "04591.png",
+     "px": [
+      275,
+      545
+     ],
+     "label": 1
+    }
+   ]
+  },
+  {
+   "name": "steam_wand",
+   "clicks": [
+    {
+     "frame": "04591.png",
+     "px": [
+      381,
+      505
+     ],
+     "label": 1
+    }
+   ]
+  },
+  {
+   "name": "steam_knob",
+   "clicks": [
+    {
+     "frame": "04591.png",
+     "px": [
+      400,
+      403
+     ],
+     "label": 1
+    }
+   ]
+  }
+ ],
+ "hidden": [],
+ "notes": "Clicks made earlier, in the first run: one click on each part, in one photo. Still to do: a second-angle click for every spot, clicks on each part in at least 3 photos, \"not the part\" clicks around the parts, and the other buttons and knobs of this machine. If you find the machine's model number, write it here. No spot is marked on this machine yet."
+}

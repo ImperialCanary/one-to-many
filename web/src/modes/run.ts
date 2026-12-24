@@ -4,9 +4,10 @@
 import * as THREE from 'three';
 import { api, Channel, params, type Message } from '../lib/api';
 import { PartIndex } from '../lib/partmap';
+import { targetLabel, transferMethod } from '../lib/placement';
 import { HttpSink, Telemetry } from '../lib/telemetry';
-import type { Display, Guidance, PlanBlock, PlanStep, SessionPlan, WebPartMap } from '../lib/types';
-import { captureSimFrame, captureXRFrame, liveDisplay, requestTransfer, type Frame } from '../live';
+import type { Display, Guidance, LiveInfo, PlanBlock, PlanStep, SessionPlan, WebPartMap } from '../lib/types';
+import { captureSimFrame, captureXRFrame, liveDisplay, rayToPart, requestTransfer, type Frame } from '../live';
 import { Panel3D } from '../render/panel';
 import { ReferenceView } from '../render/referenceView';
 import { loadSplat, type SplatMesh } from '../render/splat';
@@ -48,7 +49,7 @@ export async function runMode(root: HTMLElement): Promise<void> {
   await app.addXRButtons($('xr'), { optional: ['hand-tracking', 'anchors', 'hit-test', 'camera-access'] });
   const tel = new Telemetry(new HttpSink(session), 'runtime');
   const channel = new Channel(session, 'runtime');
-  const debug = { standIn: () => standIn, capture: () => (standIn ? captureSimFrame(app, standIn) : null) };
+  const debug = { standIn: () => standIn, capture: () => (standIn ? captureSimFrame(app, standIn) : null), layer: () => layer };
   (window as unknown as { cw: unknown }).cw = { app, tel, channel, debug };
 
   tel.log('session_start', {
@@ -65,6 +66,7 @@ export async function runMode(root: HTMLElement): Promise<void> {
   let registration: Registration | null = null;
   let status = 'idle';
   let pendingCapture: ((f: Frame | null) => void) | null = null;
+  let showing = 0; // counts the steps shown, so that a live placement that arrives late is recognised
   const cache = new Map<string, unknown>();
   const fetchOnce = async <T>(url: string, f: () => Promise<T>): Promise<T> => {
     if (!cache.has(url)) cache.set(url, await f());
@@ -129,6 +131,7 @@ export async function runMode(root: HTMLElement): Promise<void> {
   async function startBlock(i: number): Promise<void> {
     if (!plan) return;
     block = plan.blocks[i];
+    showing++;
     setStatus(`loading block ${i + 1}`);
     await loadBlock(block);
     tel.log('block_start', { block: block.index, condition: block.condition, technique: block.technique, task: block.task });
@@ -137,10 +140,20 @@ export async function runMode(root: HTMLElement): Promise<void> {
     void showStep();
   }
 
-  async function liveStep(st: PlanStep): Promise<{ step: PlanStep; extra: Record<string, unknown> }> {
-    // live condition: the transfer pipeline places the anchor on this frame (Sections 5.3, 5.5)
-    if (!block || !parts) return { step: st, extra: {} };
-    setStatus(`block ${block.index + 1}, step ${stepIdx + 1}: placing the anchor (live pipeline)`);
+  /**
+   * Live condition: the transfer pipeline places the anchor on this frame (Sections 5.3, 5.5). `note` is what
+   * the participant is told when nothing can be shown; showStep puts it up after it has drawn the step, because
+   * clearing the technique layer also clears the message overlay.
+   */
+  async function liveStep(st: PlanStep): Promise<{ step: PlanStep; extra: Partial<LiveInfo>; note: string | null }> {
+    if (!block || !parts) return { step: st, extra: {}, note: null };
+    const b = block;
+    const index = parts;
+    // ?transfer=parts|hybrid|dense on this page, else the plan block's transfer_method, else the server's default
+    const method = transferMethod(b.transfer_method, sp.get('transfer'));
+    setStatus(`block ${b.index + 1}, step ${stepIdx + 1}: placing the anchor (live pipeline)`);
+    // the console forgets what an earlier run of this step showed: nothing is displayed while the pipeline runs
+    channel.send({ type: 'display', block: b.index, step: st.index, pending: true });
     let frame: Frame | null = null;
     if (app.renderer.xr.isPresenting) {
       frame = await new Promise<Frame | null>((resolve) => (pendingCapture = resolve));
@@ -148,36 +161,53 @@ export async function runMode(root: HTMLElement): Promise<void> {
       frame = await captureSimFrame(app, standIn);
     }
     if (!frame) {
-      message('Live placement needs camera frames, which this device does not provide. Use the desktop simulation or a handheld device.');
-      return { step: st, extra: { live: true, source: 'no-frame' } };
+      return { step: st, extra: { live: true, source: 'no-frame', method_requested: method },
+        note: 'Live placement needs camera frames, which this device does not provide. Use the desktop simulation or a handheld device.' };
     }
     try {
-      const placements = await requestTransfer(frame, block, app.objectRoot.matrixWorld);
-      const { display, extra } = liveDisplay(st, placements, frame, parts, app.objectRoot.matrixWorld);
-      if (!display) message(`The system could not place this step. ${st.text} (find the ${parts.label(st.target_part)} yourself)`);
-      return { step: { ...st, display: display as Display }, extra };
+      const o2w = app.objectRoot.matrixWorld.clone(); // the pose the frame was taken in, not the one after the wait
+      const response = await requestTransfer(frame, b, o2w, method);
+      const { display, extra, confirm_required, target_part, target_name } = liveDisplay(st, response, frame, index, o2w, b.technique, method);
+      // the step is shown, asked about and logged with the part the server scored it against, which need not be the plan's
+      return { step: { ...st, target_part, part_name: target_name, display: display as Display, confirm_required }, extra, note: null };
     } catch (e) {
-      message(`Live placement failed: ${String(e)}`);
-      return { step: st, extra: { live: true, source: 'error', error: String(e) } };
+      return { step: st, extra: { live: true, source: 'error', error: String(e), method_requested: method },
+        note: `Live placement failed: ${String(e)}` };
     }
   }
 
   async function showStep(): Promise<void> {
     if (!block || !layer) return;
-    let st = block.steps[stepIdx];
-    let extra: Record<string, unknown> = {};
-    if (st.live && !st.display) ({ step: st, extra } = await liveStep(st));
+    const b = block;
+    const shown = ++showing;
+    let st = b.steps[stepIdx];
+    let extra: Partial<LiveInfo> = {};
+    let note: string | null = null;
+    if (st.live && !st.display) {
+      ({ step: st, extra, note } = await liveStep(st));
+      // the step was completed, or its block ended or was started again, while the pipeline ran: the result is stale
+      if (showing !== shown || block !== b) return;
+    }
     const d = st.display;
-    if (d) layer.show(st, block);
-    else layer.clear();
+    // logged before the step is drawn: the confirm technique logs its prompt (confirm_shown) while drawing, and
+    // the analysis counts only what follows the step_start of a step (python/cwar/study/process.py)
     tel.log('step_start', {
-      block: block.index, step: st.index, step_id: st.step_id, target_part: st.target_part,
+      block: b.index, step: st.index, step_id: st.step_id, target_part: st.target_part,
       displayed_part: d?.displayed_part ?? -1, kind: d?.kind ?? 'live', error_class: d?.error_class ?? 'missing',
       semantic_kind: d?.semantic_kind ?? null, confidence: d?.confidence ?? 0, confirm_required: st.confirm_required,
-      offset_m: d?.offset_m ?? null, ...extra,
+      offset_m: d?.offset_m ?? null, ...(st.scored === undefined ? {} : { scored: st.scored }), ...extra,
     });
-    channel.send({ type: 'display', block: block.index, step: st.index, display: d });
-    setStatus(`block ${block.index + 1}, step ${stepIdx + 1}/${block.steps.length}`);
+    if (d) layer.show(st, b);
+    else {
+      // nothing to draw (the pipeline placed nothing, the request failed, or a baked plan has no display for the
+      // step): the participant is told so, after clear(), which hides the overlay along with the layer
+      layer.clear();
+      message(note ?? `The system could not place this step. ${st.text} (find the ${targetLabel(layer.partIndex, st.target_part, st.part_name)} yourself)`);
+    }
+    // for the console's truth panel: a live step also says what kind of placement it is, also when nothing was placed
+    channel.send({ type: 'display', block: b.index, step: st.index, display: d ?? null, confirm_required: !!st.confirm_required,
+      ...(extra.live ? { source: extra.source, live: extra } : {}) });
+    setStatus(`block ${b.index + 1}, step ${stepIdx + 1}/${b.steps.length}`);
   }
 
   function completeStep(by: 'participant' | 'experimenter'): void {
@@ -194,6 +224,7 @@ export async function runMode(root: HTMLElement): Promise<void> {
   function endBlock(): void {
     if (!block) return;
     tel.log('block_end', { block: block.index });
+    showing++;
     layer?.clear();
     message('Block finished. Please take off the headset for a short questionnaire.');
     setStatus(`block ${block.index + 1} done`);
@@ -252,11 +283,7 @@ export async function runMode(root: HTMLElement): Promise<void> {
   });
 
   function rayToParts(ray: THREE.Ray): number | null {
-    if (!parts) return null;
-    const inv = app.objectRoot.matrixWorld.clone().invert();
-    const r = ray.clone().applyMatrix4(inv);
-    const hit = parts.rayPart([r.origin.x, r.origin.y, r.origin.z], [r.direction.x, r.direction.y, r.direction.z], 0.02);
-    return hit ? hit.part : null;
+    return parts ? rayToPart(parts, ray, app.objectRoot.matrixWorld) : null;
   }
 
   // per-frame: gaze AOI, fingertip touches, pose, billboarding, splat sorting

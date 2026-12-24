@@ -1,0 +1,75 @@
+{
+ "format": "cw-task",
+ "version": 1,
+ "id": "espresso-basics",
+ "title": "Espresso machine: seven basic steps",
+ "steps": [
+  {
+   "text": "Remove the water tank",
+   "part": "water_tank"
+  },
+  {
+   "text": "Turn on the power",
+   "part": "power_button"
+  },
+  {
+   "text": "Lock the portafilter in",
+   "part": "portafilter"
+  },
+  {
+   "text": "Press the brew button",
+   "part": "brew_button"
+  },
+  {
+   "text": "Pull out the drip tray",
+   "part": "drip_tray"
+  },
+  {
+   "text": "Swing the steam wand out",
+   "part": "steam_wand"
+  },
+  {
+   "text": "Open the steam knob",
+   "part": "steam_knob"
+  }
+ ],
+ "parts": [
+  {
+   "name": "water_tank",
+   "concept": "tank",
+   "label": "water tank"
+  },
+  {
+   "name": "power_button",
+   "concept": "button",
+   "label": "power button"
+  },
+  {
+   "name": "brew_button",
+   "concept": "button",
+   "label": "brew button"
+  },
+  {
+   "name": "portafilter",
+   "concept": "portafilter",
+   "label": "portafilter"
+  },
+  {
+   "name": "drip_tray",
+   "concept": "tray",
+   "label": "drip tray"
+  },
+  {
+   "name": "steam_wand",
+   "concept": "wand",
+   "label": "steam wand"
+  },
+  {
+   "name": "steam_knob",
+   "concept": "knob",
+   "label": "steam knob"
+  }
+ ],
+ "rule": "DRAFT: the study owner may still change this rule.\nFor each step, click the right spot: the point on THIS machine that a hand touches first to do the step, on the part the step names:\n- a button: the centre of its face\n- a knob that the fingers turn: the middle of its face\n- the portafilter: the middle of its handle\n- the water tank or the drip tray: where it is gripped to pull it out\n- the steam wand: where it is held to swing it\nClick this machine's own part, wherever it is on this machine. Do not copy where the part is on another machine: if the knob is on the side here but on the front of another machine, click it on the side.\nIf this machine has no part for a step, leave that step without a spot and say so under \"Notes about this machine\".\nIf one control does the job of two (one dial for both steam and hot water), click that control and say so in the spot's note (the box under the step, once it has a spot).\nClick inside the part, away from its outline, in a photo that faces it. Then click the same point again in a second photo taken from a clearly different angle.",
+ "notes": "The rule is a draft: whether it picks the right spot is open question 1 of docs/real-capture-improvements.md, for the study owner. Concepts decide which mix-ups count as repeated-part errors: two parts with the same concept are two of a kind. Each concept here is the last word of the part's name, so power_button and brew_button are both \"button\" and swapping them is a repeated-part (semantic) error. Whether they should count as the same kind is open question 2 of docs/real-capture-improvements.md: to separate them, change one \"concept\" below (for example \"power_button\"). Parts a step part can be confused with (every other button and knob, a hot-water control) belong under \"parts\" as well; they are not listed yet, because the seven parts are all that the first run labelled. Add them here, or click them with a \"concept\" in the clicks file."
+}

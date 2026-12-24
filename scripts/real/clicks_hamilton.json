@@ -1,0 +1,178 @@
+{
+ "format": "cw-clicks",
+ "version": 1,
+ "instance": "hamilton-beach",
+ "model": "Hamilton Beach",
+ "task": "espresso-basics",
+ "frame_size": [
+  540,
+  960
+ ],
+ "spots": [
+  {
+   "step": 0,
+   "part": "water_tank",
+   "frame": "05520.png",
+   "px": [
+    225,
+    460
+   ],
+   "check": null
+  },
+  {
+   "step": 1,
+   "part": "power_button",
+   "frame": "07311.png",
+   "px": [
+    176,
+    305
+   ],
+   "check": null
+  },
+  {
+   "step": 2,
+   "part": "portafilter",
+   "frame": "07311.png",
+   "px": [
+    243,
+    470
+   ],
+   "check": null
+  },
+  {
+   "step": 3,
+   "part": "brew_button",
+   "frame": "07311.png",
+   "px": [
+    180,
+    361
+   ],
+   "check": null
+  },
+  {
+   "step": 4,
+   "part": "drip_tray",
+   "frame": "07311.png",
+   "px": [
+    265,
+    585
+   ],
+   "check": null
+  },
+  {
+   "step": 5,
+   "part": "steam_wand",
+   "frame": "07311.png",
+   "px": [
+    418,
+    425
+   ],
+   "check": null
+  },
+  {
+   "step": 6,
+   "part": "steam_knob",
+   "frame": "07311.png",
+   "px": [
+    345,
+    325
+   ],
+   "check": null
+  }
+ ],
+ "parts": [
+  {
+   "name": "water_tank",
+   "clicks": [
+    {
+     "frame": "05520.png",
+     "px": [
+      225,
+      460
+     ],
+     "label": 1
+    }
+   ]
+  },
+  {
+   "name": "power_button",
+   "clicks": [
+    {
+     "frame": "07311.png",
+     "px": [
+      176,
+      305
+     ],
+     "label": 1
+    }
+   ]
+  },
+  {
+   "name": "brew_button",
+   "clicks": [
+    {
+     "frame": "07311.png",
+     "px": [
+      180,
+      361
+     ],
+     "label": 1
+    }
+   ]
+  },
+  {
+   "name": "portafilter",
+   "clicks": [
+    {
+     "frame": "07311.png",
+     "px": [
+      243,
+      470
+     ],
+     "label": 1
+    }
+   ]
+  },
+  {
+   "name": "drip_tray",
+   "clicks": [
+    {
+     "frame": "07311.png",
+     "px": [
+      265,
+      585
+     ],
+     "label": 1
+    }
+   ]
+  },
+  {
+   "name": "steam_wand",
+   "clicks": [
+    {
+     "frame": "07311.png",
+     "px": [
+      418,
+      425
+     ],
+     "label": 1
+    }
+   ]
+  },
+  {
+   "name": "steam_knob",
+   "clicks": [
+    {
+     "frame": "07311.png",
+     "px": [
+      345,
+      325
+     ],
+     "label": 1
+    }
+   ]
+  }
+ ],
+ "hidden": [],
+ "notes": "Clicks made earlier, in the first run: one click on each part, in one photo. Still to do: a second-angle click for every spot, clicks on each part in at least 3 photos, \"not the part\" clicks around the parts, and the other buttons and knobs of this machine. If you find the machine's model number, write it here."
+}

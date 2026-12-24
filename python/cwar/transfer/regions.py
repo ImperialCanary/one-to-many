@@ -74,6 +74,10 @@ def live_regions(labels: np.ndarray, dense: torch.Tensor, camera: Camera | None 
 
     labels: (H,W) 0 = unlabelled, k = segment k. dense: (H,W,D) features. depth: z-depth in metres.
     use_3d puts centroids in world coordinates (needs camera + depth).
+
+    A frame in which nothing was segmented, asked for in 3D with a camera and a depth map, comes back as an
+    empty 3D set (space "3d", centroids (0,3)), not as an empty 2D one: the matcher has to tell "a 3D frame
+    without regions", which still has a canonical model of last resort, from a frame without depth.
     """
     lab = np.asarray(labels)
     n = int(lab.max()) if lab.size else 0
@@ -110,6 +114,9 @@ def live_regions(labels: np.ndarray, dense: torch.Tensor, camera: Camera | None 
             rs.centroids = rs.centroids3d.copy()
             rs.points = rs.points3d
             rs.sizes = np.array([_extent(p) for p in rs.points3d], float)
+    elif use_3d and depth is not None and camera is not None and not len(ids):
+        rs.space, rs.centroids, rs.points = "3d", np.zeros((0, 3)), []
+        rs.centroids3d, rs.points3d = np.zeros((0, 3)), []
     return rs
 
 

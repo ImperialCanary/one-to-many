@@ -17,12 +17,66 @@ from .io.cameras import load_cameras
 from .io.ply import load_gaussians_ply
 from .io.webfmt import save_cwsplat
 from .lifting.lift import LiftConfig, Lifter, View, match_to_ground_truth
+from .lifting.merge import partmap_stamp
 from .lifting.parts import PartMap
 from .util import dump_json, ensure_dir, load_json, log
+
+GT_PART_FILE = "gt_part.npy"  # hand-annotated part labels of a real instance, next to its splat.ply
 
 
 def load_image(path: str | Path) -> np.ndarray:
     return np.asarray(Image.open(path).convert("RGB"))
+
+
+def load_instance_gaussians(instance_dir: str | Path) -> GaussianCloud:
+    """The instance's splat, with ground-truth part labels attached when the instance has any.
+
+    Procedural instances carry ``gt_part`` as an extra property of splat.ply. A real instance gets its labels
+    from hand annotation, which stores them next to the splat as gt_part.npy (one int32 per Gaussian, -1 =
+    unlabelled), so that splat.ply stays the trainer's file byte for byte.
+    """
+    d = Path(instance_dir)
+    g = load_gaussians_ply(d / "splat.ply")
+    side = d / GT_PART_FILE
+    if "gt_part" not in g.extra and side.exists():
+        gp = np.load(side)
+        if gp.shape != (g.n,):
+            raise ValueError(f"{side}: labels of shape {gp.shape}, but splat.ply has {g.n} Gaussians. "
+                             "The annotation was made on another splat: run it again.")
+        g.extra["gt_part"] = gp.astype(np.int32)
+    return g
+
+
+def instance_frame(instance_dir: str | Path, meta: dict | None = None) -> dict:
+    """Whether the instance's frame is a canonical object frame: +Y up, metres, +Z the object's front, origin
+    on the support under the object. Two instances in canonical frames can be compared without an alignment,
+    which is what ``MatchConfig.canonical_frames`` assumes.
+
+    Procedural instances are generated in such a frame. A real capture is in one only when
+    scripts/real/prep_instance.py ran with --normalise, which prep.json records; without it +Z points at the
+    tripod camera and the origin is under the point the cameras looked at. Anything else is not known to be
+    canonical.
+    """
+    d = Path(instance_dir)
+    prep = d / "prep.json"
+    if prep.exists():
+        norm = load_json(prep).get("normalised")
+        out = {"canonical": norm is not None, "source": "prep"}
+        if norm is not None:
+            out["ambiguous"] = bool(norm.get("ambiguous", False))
+        return out
+    if meta is None:
+        meta = load_json(d / "object.json") if (d / "object.json").exists() else {}
+    if "front" in meta and "up" in meta and "params" in meta:
+        return {"canonical": True, "source": "synthetic"}
+    return {"canonical": False, "source": "unknown"}
+
+
+def guidance_file(instance_dir: str | Path, lifted: str = "lifted") -> Path:
+    """The guidance package authored on an instance's part map: guidance.json for lifted/, and
+    guidance.<folder>.json for a part map kept in another folder (a merge written beside lifted/), because
+    anchors refer to part ids and box offsets of one particular map."""
+    return Path(instance_dir) / ("guidance.json" if lifted == "lifted" else f"guidance.{lifted}.json")
 
 
 def split_frames(instance_dir: str | Path, split: str) -> list[dict]:
@@ -165,11 +219,13 @@ def anchor_position(pm: PartMap, g: GaussianCloud | None, anchor: dict, part_id:
 
 
 def author_guidance(instance_dir: str | Path, pm: PartMap | None = None, task: dict | None = None,
-                    out: str | Path | None = None) -> dict:
-    """Build a guidance package for a synthetic reference from its ground-truth task definition.
+                    out: str | Path | None = None, guidance_id: str | None = None) -> dict:
+    """Build a guidance package for a reference from the right spots of its task (object.json, anchors_gt):
+    generated for a procedural reference, marked by hand on a real machine.
 
     This mirrors what an author does in the authoring tool: pick the named part, click the spot.
-    The clicked spot is the ground-truth anchor of the step on this instance.
+    The clicked spot is the ground-truth anchor of the step on this instance. ``guidance_id`` names the
+    package when several references share one task (the default is the task's id).
     """
     from .synth.categories import TASKS
 
@@ -177,7 +233,8 @@ def author_guidance(instance_dir: str | Path, pm: PartMap | None = None, task: d
     meta = load_json(instance_dir / "object.json")
     pm = pm or PartMap.load(instance_dir / "lifted")
     g = load_gaussians_ply(instance_dir / "splat.ply")
-    task = task or TASKS[meta["category"]]
+    # a hand-annotated real instance carries its task (the steps and their parts) in object.json
+    task = task or (meta["task"] if "steps" in meta.get("task", {}) else None) or TASKS[meta["category"]]
     anchors_gt = meta["anchors_gt"]
     anchors, steps = [], []
     for k, st in enumerate(task["steps"]):
@@ -194,9 +251,11 @@ def author_guidance(instance_dir: str | Path, pm: PartMap | None = None, task: d
                   "gt_part_name": st["part"]})
         anchors.append(a)
         steps.append({"id": f"s{k + 1}", "anchor": a["id"], "text": st["text"], "target_part": st["part"]})
-    pkg = {"format": "cw-guidance", "version": 1, "id": task["id"], "title": task["title"],
+    pkg = {"format": "cw-guidance", "version": 1, "id": guidance_id or task["id"], "title": task["title"],
            "category": meta["category"], "reference_instance": f"{meta['category']}/{meta['instance']}",
-           "anchors": anchors, "steps": steps}
+           "anchors": anchors, "steps": steps,
+           "task": task["id"],  # anchor k+1 is step k of this task: what a target's spots are matched by
+           "partmap": partmap_stamp(pm)}  # the part map the anchors' ids and offsets refer to
     dump_json(pkg, out or (instance_dir / "guidance.json"))
     return pkg
 
@@ -211,7 +270,7 @@ def export_web(instance_dir: str | Path, out_dir: str | Path, pm: PartMap | None
     """
     instance_dir = Path(instance_dir)
     out_dir = ensure_dir(out_dir)
-    g = load_gaussians_ply(instance_dir / "splat.ply")
+    g = load_instance_gaussians(instance_dir)
     meta = load_json(instance_dir / "object.json") if (instance_dir / "object.json").exists() else {}
     if use_gt_parts:
         part_of = g.extra["gt_part"].astype(np.int32)
@@ -221,28 +280,77 @@ def export_web(instance_dir: str | Path, out_dir: str | Path, pm: PartMap | None
         pm = pm or PartMap.load(instance_dir / "lifted")
         part_of = pm.gaussian_part
         web = pm.to_web()
+        # ties this export to one part map: a guidance package or a server holding another map can be refused
+        web["partmap_stamp"] = partmap_stamp(pm)
     save_cwsplat(out_dir / "splat.cwsplat", g, part_of, meta={"category": meta.get("category"),
                                                                "instance": meta.get("instance")})
-    # subsampled surface points per part, for touch detection, AOIs and highlights in the runtime
+    # surface samples per part, for the pixel lift and client scoring of live placements, touches, AOIs and
+    # highlights in the runtime
     rng = np.random.default_rng(0)
     pts = {}
     op = g.opacities()
     for p in web["parts"]:
-        idx = np.nonzero((part_of == p["id"]) & (op > 0.3))[0]
-        if len(idx) > 400:
-            idx = rng.choice(idx, 400, replace=False)
+        idx = surface_samples(g.means, np.nonzero((part_of == p["id"]) & (op > 0.3))[0], rng)
         pts[str(p["id"])] = np.round(g.means[idx], 4).tolist()
     web["points"] = pts
+    web["points_voxel_m"] = POINTS_VOXEL_M
     lo, hi = g.bounds()
     web["bounds"] = {"min": lo.tolist(), "max": hi.tolist()}
     web["category"] = meta.get("category")
     web["instance"] = meta.get("instance")
     web["role"] = "target" if use_gt_parts else "reference"
     web["source"] = instance_dir.resolve().as_posix()  # capture folder (lifted descriptors live there)
+    web["frame"] = instance_frame(instance_dir, meta)
+    web["task"] = (meta.get("task") or {}).get("id")
+    # the product model of a real machine (two units of one model share it): which calibration applies to a
+    # reference/target pair depends on whether they are the same model. Procedural instances have none.
+    web["model"] = meta.get("model")
+    if use_gt_parts and meta.get("anchors_gt"):
+        # The right spot of each task step on this instance: generated for procedural objects, marked by hand on
+        # a real machine. A live placement is scored against it. "step" counts from 0, like the task's steps.
+        web["spots"] = [{"step": int(a["step"]), "part": a.get("part"), "part_id": int(a["part_id"]),
+                         "position": [float(x) for x in a["position"]]}
+                        for a in meta["anchors_gt"] if a.get("part_id") is not None and a.get("position") is not None]
     if "anchors_gt" in meta:
         web["landmarks"] = default_landmarks(web)
     dump_json(web, out_dir / "partmap.json", indent=None)
     return web
+
+
+POINTS_VOXEL_M = 0.004  # one exported surface sample per occupied voxel of this size
+POINTS_MIN = 400  # a part with fewer voxels keeps up to this many of its own Gaussians, as exports always did
+POINTS_CAP = 20000  # most samples of one part: beyond it the voxel grows until the part fits
+
+
+def surface_samples(means: np.ndarray, idx: np.ndarray, rng: np.random.Generator, voxel_m: float = POINTS_VOXEL_M,
+                    n_min: int = POINTS_MIN, cap: int = POINTS_CAP) -> np.ndarray:
+    """The exported samples of one part (indices into ``means``): one Gaussian per occupied voxel.
+
+    The runtime lifts a pixel onto the part map along the camera ray, taking the front-most sample in a cylinder
+    whose radius is the part's sample spacing, clamped to 4 to 15 mm (LIFT_RADII_M in web/src/lib/partmap.ts).
+    With a fixed 400 random samples a large part (a machine's body) had them 5 to 6 mm apart, so the ray passed
+    between them and landed on a part behind it. One sample per occupied voxel keeps them within about
+    ``voxel_m`` of each other wherever the part's Gaussians are at least that dense (a median spacing of 2.4 to
+    3 mm on the real machines), however large the part, up to ``cap`` samples, beyond which the voxel grows;
+    where the Gaussians lie further apart (the procedural cabinet's panels, 7.5 to 12 mm), so do the samples.
+    A small part keeps up to ``n_min`` of its Gaussians: a thin part (a steam wand) with fewer voxels than that
+    keeps one Gaussian per voxel and random others on top, so it has no holes that its voxels would have filled.
+    """
+    idx = np.asarray(idx)
+    if len(idx) == 0:
+        return idx
+    order = idx[rng.permutation(len(idx))]  # which Gaussian of a voxel is kept: random, reproducible
+    v = voxel_m
+    while True:
+        _, first = np.unique(np.floor(means[order] / v).astype(np.int64), axis=0, return_index=True)
+        if len(first) <= cap:
+            break
+        v *= 1.25
+    sel = order[np.sort(first)]
+    more = min(len(idx), n_min) - len(sel)
+    if more > 0:
+        sel = np.r_[sel, rng.choice(np.setdiff1d(idx, sel), more, replace=False)]
+    return sel
 
 
 def gt_partmap_web(g: GaussianCloud, part_of: np.ndarray, table: list[dict]) -> dict:

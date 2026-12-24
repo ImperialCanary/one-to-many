@@ -12,8 +12,23 @@ where T is a reference->live geometric model fitted by RANSAC on appearance cand
 live object scale. A joint assignment is found by spectral matching (leading eigenvector of
 diag(U) + M, greedy one-to-one discretisation). Each part's confidence is a softmax over its
 candidates *and* a "not visible" option, using context scores against the joint assignment.
-That probability is what the runtime shows; temperature and the null score are calibrated on the
-pair dataset (see ``calibrate``).
+Temperature and the null score are calibrated on the pair dataset (see ``calibrate``).
+
+Between two 3D frames T is a turn about the vertical plus a shift at scale 1 (``geometry_3d``), because
+every instance frame is upright and in metres. When both frames are canonical object frames
+(``canonical_frames``) the identity competes with the RANSAC samples and is the model of last resort.
+
+A fitted model is accepted on its support, in two tests. It needs ``min_inliers`` one-to-one inliers:
+distinct reference parts on distinct live regions. Between two 3D frames it must also score
+``chance_margin`` times what the same fit reaches when the live positions are shuffled
+(``geometry.chance_fit``): a scan lifted into 200 pieces against a frame of 22 segments gives a model
+fitted to nothing 5 to 12 one-to-one inliers, so no fixed count separates an alignment from chance there.
+With canonical frames a sampled model must in addition beat the canonical one by ``canonical_margin``.
+
+Two numbers are kept apart for a part without a segment: ``p_not_visible`` is the matcher's probability of
+"not visible"; the confidence of the geometry-fallback placement made for it is ``fallback_hit_rate``, the
+measured rate at which such placements are right (see ``placement.place_anchors``). The first real run
+showed the former as the latter, and it carried no signal (docs/real-capture-improvements.md, cause 5).
 """
 from __future__ import annotations
 
@@ -21,7 +36,7 @@ from dataclasses import dataclass, field, replace
 
 import numpy as np
 
-from .geometry import Model, model_kind, ransac
+from .geometry import Model, chance_fit, identity_model, model_kind, one_to_one_inliers, ransac_fit
 from .regions import RegionSet
 
 
@@ -42,8 +57,32 @@ class MatchConfig:
     one_to_one: bool = True
     ransac_iters: int = 400
     ransac_thresh: float = 0.15
-    min_inliers: int = 4
+    min_inliers: int = 4  # one-to-one inliers: distinct reference parts on distinct live regions
     seed: int = 0
+    # 3D -> 3D model: "upright" (yaw + shift, scale 1) | "similarity" (legacy: free rotation and scale)
+    geometry_3d: str = "upright"
+    up_axis: tuple = (0.0, 1.0, 0.0)
+    # True when the reference frame and the live 3D frame are both canonical object frames (upright, metres,
+    # same origin and front convention). Then the identity competes as a hypothesis and is the model of last resort.
+    canonical_frames: bool = False
+    # with canonical_frames, a fitted model turning further than this from the canonical one is not accepted
+    # (its yaw; for geometry_3d="similarity" also its tilt, unless max_tilt_deg says otherwise)
+    canonical_max_yaw_deg: float = 45.0
+    # measured rate at which a geometry-fallback placement is correct (synthetic calibration split; re-fit on real pairs)
+    fallback_hit_rate: float = 0.07
+    # "hit_rate" | "not_visible" (legacy: report P(not visible); kept only to reproduce earlier results)
+    fallback_confidence: str = "hit_rate"
+    # plausibility limits for geometry_3d="similarity" (tilt off the up axis, (min, max) scale); None = the legacy free fit
+    # (with canonical_frames the tilt is measured relative to the canonical model)
+    max_tilt_deg: float | None = None
+    scale_bounds: tuple | None = None
+    # a fitted 3D -> 3D model must score more than this many times what the same fit reaches on shuffled live positions
+    # (``geometry.chance_fit``): clearly more than chance support. 0 = no such test, as in the first version.
+    # 1.5 comes from toy scenes (python/tests/test_transfer_core.py); re-fit on real pairs.
+    chance_margin: float = 1.5
+    # with canonical_frames, a sampled model replaces the canonical one only if it scores more than this many times
+    # as much: the canonical frame is prior knowledge, a sample is the best of hundreds of tries. 1 = any higher score.
+    canonical_margin: float = 1.5
 
     @staticmethod
     def appearance_only(**kw) -> "MatchConfig":
@@ -73,21 +112,72 @@ class Candidate:
 @dataclass
 class MatchResult:
     assigned: np.ndarray  # (R_ref,) live index or -1
-    confidence: np.ndarray  # (R_ref,)
+    confidence: np.ndarray  # (R_ref,) probability of the assigned option; for an unassigned part: P(not visible)
     candidates: list[list[Candidate]]  # per reference region, sorted by probability (includes -1)
     model: Model | None
-    n_inliers: int
+    n_inliers: int  # one-to-one inliers of ``model``, or of the best fit when it had too few to be accepted
     scale: float
     appearance: np.ndarray  # (R_ref, R_live) cosine similarity
     predicted: np.ndarray | None  # (R_ref, d) model-predicted live positions of reference centroids
     config: MatchConfig = field(default_factory=MatchConfig)
+    p_not_visible: np.ndarray | None = None  # (R_ref,) probability of each part's "not visible" option
+    model_source: str = "none"  # "ransac" (a sample) | "canonical" (the canonical model, or refined from it) | "none"
+    support: float = 0.0  # robust score of the best fit, accepted or not (weight x closeness over its one-to-one inliers)
+    chance_support: float | None = None  # the same on shuffled live positions; None when the chance test did not run
+
+    def __post_init__(self) -> None:
+        if self.p_not_visible is None:
+            self.p_not_visible = np.array([next((c.prob for c in opts if c.live < 0), 0.0) for opts in self.candidates],
+                                          float)
 
     def probabilities(self, r: int) -> list[tuple[int, float]]:
         return [(c.live, c.prob) for c in self.candidates[r]]
 
 
+class FeatureMismatch(ValueError):
+    """The part descriptors of a reference and the feature extractor in use do not go together."""
+
+
+def check_features(n_ref: int, extractor, machine: str, lifted_with: dict | None = None,
+                   can_choose: bool = True) -> None:
+    """Raise FeatureMismatch, in one line that says what to do, when the part descriptors of a reference
+    (``n_ref`` numbers each) are not what ``extractor`` gives (its ``dim``; an extractor object or its info).
+
+    A reference lifted with one extractor and matched with another otherwise fails in the first matrix
+    product, deep inside the matching and after the frame was segmented. Callers that know the extractor
+    before they look at a frame (``cwar eval``, ``cwar eval-pairs``, the transfer service) ask here first.
+    ``machine`` names the reference in the message, ``lifted_with`` is the part map's own record of its
+    extractor (``PartMap.feature``), and ``can_choose`` says whether the caller has a --features option.
+    Only the number of values is compared: two extractors of one size are not told apart here.
+    """
+    if isinstance(extractor, dict):
+        info = extractor
+    else:
+        info = extractor.info() if callable(getattr(extractor, "info", None)) else {}
+        info = {"name": getattr(extractor, "name", None), "dim": getattr(extractor, "dim", None), **info}
+    dim = info.get("dim")
+    if not dim or not n_ref or int(dim) == int(n_ref):
+        return
+    # what --features takes: the model's short name where there is one (dinov2-small, dinov2-base), else the name
+    option = lambda i: str(i.get("model") or i.get("name") or "").split("/")[-1]  # noqa: E731
+    was, now = option(lifted_with or {}), option(info)
+    again = f"lift it again with the features in use (cwar lift --features {now})" if now \
+        else "lift it again with the features in use"
+    now = now or "the extractor in use"
+    other = (f", or run with the features it was lifted with (--features {was})" if was
+             else ", or run with the features it was lifted with") if can_choose else ""
+    raise FeatureMismatch(f"{machine} was lifted with other features than the ones in use: its part descriptors have "
+                          f"{int(n_ref)} numbers{f' ({was})' if was else ''}, {now} gives {int(dim)}; {again}{other}")
+
+
 def appearance_similarity(ref: RegionSet, live: RegionSet) -> np.ndarray:
     D = live.descriptors
+    if len(D) and len(ref.descriptors) and ref.descriptors.shape[1] != D.shape[1]:
+        # callers check before a frame is read (``check_features``); this is the net under the ones that do not
+        raise FeatureMismatch(f"the reference was lifted with other features than the ones in use: its part "
+                              f"descriptors have {ref.descriptors.shape[1]} numbers, the live regions have "
+                              f"{D.shape[1]}; lift the reference again with the features in use, or run with the "
+                              f"features it was lifted with")
     S = ref.descriptors @ D.T
     if ref.view_descriptors:
         for r, V in enumerate(ref.view_descriptors):
@@ -103,33 +193,100 @@ def _robust_scale(pts: np.ndarray) -> float:
     return float(max(2.0 * np.median(np.linalg.norm(pts - med, axis=1)), 1e-6))
 
 
-def match(ref: RegionSet, live: RegionSet, cfg: MatchConfig | None = None) -> MatchResult:
+THRESH_SCALE_FLOOR = 0.25  # 3D -> 3D: least inlier-threshold scale, as a share of the reference layout's spread
+
+
+def as_3d_frame(live: RegionSet) -> RegionSet:
+    """A live set without any region, marked as the 3D frame it was asked for; any other set unchanged.
+
+    ``live_regions(..., use_3d=True)`` returns a frame in which nothing was segmented as an empty 2D set,
+    and ``match`` cannot tell that from a frame without depth: it then has no canonical model of last resort
+    and nothing is placed. A caller that asked for 3D regions passes the result through here.
+    """
+    if len(live) or live.space == "3d":
+        return live
+    return replace(live, space="3d", centroids=np.zeros((0, 3)), points=[])
+
+
+def _canonical_model(ref: RegionSet, live: RegionSet, cfg: MatchConfig, canonical: Model | None) -> Model | None:
+    """The canonical-frame hypothesis, when it applies: geometry on, both spaces 3D, canonical_frames set."""
+    if not (cfg.canonical_frames and cfg.use_geometry and ref.space == "3d" and live.space == "3d"):
+        return None
+    return canonical if canonical is not None else identity_model()
+
+
+def match(ref: RegionSet, live: RegionSet, cfg: MatchConfig | None = None, canonical: Model | None = None) -> MatchResult:
+    """Match reference parts to live regions.
+
+    canonical: with ``cfg.canonical_frames``, the reference -> live model the canonical frames imply. The
+    default is the identity: live coordinates are the target's object frame. A caller whose live 3D frame is
+    an upright world frame passes the object -> world pose instead; ``canonical_max_yaw_deg`` is then measured
+    relative to it. Ignored without ``canonical_frames``, and for 2D live regions.
+
+    A live set without regions gets the canonical model only if it is marked as a 3D frame, which
+    ``live_regions`` does not do for an empty frame: pass its result through ``as_3d_frame``.
+
+    The result carries ``support`` (robust score of the best fit) and, when the chance test ran,
+    ``chance_support``: their ratio against ``chance_margin`` says how clear the decision was.
+    """
     cfg = cfg or MatchConfig()
     Rr, Rl = len(ref), len(live)
     S = appearance_similarity(ref, live) if Rl else np.zeros((Rr, 0))
+    canon = _canonical_model(ref, live, cfg, canonical)
     if Rl == 0:
+        # nothing was segmented: every part is "not visible". With canonical frames the reference position is
+        # still a meaningful place to point at, so the model of last resort is returned for the fallback.
         cands = [[Candidate(-1, 0.0, 1.0)] for _ in range(Rr)]
-        return MatchResult(np.full(Rr, -1), np.ones(Rr), cands, None, 0, 1.0, S, None, cfg)
+        if canon is None:
+            return MatchResult(np.full(Rr, -1), np.ones(Rr), cands, None, 0, 1.0, S, None, cfg)
+        pred = canon(ref.centroids)
+        return MatchResult(np.full(Rr, -1), np.ones(Rr), cands, canon, 0, _robust_scale(pred), S, pred, cfg,
+                           model_source="canonical")
     Sn = np.clip((S - cfg.app_floor) / (1.0 - cfg.app_floor), 0.0, 1.0)
     rng = np.random.default_rng(cfg.seed)
     k = min(cfg.topk, Rl)
     top = np.argsort(-S, axis=1)[:, :k]
 
-    model, n_inl, pred = None, 0, None
+    model, n_inl, pred, source = None, 0, None, "none"
+    support, chance = 0.0, None
+    both_3d = ref.space == "3d" and live.space == "3d"
     L = _robust_scale(live.centroids[top[:, 0]])
+    if both_3d:
+        # L is the spread of the live regions the reference parts look like, each counted once per part. When
+        # most parts look like the same region it collapses, and the inlier threshold with it; between two
+        # frames in metres the reference layout bounds it from below.
+        L = max(L, THRESH_SCALE_FLOOR * _robust_scale(ref.centroids))
     if cfg.use_geometry:
-        kind = model_kind(ref.space, live.space)
+        kind = model_kind(ref.space, live.space, cfg.geometry_3d)
         cr = np.repeat(np.arange(Rr), k)
         cl = top.ravel()
         w = Sn[cr, cl]
         ok = w > 0
         cr, cl, w = cr[ok], cl[ok], w[ok]
+        src, dst, thresh = ref.centroids[cr], live.centroids[cl], cfg.ransac_thresh * L
         if len(cr):
-            model, inl = ransac(kind, ref.centroids[cr], live.centroids[cl], w, cr, cfg.ransac_thresh * L,
-                                cfg.ransac_iters, rng, live_groups=cl)
-            n_inl = len(np.unique(cr[inl])) if model is not None else 0
-            if model is not None and n_inl < cfg.min_inliers:
-                model = None
+            max_tilt = cfg.max_tilt_deg if both_3d else None
+            if canon is not None and max_tilt is None and kind != "upright3d":
+                max_tilt = cfg.canonical_max_yaw_deg  # canonical frames are upright: a free rotation may not tip over either
+            limits = dict(up=cfg.up_axis, max_tilt_deg=max_tilt, scale_bounds=cfg.scale_bounds if both_3d else None,
+                          max_yaw_deg=None if canon is None else cfg.canonical_max_yaw_deg, yaw_reference=canon)
+            fit = ransac_fit(kind, src, dst, w, cr, thresh, cfg.ransac_iters, rng, live_groups=cl,
+                             hypotheses=None if canon is None else [canon],
+                             hypothesis_margin=1.0 if canon is None else cfg.canonical_margin, **limits)
+            # support = one-to-one inliers. Counting reference parts alone never rejects a model when there
+            # are ten times more reference parts than live regions: they pile onto the same few regions.
+            n_inl, support = fit.n_inliers, fit.score
+            accept = fit.model is not None and n_inl >= cfg.min_inliers
+            if accept and both_3d and cfg.chance_margin > 0:
+                # a count alone does not reject either: with 200 parts against 22 regions a fit to shuffled
+                # positions finds 5 to 12 one-to-one inliers. The fit has to beat that fit, on the same score.
+                chance = chance_fit(kind, src, dst, w, cr, thresh, cfg.ransac_iters, rng, live_groups=cl, **limits).score
+                accept = support > cfg.chance_margin * chance
+            if accept:
+                model, source = fit.model, "canonical" if fit.source == "hypothesis" else "ransac"
+        if model is None and canon is not None:
+            model, source = canon, "canonical"
+            n_inl = len(one_to_one_inliers(canon, src, dst, w, cr, thresh, live_groups=cl))
         if model is not None:
             pred = model(ref.centroids)
             L = _robust_scale(pred)
@@ -208,7 +365,8 @@ def match(ref: RegionSet, live: RegionSet, cfg: MatchConfig | None = None) -> Ma
 
     candidates = _probabilities(Rr, nodes_r, nodes_a, scores, cfg, smax)
     assigned, conf = _resolve(candidates, cfg.one_to_one)
-    return MatchResult(assigned, conf, candidates, model, n_inl, L, S, pred, cfg)
+    return MatchResult(assigned, conf, candidates, model, n_inl, L, S, pred, cfg, model_source=source,
+                       support=support, chance_support=chance)
 
 
 def _probabilities(Rr, nodes_r, nodes_a, scores, cfg: MatchConfig, smax: float) -> list[list[Candidate]]:
@@ -249,7 +407,9 @@ def _resolve(candidates: list[list[Candidate]], one_to_one: bool) -> tuple[np.nd
 
 
 def rescore(res: MatchResult, temperature: float, null_frac: float) -> MatchResult:
-    """Recompute probabilities with a different temperature / null score (for calibration)."""
+    """Recompute probabilities with a different temperature / null score (for calibration).
+
+    The model, its inlier count and its source are carried over; ``p_not_visible`` is recomputed."""
     cfg = replace(res.config, temperature=temperature, null_frac=null_frac)
     smax = cfg.max_score(res.model is not None)
     T = max(temperature * smax, 1e-6)
@@ -264,7 +424,8 @@ def rescore(res: MatchResult, temperature: float, null_frac: float) -> MatchResu
         new.sort(key=lambda c: -c.prob)
         cands.append(new)
     assigned, conf = _resolve(cands, cfg.one_to_one)
-    return MatchResult(assigned, conf, cands, res.model, res.n_inliers, res.scale, res.appearance, res.predicted, cfg)
+    return MatchResult(assigned, conf, cands, res.model, res.n_inliers, res.scale, res.appearance, res.predicted, cfg,
+                       model_source=res.model_source, support=res.support, chance_support=res.chance_support)
 
 
 def calibrate(results: list[tuple[MatchResult, dict[int, int]]], temps=None, nulls=None) -> tuple[float, float, float]:

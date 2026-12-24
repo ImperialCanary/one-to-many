@@ -116,6 +116,60 @@ def test_live_transfer_endpoint_scores_placements(client, tiny_data):
     assert any(p.get("placement_purity") is not None for p in scored)
 
 
+def test_live_transfer_response_is_what_the_web_app_reads(client, tiny_data, monkeypatch):
+    """The response of POST /api/transfer as the runtime uses it: where the matching ran, whether the canonical
+    frame was used, the confirm flag, and candidates in display order (python/tests/test_transfer_service.py
+    tests each of these in depth)."""
+    import numpy as np
+
+    monkeypatch.delenv("CWAR_TRANSFER_METHOD", raising=False)
+
+    from cwar.io.cameras import load_cameras
+    from cwar.perception.features import HandcraftedFeatures
+    from cwar.perception.masks import relabel
+    from cwar.synth.dataset import load_depth_png, load_label_png
+
+    live = tiny_data["target"] / "live"
+    cam = load_cameras(live / "cameras.json")[0]
+    gt = load_label_png(live / "gt" / f"{cam.name}.png")
+    service = client.app.state.transfer
+    service.extractor = HandcraftedFeatures(device="cpu")
+    service.segmenter = lambda img: relabel(gt)
+    depth = np.nan_to_num(load_depth_png(live / "depth" / f"{cam.name}.png")).astype(np.float32)
+    files = {"image": ("f.png", (live / "rgb" / f"{cam.name}.png").read_bytes(), "image/png"),
+             "depth": ("d.f32", depth.tobytes(), "application/octet-stream")}
+    form = {"camera": json.dumps(cam.to_dict()), "reference": "cabinet/ref", "guidance": tiny_data["guidance"]["id"]}
+    r = client.post("/api/transfer", files=files, data={**form, "target": "cabinet/t1"})
+    assert r.status_code == 200, r.text
+    out = r.json()
+    # no method was sent and CWAR_TRANSFER_METHOD is not set: the kind of the pair chooses, hybrid on a different model
+    assert (out["method"], out["method_requested"], out["method_source"], out["method_fallback"]) == \
+        ("hybrid", None, "pair_kind", None)
+    assert out["frame"] == "object"
+    assert (out["canonical"], out["canonical_reason"]) == (True, "both frames canonical"), "two procedural instances"
+    assert out["model_source"] in ("ransac", "canonical") and out["fallback_hit_rate"] == 0.07
+    assert {"support", "chance_support", "n_segments", "n_inliers", "model"} <= set(out)
+    assert out["calibration"]["file"] is None and out["calibration"]["pair_kind"] == "different_model"
+    for p in out["placements"]:
+        assert p["truth_source"] == "spot", "the guidance package and the target name the same task"
+        placed = p["xyz_object"] is not None
+        assert p["confirm_required"] is (placed and (p["source"] != "match" or p["confidence"] < 0.6))
+        assert [bool(c.get("placed")) for c in p["candidates"]] == ([True] + [False] * (len(p["candidates"]) - 1) if placed else
+                                                                    [False] * len(p["candidates"]))
+        if placed:
+            assert p["candidates"][0]["xyz_object"] == p["xyz_object"] and p["xyz"] == p["xyz_object"]
+            assert (p["true_rank"] == 1) == (p["landed_part"] == p["target_part"])
+    # without a target nothing is known about the frame the camera is in, and nothing is scored
+    bare = client.post("/api/transfer", files=files, data=form).json()
+    assert (bare["canonical"], bare["canonical_reason"]) == (False, "no target given")
+    assert all("error_class" not in p and "confirm_required" in p for p in bare["placements"])
+    assert client.post("/api/transfer", files=files, data={**form, "canonical": "sometimes"}).status_code == 400
+    assert client.post("/api/transfer", files=files, data={**form, "method": "magic"}).status_code == 400
+    # a method that was asked for runs, and the response says that it was asked for
+    asked = client.post("/api/transfer", files=files, data={**form, "target": "cabinet/t1", "method": "parts"}).json()
+    assert (asked["method"], asked["method_requested"], asked["method_source"]) == ("parts", "parts", "request")
+
+
 def test_live_blocks_in_plans(client, tiny_data):
     gid = tiny_data["guidance"]["id"]
     cfg = {"title": "live pilot", "factor": "anchoring", "conditions": ["live", "correct"], "tasks": [f"{gid}@cabinet/t1"],

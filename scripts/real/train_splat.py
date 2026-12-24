@@ -4,8 +4,20 @@ Usage: train_splat.py CLIP_ROOT OUT_DIR --walk-from SECONDS --fps FPS [--iters 1
 Writes OUT_DIR/splat.ply (INRIA layout, COLMAP world frame), OUT_DIR/views.json (the training views: name,
 world-to-camera R and t, fx fy cx cy, width, height, in COLMAP's convention), OUT_DIR/rgb/<name>.png (the
 downscaled images) and OUT_DIR/train_log.json. Only the walk is used: during the steps the machine is being
-taken apart, which a static splat cannot represent."""
-import argparse, json, math, time
+taken apart, which a static splat cannot represent.
+
+Held-out views (off by default): --holdout-every N keeps every Nth walk view out of the optimisation, and
+--heldout-frames a,b,c does the same for the listed frame stems, which may be from before the walk (tripod
+frames at rest, frames with step parts hidden). --train-frames a,b keeps the listed walk frames in training
+whatever N is: give the frames the labels and the steps were clicked on (name_parts.py and author_steps.py read
+them from train/), since every Nth may otherwise take them. Held-out views are still written to views.json and
+rgb/; every view then carries "split": "train" or "heldout", and train_log.json reports the PSNR on the held-out
+views. Without these flags views.json is what it always was (no "split" key). Flags that would hold out nothing
+(--train-frames alone, an N larger than the walk) are refused before training starts.
+
+Train held-out runs into a folder of their own (say work/splat-heldout, then prep_instance.py --splat-dir) to
+keep the splat in work/splat that the saved results were made from."""
+import argparse, json, math, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -16,11 +28,17 @@ from PIL import Image
 from gsplat import rasterization
 from gsplat.strategy import DefaultStrategy
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'python'))
+from cwar.capture.instance import HELDOUT, TRAIN, splits_from_flags, views_by_split  # noqa: E402
+
 ap = argparse.ArgumentParser()
 ap.add_argument('clip_root'); ap.add_argument('out_dir')
 ap.add_argument('--walk-from', type=float, required=True); ap.add_argument('--fps', type=float, required=True)
 ap.add_argument('--iters', type=int, default=15000); ap.add_argument('--down', type=int, default=4)
 ap.add_argument('--sh', type=int, default=3); ap.add_argument('--seed', type=int, default=0)
+ap.add_argument('--holdout-every', type=int, default=0, help='hold out every Nth walk view (0: none)')
+ap.add_argument('--heldout-frames', default='', help='frame stems to hold out, comma-separated; may be before the walk')
+ap.add_argument('--train-frames', default='', help='walk frame stems that must stay training views, comma-separated')
 a = ap.parse_args()
 torch.manual_seed(a.seed); np.random.seed(a.seed)
 dev = 'cuda'
@@ -29,12 +47,19 @@ root, out = Path(a.clip_root), Path(a.out_dir)
 sfm = json.loads((root / 'work' / 'sfm.json').read_text())
 rec = pycolmap.Reconstruction(str(root / 'work' / 'sfm' / 'sparse' / str(sfm['main_model'])))
 
-# ---- views: registered walk frames
+# ---- views: registered walk frames (plus listed held-out frames, which may be from before the walk)
+reg_ids = sorted(rec.reg_image_ids())
+stems = [Path(rec.image(iid).name.replace('\\', '/').split('/')[-1]).stem for iid in reg_ids]
+try:
+    splits, split_report = splits_from_flags(stems, a.fps, a.walk_from, a.holdout_every, a.heldout_frames, a.train_frames)
+except ValueError as e:
+    ap.error(str(e))
+use_splits = split_report is not None           # only with the new flags: views.json then says which view is which
 views, imgs = [], []
-for iid in sorted(rec.reg_image_ids()):
+for iid in reg_ids:
     im = rec.image(iid)
     name = im.name.replace('\\', '/').split('/')[-1]
-    if int(Path(name).stem) / a.fps < a.walk_from:
+    if Path(name).stem not in splits:           # without the flags: exactly the frames before the walk
         continue
     cam = rec.cameras[im.camera_id]
     T = im.cam_from_world() if callable(getattr(im, 'cam_from_world', None)) else im.cam_from_world
@@ -47,12 +72,22 @@ for iid in sorted(rec.reg_image_ids()):
     imgs.append(torch.from_numpy(np.asarray(pil)).float() / 255.0)
     views.append({'name': Path(name).stem, 'R': R.tolist(), 't': t.tolist(), 'fx': f * s, 'fy': f * s,
                   'cx': (cx + 0.5) * s - 0.5, 'cy': (cy + 0.5) * s - 0.5, 'width': W, 'height': H})
+    if use_splits:
+        views[-1]['split'] = splits[Path(name).stem]
 assert views, 'no walk frames registered'
 (out / 'views.json').write_text(json.dumps({'convention': 'COLMAP world-to-camera: x_cam = R x_world + t; '
                                             'pinhole fx fy cx cy in pixels of the downscaled image',
                                             'clip': root.name, 'walk_from_s': a.walk_from, 'down': a.down,
+                                            **({'splits': split_report} if use_splits else {}),
                                             'views': views}, indent=1))
+# held-out views leave here: everything below, up to the held-out PSNR at the end, sees training views only
+by_split = views_by_split(views)                # None when nothing is held out
+held = [(views[i], imgs[i]) for i in by_split[HELDOUT]] if by_split else []
+if by_split:
+    views, imgs = [views[i] for i in by_split[TRAIN]], [imgs[i] for i in by_split[TRAIN]]
 print(f'{len(views)} walk views at {views[0]["width"]}x{views[0]["height"]}', flush=True)
+if use_splits:
+    print(f'{len(held)} more views held out: {" ".join(v["name"] for v, _ in held)}', flush=True)
 gt = torch.stack(imgs).to(dev)                                   # [V,H,W,3]
 viewmats = torch.zeros(len(views), 4, 4, device=dev)
 for i, v in enumerate(views):
@@ -141,5 +176,27 @@ with torch.no_grad():
 summary = {'clip': root.name, 'views': len(views), 'resolution': [W, H], 'iters': a.iters, 'gaussians': n,
            'psnr_train_mean': round(float(np.mean(psnrs)), 2), 'psnr_train_min': round(float(np.min(psnrs)), 2),
            'secs': round(time.time() - t0, 1), 'max_mem_gb': round(torch.cuda.max_memory_allocated() / 2 ** 30, 2), 'log': log}
+if use_splits:
+    summary['splits'] = split_report
+if held:
+    # After the PLY is saved and inside a try: a slip here must not cost a finished training run. Frames from
+    # before the walk can show hands or a machine in another state, so their PSNR is listed apart from the walk's.
+    try:
+        with torch.no_grad():
+            hp = {}
+            for v, im in held:
+                vm = torch.zeros(1, 4, 4, device=dev)
+                vm[0, :3, :3] = torch.tensor(v['R']); vm[0, :3, 3] = torch.tensor(v['t']); vm[0, 3, 3] = 1
+                K = torch.tensor([[[v['fx'], 0, v['cx']], [0, v['fy'], v['cy']], [0, 0, 1]]], device=dev, dtype=torch.float32)
+                r, _a, _ = rasterization(params['means'], F.normalize(params['quats'], dim=-1), torch.exp(params['scales']),
+                                         torch.sigmoid(params['opacities']), colors, vm, K, v['width'], v['height'], sh_degree=a.sh)
+                hp[v['name']] = round(-10 * math.log10(float(((r[0].clamp(0, 1) - im.to(dev)) ** 2).mean()) + 1e-12), 2)
+        walk_p = [hp[k] for k in split_report['heldout_walk'] if k in hp]
+        summary.update({'heldout_views': len(hp), 'psnr_heldout': hp,
+                        'psnr_heldout_walk_mean': round(float(np.mean(walk_p)), 2) if walk_p else None,
+                        'psnr_heldout_walk_min': round(float(np.min(walk_p)), 2) if walk_p else None})
+    except Exception as e:  # noqa: BLE001
+        summary['psnr_heldout_error'] = repr(e)
+        print(f'WARNING: the held-out PSNR failed ({e!r}); the splat and views.json are complete', file=sys.stderr, flush=True)
 (out / 'train_log.json').write_text(json.dumps(summary, indent=1))
 print({k: v for k, v in summary.items() if k != 'log'}, flush=True)

@@ -2,7 +2,10 @@
 // observed behaviour (wrong-part actions, verbal detections, recoveries) and launches questionnaires.
 
 import { api, Channel, params, type Message } from '../lib/api';
-import type { PlanStep, SessionPlan, TelemetryEvent } from '../lib/types';
+import { liveSummary } from '../lib/placement';
+import type { LiveInfo, PlanStep, SessionPlan, TelemetryEvent } from '../lib/types';
+
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 interface StudyInfo {
   id: string;
@@ -59,7 +62,9 @@ export async function consoleMode(root: HTMLElement): Promise<void> {
   const $ = (id: string) => root.querySelector<HTMLElement>(`#${id}`)!;
   const ch = new Channel(sid, 'console');
   let state: { block: number | null; step: number; status: string } = { block: null, step: -1, status: '' };
-  const liveDisplays = new Map<string, PlanStep['display']>();
+  const liveDisplays = new Map<string, PlanStep['display'] | null>(); // what the runtime showed; null = nothing
+  const liveConfirms = new Map<string, boolean>();
+  const liveInfos = new Map<string, LiveInfo>(); // what the runtime said about the placement of a live step
   const send = (cmd: string, extra: Record<string, unknown> = {}) => ch.send({ type: 'command', cmd, ...extra });
   const code = (c: string, text = '') => {
     const ev = { t: Date.now(), src: 'console', type: 'code', code: c, text, block: state.block, step: state.step };
@@ -92,17 +97,25 @@ export async function consoleMode(root: HTMLElement): Promise<void> {
     }
     const st = plan.blocks[state.block].steps[state.step];
     if (!st) return;
-    const d = st.display ?? liveDisplays.get(`${state.block}:${state.step}`);
+    const key = `${state.block}:${state.step}`;
+    const d = st.display ?? liveDisplays.get(key) ?? null;
+    const info = liveInfos.get(key) ?? (d?.source ? { source: d.source, p_not_visible: d.p_not_visible } : null);
+    // which kind of placement the pipeline made (matched part, geometry fallback, dense spot match, nothing placed)
+    const live = info ? liveSummary(info, d).map((line) => `<div>${esc(line)}</div>`).join('') : '';
     if (!d) {
-      $('truth').innerHTML = `<div><strong>${st.text}</strong></div><div>live step: the pipeline is placing the anchor...</div>`;
+      // the runtime reports every step it shows, also one for which nothing could be placed
+      $('truth').innerHTML = `<div><strong>${st.text}</strong></div>${liveDisplays.has(key)
+        ? `<div>true part: <code>${esc(liveInfos.get(key)?.target_name ?? st.part_name)}</code> - nothing displayed</div>${live}`
+        : '<div>live step: the pipeline is placing the anchor...</div>'}`;
       return;
     }
     $('truth').innerHTML = `
       <div><strong>${st.text}</strong></div>
       <div>true part: <code>${d.target_name}</code> - displayed on: <code>${d.displayed_name}</code></div>
       <div>manipulation: <span class="tag ${d.error_class}">${d.kind}</span>
-        ${d.offset_m > 0 ? `offset ${(d.offset_m * 100).toFixed(1)} cm` : ''} - shown confidence ${(d.confidence * 100).toFixed(0)}%
-        ${st.confirm_required ? ' - confirm prompt' : ''}</div>`;
+        ${d.offset_m != null && d.offset_m > 0 ? `offset ${(d.offset_m * 100).toFixed(1)} cm` : ''} - shown confidence ${(d.confidence * 100).toFixed(0)}%
+        ${st.confirm_required || liveConfirms.get(key) ? ' - confirm prompt' : ''}</div>
+      ${live}`;
   }
 
   function logEvent(e: TelemetryEvent): void {
@@ -135,8 +148,15 @@ export async function consoleMode(root: HTMLElement): Promise<void> {
       $('state').textContent = state.status;
       renderBlocks();
       renderTruth();
-    } else if (m.type === 'display' && m.display) {
-      liveDisplays.set(`${m.block}:${m.step}`, m.display as PlanStep['display']);
+    } else if (m.type === 'display') {
+      // a live step reports also when nothing was placed: then there is no display, only what the pipeline said
+      // (and "pending" while the pipeline runs, so that an earlier run of the same step is not taken for this one)
+      const key = `${m.block}:${m.step}`;
+      if (m.pending) liveDisplays.delete(key);
+      else liveDisplays.set(key, (m.display as PlanStep['display'] | null) ?? null);
+      liveConfirms.set(key, !!m.confirm_required);
+      if (m.live) liveInfos.set(key, m.live as LiveInfo);
+      else liveInfos.delete(key);
       renderTruth();
     } else if (m.type === 'events') {
       for (const e of (m.events as TelemetryEvent[]) ?? []) logEvent(e);

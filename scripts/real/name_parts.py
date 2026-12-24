@@ -2,7 +2,10 @@
 part under the pixel and give it that name, concept and label. These are the hand labels the transfer is
 scored against. Saves <instance>/lifted and a check picture.
 
-Usage (repo root): name_parts.py INSTANCE_DIR FRAME LABELS_JSON OUT_JPG"""
+Usage (repo root): name_parts.py INSTANCE_DIR FRAME LABELS_JSON OUT_JPG [--lifted FOLDER]
+--lifted FOLDER names the part map in <instance>/FOLDER instead of <instance>/lifted: after an in-place merge
+(cwar.lifting.merge.merge_instance) the names belong on lifted_raw, the map the merge is made from.
+scripts/real/annotate_instance.py names the parts from physical-part masks instead of one click each."""
 import json, sys
 from pathlib import Path
 
@@ -15,9 +18,12 @@ from cwar.io.cameras import load_cameras  # noqa: E402
 from cwar.io.ply import load_gaussians_ply  # noqa: E402
 from cwar.lifting.parts import PartMap  # noqa: E402
 
+LIFTED = 'lifted'
+if '--lifted' in sys.argv:              # optional, anywhere on the line; the positional arguments stay as they were
+    i = sys.argv.index('--lifted'); LIFTED = sys.argv[i + 1]; del sys.argv[i:i + 2]
 inst, frame, labels_json, out_jpg = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3]), Path(sys.argv[4])
 LABELS = json.loads(labels_json.read_text())
-pm = PartMap.load(inst / 'lifted')
+pm = PartMap.load(inst / LIFTED)
 for p in pm.parts:                      # fresh naming on every run, so no name is left on two parts
     p.name = p.concept = p.label = ''
 g = load_gaussians_ply(inst / 'splat.ply')
@@ -43,7 +49,7 @@ for L in LABELS:
     named[L['name']] = pid
     p = pm.parts[pid]
     p.name, p.concept, p.label = L['name'], L.get('concept', L['name'].split('_')[-1]), L['name'].replace('_', ' ')
-pm.save(inst / 'lifted')
+pm.save(inst / LIFTED)
 photo = Image.open(inst / 'train' / 'rgb' / frame).convert('RGB')
 rng = np.random.default_rng(1)
 pal = rng.integers(40, 255, (pm.n_parts + 1, 3)).astype(np.uint8)
